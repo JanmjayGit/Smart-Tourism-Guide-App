@@ -19,6 +19,9 @@ public interface EventRepository extends JpaRepository<Event, Long> {
 
         Optional<Event> findByIdAndDeletedFalse(Long id);
 
+        @Query("SELECT e FROM Event e WHERE e.deleted = false ORDER BY e.createdAt DESC")
+        Page<Event> findAllForAdmin(Pageable pageable);
+
         @Query("SELECT e FROM Event e WHERE e.deleted = false AND e.verified = true " +
                         "AND e.eventDate >= :today ORDER BY e.eventDate ASC")
         Page<Event> findUpcomingEvents(@Param("today") LocalDate today, Pageable pageable);

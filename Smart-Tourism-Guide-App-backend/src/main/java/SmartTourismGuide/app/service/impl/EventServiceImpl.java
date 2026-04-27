@@ -49,10 +49,19 @@ public class EventServiceImpl implements EventService {
             });
         }
 
+        event.setVerified(true);
         Event savedEvent = eventRepository.save(event);
 
         log.info("Event created successfully with id: {}", savedEvent.getId());
         return eventMapper.toDto(savedEvent);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<EventDto> getAllEventsForAdmin(int page, int size) {
+        log.info("Admin fetching all events — page {}", page);
+        Pageable pageable = org.springframework.data.domain.PageRequest.of(page, size);
+        return eventRepository.findAllForAdmin(pageable).map(eventMapper::toDto);
     }
 
     @Override

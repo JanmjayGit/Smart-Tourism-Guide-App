@@ -22,6 +22,14 @@ public class AdminEventController {
 
     private final EventService eventService;
 
+    @GetMapping
+    public ResponseEntity<Page<EventDto>> getAllEvents(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        log.info("Admin listing all events — page {}", page);
+        return ResponseEntity.ok(eventService.getAllEventsForAdmin(page, size));
+    }
+
     @PostMapping
     public ResponseEntity<EventDto> createEvent(@Valid @RequestBody CreateEventRequest request) {
         log.info("Admin creating event: {}", request.getName());

@@ -17,6 +17,8 @@ public interface EventService {
 
     EventDto updateEvent(Long id, UpdateEventRequest request);
 
+    Page<EventDto> getAllEventsForAdmin(int page, int size);
+
     void deleteEvent(Long id);
 
     void restoreEvent(Long id);

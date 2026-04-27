@@ -131,6 +131,7 @@ const apiEndpoints = {
 
     // Admin - Events
     ADMIN_CREATE_EVENT: `${BASE_URL}/api/admin/events`,
+    ADMIN_GET_ALL_EVENTS: `${BASE_URL}/api/admin/events`,
     ADMIN_UPDATE_EVENT: (id) => `${BASE_URL}/api/admin/events/${id}`,
     ADMIN_DELETE_EVENT: (id) => `${BASE_URL}/api/admin/events/${id}`,
     ADMIN_RESTORE_EVENT: (id) => `${BASE_URL}/api/admin/events/${id}/restore`,
