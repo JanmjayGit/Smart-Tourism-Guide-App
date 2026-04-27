@@ -5,21 +5,12 @@ const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
 const UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
 const UPLOAD_URL = `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`;
 
-/**
- * CloudinaryUpload
- * Drag-and-drop / click-to-browse multi-image uploader.
- * Uploads files directly to Cloudinary via unsigned upload preset.
- *
- * Props:
- *   value     string[]          – current list of Cloudinary URLs
- *   onChange  (urls: string[]) => void
- */
 export default function CloudinaryUpload({ value = [], onChange }) {
-    const [uploads, setUploads] = useState({}); // { tempId: { name, progress, error, url } }
+    const [uploads, setUploads] = useState({});
     const [dragging, setDragging] = useState(false);
     const inputRef = useRef(null);
 
-    // ── Upload a single File to Cloudinary ───────────────────────────────────
+
     const uploadFile = useCallback(async (file) => {
         const id = `${Date.now()}-${Math.random()}`;
 
@@ -76,7 +67,6 @@ export default function CloudinaryUpload({ value = [], onChange }) {
         });
     }, []);
 
-    // ── Handle file selection (from input or drop) ───────────────────────────
     const handleFiles = useCallback(async (files) => {
         const accepted = Array.from(files).filter(f =>
             /\.(jpe?g|png)$/i.test(f.name),
@@ -88,10 +78,8 @@ export default function CloudinaryUpload({ value = [], onChange }) {
         if (newUrls.length) onChange([...value, ...newUrls]);
     }, [uploadFile, value, onChange]);
 
-    // ── Remove an already-uploaded URL ──────────────────────────────────────
     const removeUrl = (url) => onChange(value.filter(u => u !== url));
 
-    // ── Drag handlers ────────────────────────────────────────────────────────
     const onDragOver = (e) => { e.preventDefault(); setDragging(true); };
     const onDragLeave = () => setDragging(false);
     const onDrop = (e) => {
@@ -100,14 +88,12 @@ export default function CloudinaryUpload({ value = [], onChange }) {
         handleFiles(e.dataTransfer.files);
     };
 
-    // Active uploads still in progress or errored (no url yet)
     const inFlight = Object.entries(uploads).filter(([, u]) => !u.url);
     const anyLoading = inFlight.some(([, u]) => !u.error);
 
     return (
         <div className="space-y-4">
 
-            {/* ── Drag-and-drop zone ─────────────────────────────────────── */}
             <div
                 role="button"
                 tabIndex={0}
@@ -146,7 +132,7 @@ export default function CloudinaryUpload({ value = [], onChange }) {
                 />
             </div>
 
-            {/* ── In-flight progress bars ────────────────────────────────── */}
+            {/* In-flight progress bars */}
             {inFlight.length > 0 && (
                 <div className="space-y-2">
                     {inFlight.map(([id, u]) => (
@@ -174,7 +160,7 @@ export default function CloudinaryUpload({ value = [], onChange }) {
                 </div>
             )}
 
-            {/* ── Uploaded thumbnails grid ───────────────────────────────── */}
+            {/* Uploaded thumbnails grid */}
             {value.length > 0 && (
                 <div>
                     <p className="text-xs font-medium text-slate-500 mb-2">
@@ -206,7 +192,7 @@ export default function CloudinaryUpload({ value = [], onChange }) {
                                 </button>
                             </div>
                         ))}
-                        {/* Add-more tile */}
+                        {/* Add more tile */}
                         <button
                             type="button"
                             onClick={() => inputRef.current?.click()}

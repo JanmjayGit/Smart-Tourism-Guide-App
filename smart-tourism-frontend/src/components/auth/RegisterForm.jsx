@@ -90,7 +90,7 @@ export default function RegisterForm() {
         setLoading(false);
 
         if (result.success) {
-            navigate('/dashboard');
+            navigate('/login');
         } else {
             setApiError(result.message);
         }
