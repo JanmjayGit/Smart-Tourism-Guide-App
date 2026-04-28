@@ -11,8 +11,8 @@ export default function UVIndexCard({ temperature }) {
             style={{ background: '#1B2A4A' }}
         >
             {/* Sun icon */}
-            <div className="w-12 h-12 rounded-xl bg-yellow-400 flex items-center justify-center shrink-0">
-                <Sun className="w-6 h-6 text-yellow-900" />
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-b from-yellow-400 to-[#FF8C00] flex items-center justify-center shrink-0">
+                <Sun className="w-6 h-6 text-white" />
             </div>
 
             {/* UVI + badge */}

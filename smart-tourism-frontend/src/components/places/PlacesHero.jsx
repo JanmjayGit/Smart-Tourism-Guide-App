@@ -55,7 +55,7 @@ export default function PlacesHero({
             {/* Background */}
             <div className="absolute inset-0 z-0">
                 <img
-                    src="/place_page_iamge.jpg"
+                    src="/place_page_image.jpg"
                     alt="Explore places"
                     className="w-full h-full object-cover"
                 />
