@@ -34,14 +34,12 @@ export default function PlacesHero({
     useEffect(() => {
         const handler = (e) => {
             const target = e.target;
-
             if (
                 target.closest('.category-trigger') ||
                 target.closest('.category-modal')
             ) {
                 return;
             }
-
             setIsOpen(false);
         };
 
@@ -55,7 +53,7 @@ export default function PlacesHero({
             {/* Background */}
             <div className="absolute inset-0 z-0">
                 <img
-                    src="/place_page_image.jpg"
+                    src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
                     alt="Explore places"
                     className="w-full h-full object-cover"
                 />
@@ -107,7 +105,6 @@ export default function PlacesHero({
 
                     <div className="w-px h-6 bg-white/30" />
 
-
                     <button
                         type="button"
                         onClick={(e) => {
@@ -121,14 +118,13 @@ export default function PlacesHero({
                             {activeLabel}
                         </span>
                         <ChevronDown
-                            className={`w-4 h-4 transition ${isOpen ? 'rotate-180' : ''
-                                }`}
+                            className={`w-4 h-4 transition ${isOpen ? 'rotate-180' : ''}`}
                         />
                     </button>
                 </form>
             </div>
 
-            {/* category picker */}
+            {/* Category picker */}
             <AnimatePresence>
                 {isOpen && (
                     <motion.div

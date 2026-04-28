@@ -4,6 +4,7 @@ import { useAuth } from '@/context/AuthContext';
 import { MapPin, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import logo from '/src/assets/icon.svg'
 
 const NAV_LINKS = [
     { label: 'Places', href: '/places' },
@@ -46,11 +47,11 @@ export default function LandingNavbar() {
                 <div className="flex items-center justify-between h-16">
                     {/* Logo */}
                     <Link to="/" className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-lg bg-teal-500 flex items-center justify-center">
-                            <MapPin className="w-4 h-4 text-white" />
+                        <div className="w-8 h-8 flex items-center justify-center">
+                            <img src={logo} alt="logo" className='h-12 w-12 ' />
                         </div>
                         <span
-                            className={`text-xl font-black transition-colors ${scrolled ? 'text-gray-900' : 'text-white'}`}
+                            className={`text-2xl font-black transition-colors ${scrolled ? 'text-teal-600' : 'text-teal-400'}`}
                             style={{ fontFamily: "'Inter Tight', sans-serif" }}
                         >
                             VayGo
