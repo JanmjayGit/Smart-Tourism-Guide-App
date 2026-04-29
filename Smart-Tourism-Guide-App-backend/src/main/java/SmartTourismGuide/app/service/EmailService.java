@@ -1,6 +1,7 @@
 package SmartTourismGuide.app.service;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
@@ -11,16 +12,9 @@ public class EmailService {
 
     private final JavaMailSender mailSender;
 
-    @org.springframework.beans.factory.annotation.Value("${spring.mail.properties.mail.smtp.from}")
+    @Value("${spring.mail.properties.mail.smtp.from}")
     private String fromAddress;
 
-    /**
-     * Sends a password-reset link to the given email address.
-     *
-     * @param toEmail   recipient address
-     * @param resetLink full URL including the token, e.g.
-     *                  http://localhost:5173/reset-password?token=xyz
-     */
     public void sendPasswordResetEmail(String toEmail, String resetLink) {
         SimpleMailMessage message = new SimpleMailMessage();
         message.setFrom(fromAddress);

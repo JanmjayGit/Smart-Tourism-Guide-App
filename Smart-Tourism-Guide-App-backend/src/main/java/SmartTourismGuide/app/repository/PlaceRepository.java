@@ -17,54 +17,57 @@ import java.util.Optional;
 public interface PlaceRepository extends JpaRepository<Place, Long> {
 
         @Query(value = """
-                        SELECT p.id, p.name, p.description, p.category, p.latitude, p.longitude,
-                               p.address, p.rating, p.popularity, p.image_url, p.contact_info,
-                               p.opening_hours, p.price_range,
-                            (6371 * acos(
-                                cos(radians(:userLat)) * cos(radians(CAST(p.latitude AS DOUBLE PRECISION)))
-                                * cos(radians(CAST(p.longitude AS DOUBLE PRECISION)) - radians(:userLon))
-                                + sin(radians(:userLat)) * sin(radians(CAST(p.latitude AS DOUBLE PRECISION)))
-                            )) AS distance
-                        FROM places p
-                        WHERE p.latitude BETWEEN :minLat AND :maxLat
-                          AND p.longitude BETWEEN :minLon AND :maxLon
-                          AND p.deleted = false
-                          AND p.verified = true
-                          AND (:category IS NULL OR p.category = :category)
-                        HAVING distance <= :radius
-                        ORDER BY
-                            CASE WHEN :sortBy = 'distance' THEN distance END ASC,
-                            CASE WHEN :sortBy = 'rating' THEN p.rating END DESC,
-                            CASE WHEN :sortBy = 'popularity' THEN p.popularity END DESC
-                        """, countQuery = """
-                        SELECT COUNT(*)
-                        FROM (
-                            SELECT p.id,
-                                (6371 * acos(
-                                    cos(radians(:userLat)) * cos(radians(CAST(p.latitude AS DOUBLE PRECISION)))
-                                    * cos(radians(CAST(p.longitude AS DOUBLE PRECISION)) - radians(:userLon))
-                                    + sin(radians(:userLat)) * sin(radians(CAST(p.latitude AS DOUBLE PRECISION)))
-                                )) AS distance
-                            FROM places p
-                            WHERE p.latitude BETWEEN :minLat AND :maxLat
-                              AND p.longitude BETWEEN :minLon AND :maxLon
-                              AND p.deleted = false
-                              AND p.verified = true
-                              AND (:category IS NULL OR p.category = :category)
-                            HAVING distance <= :radius
-                        ) AS nearby_places
-                        """, nativeQuery = true)
+        SELECT *
+        FROM (
+            SELECT p.id, p.name, p.description, p.category, p.latitude, p.longitude,
+                   p.address, p.rating, p.popularity, p.image_url, p.contact_info,
+                   p.opening_hours, p.price_range,
+                   (6371 * acos(
+                       cos(radians(:userLat)) * cos(radians(CAST(p.latitude AS DOUBLE PRECISION)))
+                       * cos(radians(CAST(p.longitude AS DOUBLE PRECISION)) - radians(:userLon))
+                       + sin(radians(:userLat)) * sin(radians(CAST(p.latitude AS DOUBLE PRECISION)))
+                   )) AS distance
+            FROM places p
+            WHERE p.latitude BETWEEN :minLat AND :maxLat
+              AND p.longitude BETWEEN :minLon AND :maxLon
+              AND p.deleted = false
+              AND p.verified = true
+              AND (:category IS NULL OR p.category = :category)
+        ) nearby_places
+        WHERE nearby_places.distance <= :radius
+        ORDER BY
+            CASE WHEN :sortBy = 'distance' THEN nearby_places.distance END ASC,
+            CASE WHEN :sortBy = 'rating' THEN nearby_places.rating END DESC,
+            CASE WHEN :sortBy = 'popularity' THEN nearby_places.popularity END DESC
+        """, countQuery = """
+        SELECT COUNT(*)
+        FROM (
+            SELECT (6371 * acos(
+                       cos(radians(:userLat)) * cos(radians(CAST(p.latitude AS DOUBLE PRECISION)))
+                       * cos(radians(CAST(p.longitude AS DOUBLE PRECISION)) - radians(:userLon))
+                       + sin(radians(:userLat)) * sin(radians(CAST(p.latitude AS DOUBLE PRECISION)))
+                   )) AS distance
+            FROM places p
+            WHERE p.latitude BETWEEN :minLat AND :maxLat
+              AND p.longitude BETWEEN :minLon AND :maxLon
+              AND p.deleted = false
+              AND p.verified = true
+              AND (:category IS NULL OR p.category = :category)
+        ) nearby_places
+        WHERE nearby_places.distance <= :radius
+        """, nativeQuery = true)
         Page<Object[]> findNearbyPlaces(
-                        @Param("userLat") Double userLat,
-                        @Param("userLon") Double userLon,
-                        @Param("minLat") BigDecimal minLat,
-                        @Param("maxLat") BigDecimal maxLat,
-                        @Param("minLon") BigDecimal minLon,
-                        @Param("maxLon") BigDecimal maxLon,
-                        @Param("radius") Double radius,
-                        @Param("category") String category,
-                        @Param("sortBy") String sortBy,
-                        Pageable pageable);
+                @Param("userLat") Double userLat,
+                @Param("userLon") Double userLon,
+                @Param("minLat") BigDecimal minLat,
+                @Param("maxLat") BigDecimal maxLat,
+                @Param("minLon") BigDecimal minLon,
+                @Param("maxLon") BigDecimal maxLon,
+                @Param("radius") Double radius,
+                @Param("category") String category,
+                @Param("sortBy") String sortBy,
+                Pageable pageable);
+
 
 
 
