@@ -112,6 +112,7 @@ export default function AdminAddHotel() {
         setLoading(true);
         try {
             const token = localStorage.getItem('token');
+
             const payload = {
                 name: form.name,
                 description: form.description,
@@ -122,6 +123,7 @@ export default function AdminAddHotel() {
                 pricePerNight: parseFloat(form.pricePerNight),
                 rating: form.starRating ? parseFloat(form.starRating) : null,
                 imageUrl: imageUrls[0] || null,
+                imageUrls: imageUrls,
                 amenities: JSON.stringify(form.amenities),
                 verified: true,
                 availabilityStatus: true,
