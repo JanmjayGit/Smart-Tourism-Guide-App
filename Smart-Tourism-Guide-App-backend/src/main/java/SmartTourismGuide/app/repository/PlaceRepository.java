@@ -21,9 +21,9 @@ public interface PlaceRepository extends JpaRepository<Place, Long> {
                                p.address, p.rating, p.popularity, p.image_url, p.contact_info,
                                p.opening_hours, p.price_range,
                             (6371 * acos(
-                                cos(radians(:userLat)) * cos(radians(CAST(p.latitude AS DOUBLE)))
+                                cos(radians(:userLat)) * cos(radians(CAST(p.latitude AS DOUBLE PRECISION)))
                                 * cos(radians(CAST(p.longitude AS DOUBLE)) - radians(:userLon))
-                                + sin(radians(:userLat)) * sin(radians(CAST(p.latitude AS DOUBLE)))
+                                + sin(radians(:userLat)) * sin(radians(CAST(p.latitude AS DOUBLE PRECISION)))
                             )) AS distance
                         FROM places p
                         WHERE p.latitude BETWEEN :minLat AND :maxLat
@@ -41,9 +41,9 @@ public interface PlaceRepository extends JpaRepository<Place, Long> {
                         FROM (
                             SELECT p.id,
                                 (6371 * acos(
-                                    cos(radians(:userLat)) * cos(radians(CAST(p.latitude AS DOUBLE)))
+                                    cos(radians(:userLat)) * cos(radians(CAST(p.latitude AS DOUBLE PRECISION)))
                                     * cos(radians(CAST(p.longitude AS DOUBLE)) - radians(:userLon))
-                                    + sin(radians(:userLat)) * sin(radians(CAST(p.latitude AS DOUBLE)))
+                                    + sin(radians(:userLat)) * sin(radians(CAST(p.latitude AS DOUBLE PRECISION)))
                                 )) AS distance
                             FROM places p
                             WHERE p.latitude BETWEEN :minLat AND :maxLat
@@ -66,28 +66,12 @@ public interface PlaceRepository extends JpaRepository<Place, Long> {
                         @Param("sortBy") String sortBy,
                         Pageable pageable);
 
-        List<Place> findByCategory(PlaceCategory category);
 
-        List<Place> findByNameContainingIgnoreCase(String name);
-
-        // Public-facing verified queries
-        Page<Place> findByVerifiedTrueAndDeletedFalse(Pageable pageable);
-
-        Page<Place> findByCategoryAndVerifiedTrueAndDeletedFalse(PlaceCategory category, Pageable pageable);
-
-        List<Place> findByCategoryAndVerifiedTrueAndDeletedFalse(PlaceCategory category);
-
-        // Soft delete queries (admin)
-        Page<Place> findByDeletedFalse(Pageable pageable);
 
         Optional<Place> findByIdAndDeletedFalse(Long id);
 
         @Query("SELECT p FROM Place p WHERE :includeDeleted = true OR p.deleted = false")
         Page<Place> findAllWithDeletedFilter(@Param("includeDeleted") boolean includeDeleted, Pageable pageable);
-
-        List<Place> findByCategoryAndDeletedFalse(PlaceCategory category);
-
-        List<Place> findByCategoryAndVerifiedAndDeletedFalse(PlaceCategory category, Boolean verified);
 
         // Moderation
         Page<Place> findByVerifiedFalseAndDeletedFalse(Pageable pageable);
@@ -99,11 +83,6 @@ public interface PlaceRepository extends JpaRepository<Place, Long> {
         Page<Place> findByCategoryAndCityContainingIgnoreCaseAndDeletedFalse(
                         PlaceCategory category, String city, Pageable pageable);
 
-        Page<Place> findByCategoryAndPricePerNightBetweenAndDeletedFalse(
-                        PlaceCategory category, BigDecimal minPrice, BigDecimal maxPrice, Pageable pageable);
-
-        Page<Place> findByCategoryAndRatingGreaterThanEqualAndDeletedFalse(
-                        PlaceCategory category, BigDecimal minRating, Pageable pageable);
 
         Page<Place> findByCategoryAndAvailabilityStatusAndDeletedFalse(
                         PlaceCategory category, Boolean available, Pageable pageable);
@@ -112,9 +91,9 @@ public interface PlaceRepository extends JpaRepository<Place, Long> {
                         SELECT p.id, p.name, p.city, p.latitude, p.longitude,
                                p.price_per_night, p.rating, p.amenities, p.availability_status,
                             (6371 * acos(
-                                cos(radians(:userLat)) * cos(radians(CAST(p.latitude AS DOUBLE)))
+                                cos(radians(:userLat)) * cos(radians(CAST(p.latitude AS DOUBLE PRECISION)))
                                 * cos(radians(CAST(p.longitude AS DOUBLE)) - radians(:userLon))
-                                + sin(radians(:userLat)) * sin(radians(CAST(p.latitude AS DOUBLE)))
+                                + sin(radians(:userLat)) * sin(radians(CAST(p.latitude AS DOUBLE PRECISION)))
                             )) AS distance
                         FROM places p
                         WHERE p.category = 'HOTEL'

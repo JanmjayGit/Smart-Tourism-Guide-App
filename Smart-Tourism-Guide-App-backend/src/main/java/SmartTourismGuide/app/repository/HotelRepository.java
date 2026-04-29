@@ -44,9 +44,9 @@ public interface HotelRepository extends JpaRepository<Hotel, Long> {
             SELECT h.id, h.name, h.city, h.latitude, h.longitude,
                    h.price_per_night, h.rating, h.amenities, h.availability_status,h.image_url,
                 (6371 * acos(
-                    cos(radians(:userLat)) * cos(radians(CAST(h.latitude AS DOUBLE)))
+                    cos(radians(:userLat)) * cos(radians(CAST(h.latitude AS DOUBLE PRECISION)))
                     * cos(radians(CAST(h.longitude AS DOUBLE)) - radians(:userLon))
-                    + sin(radians(:userLat)) * sin(radians(CAST(h.latitude AS DOUBLE)))
+                    + sin(radians(:userLat)) * sin(radians(CAST(h.latitude AS DOUBLE PRECISION)))
                 )) AS distance
             FROM hotels h
             WHERE h.deleted = false
@@ -67,9 +67,9 @@ public interface HotelRepository extends JpaRepository<Hotel, Long> {
             SELECT COUNT(*) FROM (
                 SELECT h.id,
                     (6371 * acos(
-                        cos(radians(:userLat)) * cos(radians(CAST(h.latitude AS DOUBLE)))
+                        cos(radians(:userLat)) * cos(radians(CAST(h.latitude AS DOUBLE PRECISION)))
                         * cos(radians(CAST(h.longitude AS DOUBLE)) - radians(:userLon))
-                        + sin(radians(:userLat)) * sin(radians(CAST(h.latitude AS DOUBLE)))
+                        + sin(radians(:userLat)) * sin(radians(CAST(h.latitude AS DOUBLE PRECISION)))
                     )) AS distance
                 FROM hotels h
                 WHERE h.deleted = false AND h.verified = true
