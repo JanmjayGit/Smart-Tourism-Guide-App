@@ -22,7 +22,7 @@ public interface PlaceRepository extends JpaRepository<Place, Long> {
                                p.opening_hours, p.price_range,
                             (6371 * acos(
                                 cos(radians(:userLat)) * cos(radians(CAST(p.latitude AS DOUBLE PRECISION)))
-                                * cos(radians(CAST(p.longitude AS DOUBLE)) - radians(:userLon))
+                                * cos(radians(CAST(p.longitude AS DOUBLE PRECISION)) - radians(:userLon))
                                 + sin(radians(:userLat)) * sin(radians(CAST(p.latitude AS DOUBLE PRECISION)))
                             )) AS distance
                         FROM places p
@@ -42,7 +42,7 @@ public interface PlaceRepository extends JpaRepository<Place, Long> {
                             SELECT p.id,
                                 (6371 * acos(
                                     cos(radians(:userLat)) * cos(radians(CAST(p.latitude AS DOUBLE PRECISION)))
-                                    * cos(radians(CAST(p.longitude AS DOUBLE)) - radians(:userLon))
+                                    * cos(radians(CAST(p.longitude AS DOUBLE PRECISION)) - radians(:userLon))
                                     + sin(radians(:userLat)) * sin(radians(CAST(p.latitude AS DOUBLE PRECISION)))
                                 )) AS distance
                             FROM places p
@@ -92,7 +92,7 @@ public interface PlaceRepository extends JpaRepository<Place, Long> {
                                p.price_per_night, p.rating, p.amenities, p.availability_status,
                             (6371 * acos(
                                 cos(radians(:userLat)) * cos(radians(CAST(p.latitude AS DOUBLE PRECISION)))
-                                * cos(radians(CAST(p.longitude AS DOUBLE)) - radians(:userLon))
+                                * cos(radians(CAST(p.longitude AS DOUBLE PRECISION)) - radians(:userLon))
                                 + sin(radians(:userLat)) * sin(radians(CAST(p.latitude AS DOUBLE PRECISION)))
                             )) AS distance
                         FROM places p

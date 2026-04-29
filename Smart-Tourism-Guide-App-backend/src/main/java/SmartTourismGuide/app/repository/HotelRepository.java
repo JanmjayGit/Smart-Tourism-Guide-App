@@ -45,7 +45,7 @@ public interface HotelRepository extends JpaRepository<Hotel, Long> {
                    h.price_per_night, h.rating, h.amenities, h.availability_status,h.image_url,
                 (6371 * acos(
                     cos(radians(:userLat)) * cos(radians(CAST(h.latitude AS DOUBLE PRECISION)))
-                    * cos(radians(CAST(h.longitude AS DOUBLE)) - radians(:userLon))
+                    * cos(radians(CAST(h.longitude AS DOUBLE PRECISION)) - radians(:userLon))
                     + sin(radians(:userLat)) * sin(radians(CAST(h.latitude AS DOUBLE PRECISION)))
                 )) AS distance
             FROM hotels h
@@ -68,7 +68,7 @@ public interface HotelRepository extends JpaRepository<Hotel, Long> {
                 SELECT h.id,
                     (6371 * acos(
                         cos(radians(:userLat)) * cos(radians(CAST(h.latitude AS DOUBLE PRECISION)))
-                        * cos(radians(CAST(h.longitude AS DOUBLE)) - radians(:userLon))
+                        * cos(radians(CAST(h.longitude AS DOUBLE PRECISION)) - radians(:userLon))
                         + sin(radians(:userLat)) * sin(radians(CAST(h.latitude AS DOUBLE PRECISION)))
                     )) AS distance
                 FROM hotels h
