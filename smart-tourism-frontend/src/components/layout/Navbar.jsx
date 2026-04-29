@@ -12,18 +12,35 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { User, LogOut, Settings, ChevronDown, Menu, MapPin, CalendarPlus, Hotel } from 'lucide-react';
+import {
+    User, LogOut, Settings, ChevronDown, Menu,
+    MapPin, CalendarPlus, Hotel, LayoutDashboard,
+    BookOpen, Plus,
+} from 'lucide-react';
 import NotificationBell from '@/components/notifications/NotificationBell';
-import logo from '../../assets/icon.svg'
+import logo from '../../assets/icon.svg';
 
 const NAV_LINKS = [
     { path: '/places', label: 'Places' },
     { path: '/events', label: 'Events' },
     { path: '/hotels', label: 'Hotels' },
     { path: '/favorites', label: 'Favorites' },
-    // { path: '/emergency', label: 'Emergency' },
     { path: '/weather', label: 'Weather' },
     { path: '/map', label: 'Map' },
+];
+
+// ── Mobile-only account links (shown below nav links in Sheet) ────────────────
+const ACCOUNT_LINKS = [
+    { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { path: '/profile', label: 'Profile', icon: User },
+    { path: '/my-bookings', label: 'My Bookings', icon: BookOpen },
+    { path: '/settings', label: 'Settings', icon: Settings },
+];
+
+const ADD_LINKS = [
+    { path: '/places/submit', label: 'Add Place', icon: MapPin },
+    { path: '/events/submit', label: 'Add Event', icon: CalendarPlus },
+    { path: '/hotels/request', label: 'Add Hotel', icon: Hotel },
 ];
 
 export default function Navbar() {
@@ -32,23 +49,24 @@ export default function Navbar() {
     const location = useLocation();
     const [mobileOpen, setMobileOpen] = useState(false);
 
-    const handleLogout = () => {
-        logout();
-        navigate('/');
-    };
+    const handleLogout = () => { logout(); navigate('/'); };
     const getInitials = (name) => name ? name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2) : 'U';
     const isActive = (path) => location.pathname === path;
+
+    const closeThenNavigate = (path) => {
+        setMobileOpen(false);
+        navigate(path);
+    };
 
     return (
         <header className="sticky top-0 z-50 bg-white border-b border-gray-100 shadow-sm">
             <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
                 <div className="relative flex items-center h-16">
 
-                    {/* Logo — left */}
+                    {/* Logo */}
                     <div className="shrink-0 flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-lg  flex items-center justify-center">
-                            {/* <MapPin className="w-4 h-4 text-white" /> */}
-                            <img src={logo} alt="logo" className='w-full h-full' />
+                        <div className="w-8 h-8 rounded-lg flex items-center justify-center">
+                            <img src={logo} alt="logo" className="w-full h-full" />
                         </div>
                         <Link
                             to={user ? '/dashboard' : '/'}
@@ -59,7 +77,7 @@ export default function Navbar() {
                         </Link>
                     </div>
 
-                    {/* Nav */}
+                    {/* Desktop nav — centered */}
                     <nav className="hidden md:flex items-center gap-0.5 absolute left-1/2 -translate-x-1/2">
                         {NAV_LINKS.map(({ path, label }) => (
                             <Link
@@ -75,16 +93,16 @@ export default function Navbar() {
                         ))}
                     </nav>
 
-                    {/* Right: auth controls */}
+                    {/* Right controls */}
                     <div className="ml-auto flex items-center gap-2">
                         {user ? (
                             <>
-                                {/* Notification Bell */}
+                                {/* Notification bell */}
                                 <div className="hidden sm:block">
                                     <NotificationBell />
                                 </div>
 
-                                {/* User dropdown — desktop */}
+                                {/* Desktop dropdown */}
                                 <div className="hidden md:block">
                                     <DropdownMenu>
                                         <DropdownMenuTrigger asChild>
@@ -108,7 +126,7 @@ export default function Navbar() {
                                             <DropdownMenuItem onClick={() => navigate('/profile')}>Profile</DropdownMenuItem>
                                             <DropdownMenuItem onClick={() => navigate('/my-bookings')}>My Bookings</DropdownMenuItem>
                                             <DropdownMenuItem onClick={() => navigate('/settings')}>Settings</DropdownMenuItem>
-                                            {/* <DropdownMenuSeparator /> */}
+                                            <DropdownMenuSeparator />
                                             <DropdownMenuItem onClick={() => navigate('/places/submit')}>Add Place</DropdownMenuItem>
                                             <DropdownMenuItem onClick={() => navigate('/events/submit')}>Add Event</DropdownMenuItem>
                                             <DropdownMenuItem onClick={() => navigate('/hotels/request')}>Add Hotel</DropdownMenuItem>
@@ -127,44 +145,106 @@ export default function Navbar() {
                                             <Menu className="h-5 w-5" />
                                         </Button>
                                     </SheetTrigger>
-                                    <SheetContent side="right" className="w-80">
-                                        <div className="flex flex-col h-full">
-                                            <div className="flex items-center gap-3 pb-4 border-b">
-                                                <Avatar className="h-10 w-10">
-                                                    <AvatarFallback className="bg-teal-100 text-teal-700">
-                                                        {getInitials(user.username)}
-                                                    </AvatarFallback>
-                                                </Avatar>
-                                                <div>
-                                                    <p className="font-semibold text-sm">{user.username}</p>
-                                                    <p className="text-xs text-gray-500">{user.email}</p>
-                                                </div>
-                                            </div>
-                                            <nav className="flex-1 py-4 space-y-1">
-                                                {NAV_LINKS.map(({ path, label }) => (
-                                                    <Link
-                                                        key={path}
-                                                        to={path}
-                                                        onClick={() => setMobileOpen(false)}
-                                                        className={`block px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${isActive(path)
-                                                            ? 'bg-teal-50 text-teal-700'
-                                                            : 'text-gray-700 hover:bg-gray-100'
-                                                            }`}
-                                                    >
-                                                        {label}
-                                                    </Link>
-                                                ))}
-                                            </nav>
-                                            <div className="border-t pt-4">
-                                                <Button
-                                                    variant="ghost"
-                                                    className="w-full justify-start text-red-600 hover:text-red-700 hover:bg-red-50"
-                                                    onClick={() => { handleLogout(); setMobileOpen(false); }}
-                                                >
-                                                    <LogOut className="mr-2 h-4 w-4" /> Logout
-                                                </Button>
+
+                                    <SheetContent side="right" className="w-80 p-0 flex flex-col overflow-y-auto">
+
+                                        {/* User header */}
+                                        <div className="flex items-center gap-3 p-5 border-b bg-gray-50">
+                                            <Avatar className="h-11 w-11">
+                                                <AvatarFallback className="bg-teal-100 text-teal-700 font-semibold">
+                                                    {getInitials(user.username)}
+                                                </AvatarFallback>
+                                            </Avatar>
+                                            <div className="min-w-0">
+                                                <p className="font-semibold text-sm text-gray-900 truncate">{user.username}</p>
+                                                <p className="text-xs text-gray-500 truncate">{user.email}</p>
                                             </div>
                                         </div>
+
+                                        <div className="flex-1 p-4 space-y-5">
+
+                                            {/* Navigation links */}
+                                            <div>
+                                                <p className="text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-2 px-2">
+                                                    Explore
+                                                </p>
+                                                <nav className="space-y-0.5">
+                                                    {NAV_LINKS.map(({ path, label }) => (
+                                                        <Link
+                                                            key={path}
+                                                            to={path}
+                                                            onClick={() => setMobileOpen(false)}
+                                                            className={`flex items-center px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${isActive(path)
+                                                                ? 'bg-teal-50 text-teal-700'
+                                                                : 'text-gray-700 hover:bg-gray-100'
+                                                                }`}
+                                                        >
+                                                            {label}
+                                                        </Link>
+                                                    ))}
+                                                </nav>
+                                            </div>
+
+                                            {/* Account links */}
+                                            <div>
+                                                <p className="text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-2 px-2">
+                                                    Account
+                                                </p>
+                                                <nav className="space-y-0.5">
+                                                    {ACCOUNT_LINKS.map(({ path, label, icon: Icon }) => (
+                                                        <button
+                                                            key={path}
+                                                            onClick={() => closeThenNavigate(path)}
+                                                            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-left ${isActive(path)
+                                                                ? 'bg-teal-50 text-teal-700'
+                                                                : 'text-gray-700 hover:bg-gray-100'
+                                                                }`}
+                                                        >
+                                                            <Icon className="w-4 h-4 shrink-0 text-gray-400" />
+                                                            {label}
+                                                        </button>
+                                                    ))}
+                                                </nav>
+                                            </div>
+
+                                            {/* Add content links */}
+                                            <div>
+                                                <p className="text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-2 px-2">
+                                                    Contribute
+                                                </p>
+                                                <nav className="space-y-0.5">
+                                                    {ADD_LINKS.map(({ path, label, icon: Icon }) => (
+                                                        <button
+                                                            key={path}
+                                                            onClick={() => closeThenNavigate(path)}
+                                                            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-100 transition-colors text-left"
+                                                        >
+                                                            <Icon className="w-4 h-4 shrink-0 text-gray-400" />
+                                                            {label}
+                                                        </button>
+                                                    ))}
+                                                </nav>
+                                            </div>
+                                        </div>
+
+                                        {/* Notification bell + Logout footer */}
+                                        <div className="border-t p-4 space-y-2">
+                                            <button
+                                                onClick={() => closeThenNavigate('/notifications')}
+                                                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-100 transition-colors text-left"
+                                            >
+                                                <NotificationBell asMenuItem />
+                                                <span>Notifications</span>
+                                            </button>
+                                            <Button
+                                                variant="ghost"
+                                                className="w-full justify-start text-red-600 hover:text-red-700 hover:bg-red-50 gap-3"
+                                                onClick={() => { handleLogout(); setMobileOpen(false); }}
+                                            >
+                                                <LogOut className="h-4 w-4" /> Logout
+                                            </Button>
+                                        </div>
+
                                     </SheetContent>
                                 </Sheet>
                             </>
@@ -186,7 +266,6 @@ export default function Navbar() {
                             </>
                         )}
                     </div>
-
                 </div>
             </div>
         </header>
