@@ -25,11 +25,12 @@ const NAV_LINKS = [
     { path: '/events', label: 'Events' },
     { path: '/hotels', label: 'Hotels' },
     { path: '/favorites', label: 'Favorites' },
+    { path: '/emergency', label: 'Emergency' },
     { path: '/weather', label: 'Weather' },
     { path: '/map', label: 'Map' },
 ];
 
-// ── Mobile-only account links (shown below nav links in Sheet) ────────────────
+// Mobile-only account links
 const ACCOUNT_LINKS = [
     { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { path: '/profile', label: 'Profile', icon: User },

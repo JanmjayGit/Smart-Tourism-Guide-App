@@ -34,6 +34,15 @@ const emptyForm = {
     latitude: '', longitude: '', is24x7: false, description: '',
 };
 
+const categoryLabel = (cat) => ({
+    HOSPITAL: 'Hospital',
+    POLICE_STATION: 'Police Station',
+    FIRE_STATION: 'Fire Station',
+    AMBULANCE: 'Ambulance',
+    PHARMACY: 'Pharmacy',
+    BLOOD_BANK: 'Blood Bank',
+}[cat] || cat);
+
 export default function AdminEmergency() {
     const [services, setServices] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -49,7 +58,6 @@ export default function AdminEmergency() {
     const [deleteTarget, setDeleteTarget] = useState(null);
     const [deleting, setDeleting] = useState(false);
 
-    // Alert form
     const [alertOpen, setAlertOpen] = useState(false);
     const [alertForm, setAlertForm] = useState({ city: '', title: '', message: '', priority: 'CRITICAL' });
     const [sendingAlert, setSendingAlert] = useState(false);
@@ -60,34 +68,46 @@ export default function AdminEmergency() {
     const fetchServices = useCallback(async () => {
         try {
             setLoading(true);
-            let res;
-            if (categoryFilter !== 'ALL') {
-                res = await axios.get(apiEndpoints.EMERGENCY_BY_CATEGORY(categoryFilter));
-            } else {
-                res = await axios.get(apiEndpoints.EMERGENCY_BY_CITY('Delhi'));
-            }
-            setServices(Array.isArray(res.data) ? res.data : res.data?.content || []);
-        } catch {
+
+            const res = await axios.get(apiEndpoints.GET_ALL_EMERGENCY, { headers });
+            const data = res.data;
+            setServices(Array.isArray(data) ? data : (data?.content || []));
+        } catch (err) {
+            console.error('Failed to fetch emergency services:', err);
             setServices([]);
+            toast.error('Failed to load emergency services');
         } finally {
             setLoading(false);
         }
-    }, [categoryFilter]);
+    }, []);
 
     useEffect(() => { fetchServices(); }, [fetchServices]);
 
-    const filteredServices = search
-        ? services.filter(s => s.name?.toLowerCase().includes(search.toLowerCase()) || s.city?.toLowerCase().includes(search.toLowerCase()))
-        : services;
+    const filteredServices = services.filter(s => {
+        const matchesCategory = categoryFilter === 'ALL' || s.category === categoryFilter;
+        const matchesSearch = !search ||
+            s.name?.toLowerCase().includes(search.toLowerCase()) ||
+            s.city?.toLowerCase().includes(search.toLowerCase()) ||
+            s.phone?.toLowerCase().includes(search.toLowerCase()) ||
+            s.contactNumber?.toLowerCase().includes(search.toLowerCase());
+        return matchesCategory && matchesSearch;
+    });
 
     const openCreate = () => { setForm({ ...emptyForm }); setDialogMode('create'); setDialogOpen(true); };
 
     const openEdit = (svc) => {
         setForm({
-            id: svc.id, name: svc.name || '', category: svc.category || '', phone: svc.phone || svc.contactNumber || '',
-            address: svc.address || '', city: svc.city || '', state: svc.state || '',
-            latitude: svc.latitude || '', longitude: svc.longitude || '',
-            is24x7: svc.is24x7 || svc.open24Hours || false, description: svc.description || '',
+            id: svc.id,
+            name: svc.name || '',
+            category: svc.category || '',
+            phone: svc.phone || svc.contactNumber || '',
+            address: svc.address || '',
+            city: svc.city || '',
+            state: svc.state || '',
+            latitude: svc.latitude || '',
+            longitude: svc.longitude || '',
+            is24x7: svc.is24x7 || svc.open24Hours || false,
+            description: svc.description || '',
         });
         setDialogMode('edit');
         setDialogOpen(true);
@@ -145,18 +165,6 @@ export default function AdminEmergency() {
         } finally { setSendingAlert(false); }
     };
 
-    const categoryLabel = (cat) => {
-        const map = {
-            HOSPITAL: 'Hospital',
-            POLICE_STATION: 'Police Station',
-            FIRE_STATION: 'Fire Station',
-            AMBULANCE: 'Ambulance',
-            PHARMACY: 'Pharmacy',
-            BLOOD_BANK: 'Blood Bank'
-        };
-        return map[cat] || cat;
-    };
-
     const columns = [
         { key: 'name', label: 'Name', render: (r) => <span className="font-medium">{r.name}</span> },
         { key: 'category', label: 'Category', render: (r) => <Badge variant="outline" className="text-xs">{categoryLabel(r.category)}</Badge> },
@@ -172,8 +180,13 @@ export default function AdminEmergency() {
             key: 'actions', label: '', className: 'w-24 text-right',
             render: (r) => (
                 <div className="flex items-center justify-end gap-1">
-                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => openEdit(r)}><Pencil className="w-4 h-4" /></Button>
-                    <Button variant="ghost" size="icon" className="h-8 w-8 text-red-500" onClick={() => { setDeleteTarget(r); setDeleteDialogOpen(true); }}><Trash2 className="w-4 h-4" /></Button>
+                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => openEdit(r)}>
+                        <Pencil className="w-4 h-4" />
+                    </Button>
+                    <Button variant="ghost" size="icon" className="h-8 w-8 text-red-500"
+                        onClick={() => { setDeleteTarget(r); setDeleteDialogOpen(true); }}>
+                        <Trash2 className="w-4 h-4" />
+                    </Button>
                 </div>
             ),
         },
@@ -181,7 +194,7 @@ export default function AdminEmergency() {
 
     return (
         <div className="p-6 lg:p-8 max-w-7xl mx-auto">
-            <PageHeader title="Emergency Services" subtitle={`${services.length} services loaded`}>
+            <PageHeader title="Emergency Services" subtitle={`${filteredServices.length} services`}>
                 <Button variant="outline" className="text-red-600 border-red-200 hover:bg-red-50" onClick={() => setAlertOpen(true)}>
                     <Megaphone className="w-4 h-4 mr-2" /> Broadcast Alert
                 </Button>
@@ -190,13 +203,24 @@ export default function AdminEmergency() {
                 </Button>
             </PageHeader>
 
-            <DataTable columns={columns} data={filteredServices} loading={loading} searchPlaceholder="Search services..." onSearch={setSearch} page={0} totalPages={1}
+            <DataTable
+                columns={columns}
+                data={filteredServices}
+                loading={loading}
+                searchPlaceholder="Search services..."
+                onSearch={setSearch}
+                page={0}
+                totalPages={1}
                 filters={
                     <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-                        <SelectTrigger className="w-44"><SelectValue placeholder="Category" /></SelectTrigger>
+                        <SelectTrigger className="w-44">
+                            <SelectValue placeholder="Category" />
+                        </SelectTrigger>
                         <SelectContent>
                             <SelectItem value="ALL">All Types</SelectItem>
-                            {CATEGORIES.map(c => <SelectItem key={c} value={c}>{categoryLabel(c)}</SelectItem>)}
+                            {CATEGORIES.map(c => (
+                                <SelectItem key={c} value={c}>{categoryLabel(c)}</SelectItem>
+                            ))}
                         </SelectContent>
                     </Select>
                 }
@@ -205,27 +229,40 @@ export default function AdminEmergency() {
             {/* Create/Edit Dialog */}
             <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
                 <DialogContent className="sm:max-w-2xl max-h-[85vh] overflow-y-auto">
-                    <DialogHeader><DialogTitle>{dialogMode === 'create' ? 'Add Emergency Service' : 'Edit Service'}</DialogTitle></DialogHeader>
+                    <DialogHeader>
+                        <DialogTitle>{dialogMode === 'create' ? 'Add Emergency Service' : 'Edit Service'}</DialogTitle>
+                    </DialogHeader>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4">
-                        <div className="sm:col-span-2"><Label>Name *</Label><Input value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} /></div>
+                        <div className="sm:col-span-2">
+                            <Label>Name *</Label>
+                            <Input value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
+                        </div>
                         <div>
                             <Label>Category *</Label>
                             <Select value={form.category} onValueChange={v => setForm({ ...form, category: v })}>
                                 <SelectTrigger><SelectValue placeholder="Select" /></SelectTrigger>
-                                <SelectContent>{CATEGORIES.map(c => <SelectItem key={c} value={c}>{categoryLabel(c)}</SelectItem>)}</SelectContent>
+                                <SelectContent>
+                                    {CATEGORIES.map(c => <SelectItem key={c} value={c}>{categoryLabel(c)}</SelectItem>)}
+                                </SelectContent>
                             </Select>
                         </div>
                         <div><Label>Phone</Label><Input value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} /></div>
                         <div><Label>City</Label><Input value={form.city} onChange={e => setForm({ ...form, city: e.target.value })} /></div>
                         <div><Label>State</Label><Input value={form.state} onChange={e => setForm({ ...form, state: e.target.value })} /></div>
-                        <div className="sm:col-span-2"><Label>Address</Label><Input value={form.address} onChange={e => setForm({ ...form, address: e.target.value })} /></div>
+                        <div className="sm:col-span-2">
+                            <Label>Address</Label>
+                            <Input value={form.address} onChange={e => setForm({ ...form, address: e.target.value })} />
+                        </div>
                         <div><Label>Latitude</Label><Input type="number" step="any" value={form.latitude} onChange={e => setForm({ ...form, latitude: e.target.value })} /></div>
                         <div><Label>Longitude</Label><Input type="number" step="any" value={form.longitude} onChange={e => setForm({ ...form, longitude: e.target.value })} /></div>
                         <div className="sm:col-span-2 flex items-center gap-3">
                             <Switch checked={form.is24x7} onCheckedChange={v => setForm({ ...form, is24x7: v })} />
                             <Label>Available 24/7</Label>
                         </div>
-                        <div className="sm:col-span-2"><Label>Description</Label><Textarea rows={2} value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} /></div>
+                        <div className="sm:col-span-2">
+                            <Label>Description</Label>
+                            <Textarea rows={2} value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} />
+                        </div>
                     </div>
                     <DialogFooter>
                         <Button variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button>
@@ -246,9 +283,18 @@ export default function AdminEmergency() {
                         </DialogTitle>
                     </DialogHeader>
                     <div className="space-y-4 py-4">
-                        <div><Label>City (leave empty for broadcast to all)</Label><Input value={alertForm.city} onChange={e => setAlertForm({ ...alertForm, city: e.target.value })} placeholder="e.g. Delhi" /></div>
-                        <div><Label>Title</Label><Input value={alertForm.title} onChange={e => setAlertForm({ ...alertForm, title: e.target.value })} placeholder="Emergency Alert" /></div>
-                        <div><Label>Message *</Label><Textarea rows={3} value={alertForm.message} onChange={e => setAlertForm({ ...alertForm, message: e.target.value })} /></div>
+                        <div>
+                            <Label>City <span className="text-gray-400 font-normal">(leave empty to broadcast to all users)</span></Label>
+                            <Input value={alertForm.city} onChange={e => setAlertForm({ ...alertForm, city: e.target.value })} placeholder="e.g. Delhi" />
+                        </div>
+                        <div>
+                            <Label>Title</Label>
+                            <Input value={alertForm.title} onChange={e => setAlertForm({ ...alertForm, title: e.target.value })} placeholder="Emergency Alert" />
+                        </div>
+                        <div>
+                            <Label>Message *</Label>
+                            <Textarea rows={3} value={alertForm.message} onChange={e => setAlertForm({ ...alertForm, message: e.target.value })} />
+                        </div>
                         <div>
                             <Label>Priority</Label>
                             <Select value={alertForm.priority} onValueChange={v => setAlertForm({ ...alertForm, priority: v })}>
@@ -272,7 +318,12 @@ export default function AdminEmergency() {
                 </DialogContent>
             </Dialog>
 
-            <ConfirmDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen} title={`Delete "${deleteTarget?.name}"?`} description="This service will be permanently removed." loading={deleting} onConfirm={handleDelete} />
+            <ConfirmDialog
+                open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}
+                title={`Delete "${deleteTarget?.name}"?`}
+                description="This service will be permanently removed."
+                loading={deleting} onConfirm={handleDelete}
+            />
         </div>
     );
 }

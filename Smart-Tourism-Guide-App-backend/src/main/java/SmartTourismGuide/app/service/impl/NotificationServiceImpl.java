@@ -26,7 +26,6 @@ import java.time.LocalTime;
 import java.util.List;
 import java.util.Map;
 
-
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -39,6 +38,7 @@ public class NotificationServiceImpl implements NotificationService {
     private final SimpMessagingTemplate messagingTemplate;
 
     @Override
+    @Transactional
     public void sendBroadcast(NotificationType type, String title, String message, NotificationPriority priority) {
         log.info("Sending broadcast notification: type={}, title={}", type, title);
 
@@ -50,16 +50,16 @@ public class NotificationServiceImpl implements NotificationService {
                 .sentAt(LocalDateTime.now())
                 .build();
 
-        // Send to WebSocket topic
+        // Send via WebSocket for online users
         messagingTemplate.convertAndSend("/topic/" + type.name().toLowerCase(), notification);
 
-        // Persist for offline users (critical notifications only)
-        if (priority == NotificationPriority.CRITICAL || priority == NotificationPriority.HIGH) {
-            persistNotification(notification);
-        }
+        persistNotification(notification);
+
+        log.info("Broadcast sent and persisted: type={}, priority={}", type, priority);
     }
 
     @Override
+    @Transactional
     public void sendToUser(Long userId, NotificationDto notification) {
         log.info("Sending notification to user {}: {}", userId, notification.getTitle());
 
@@ -70,26 +70,24 @@ public class NotificationServiceImpl implements NotificationService {
         }
 
         // Check quiet hours
-        if (isQuietHours(userId)) {
-            log.debug("User in quiet hours, persisting notification: userId={}", userId);
-            persistNotification(notification);
-            return;
+        if (!isQuietHours(userId)) {
+            messagingTemplate.convertAndSendToUser(
+                    userId.toString(),
+                    "/queue/personal",
+                    notification);
+        } else {
+            log.debug("User in quiet hours, persisting only: userId={}", userId);
         }
 
-        // Send to user-specific queue
-        messagingTemplate.convertAndSendToUser(
-                userId.toString(),
-                "/queue/personal",
-                notification);
-
+        // Always persist user-specific notifications regardless of quiet hours
         notification.setUserId(userId);
-        // Always persist user-specific notifications
         persistNotification(notification);
     }
 
     @Override
+    @Transactional
     public void sendToLocation(String city, NotificationType type, String title, String message,
-            NotificationPriority priority) {
+                               NotificationPriority priority) {
         log.info("Sending location-based notification: city={}, type={}", city, type);
 
         NotificationDto notification = NotificationDto.builder()
@@ -101,10 +99,10 @@ public class NotificationServiceImpl implements NotificationService {
                 .data(Map.of("city", city))
                 .build();
 
-        // Send to location-specific topic
+        // Send via WebSocket for online users in this location topic
         messagingTemplate.convertAndSend("/topic/location/" + city.toLowerCase(), notification);
 
-        // Persist with location
+        // Persist with location so offline users see it when they reconnect
         Notification entity = Notification.builder()
                 .type(type)
                 .title(title)
@@ -118,14 +116,16 @@ public class NotificationServiceImpl implements NotificationService {
                 .build();
 
         notificationRepository.save(entity);
+        log.info("Location-based notification persisted for city: {}", city);
     }
 
     @Override
+    @Transactional
     public void sendToEventSubscribers(Long eventId, String title, String message) {
         log.info("Sending notification to event subscribers: eventId={}", eventId);
 
-        // Get users who favorited this event
         List<Long> subscribedUserIds = favoriteRepository.findUserIdsByPlaceId(eventId);
+        log.info("Found {} subscribers for eventId={}", subscribedUserIds.size(), eventId);
 
         NotificationDto notification = NotificationDto.builder()
                 .type(NotificationType.EVENT_ALERT)
@@ -136,7 +136,6 @@ public class NotificationServiceImpl implements NotificationService {
                 .sentAt(LocalDateTime.now())
                 .build();
 
-        // Send to each subscribed user
         for (Long userId : subscribedUserIds) {
             sendToUser(userId, notification);
         }
@@ -150,7 +149,7 @@ public class NotificationServiceImpl implements NotificationService {
                 .title(notificationDto.getTitle())
                 .message(notificationDto.getMessage())
                 .priority(notificationDto.getPriority())
-                .userId(notificationDto.getUserId()) // null = broadcast (visible to all users)
+                .userId(notificationDto.getUserId()) // null = broadcast visible to all
                 .data(notificationDto.getData())
                 .isRead(false)
                 .sentAt(notificationDto.getSentAt() != null ? notificationDto.getSentAt() : LocalDateTime.now())
@@ -158,7 +157,7 @@ public class NotificationServiceImpl implements NotificationService {
                 .build();
 
         notificationRepository.save(notification);
-        log.debug("Notification persisted: id={}", notification.getId());
+        log.debug("Notification persisted: type={}, userId={}", notification.getType(), notification.getUserId());
     }
 
     @Override
@@ -172,8 +171,8 @@ public class NotificationServiceImpl implements NotificationService {
     @Override
     @Transactional(readOnly = true)
     public Page<NotificationDto> getUnreadNotifications(Long userId, Pageable pageable) {
-        Page<Notification> notifications = notificationRepository.findByUserIdAndIsReadFalseOrderBySentAtDesc(userId,
-                pageable);
+        Page<Notification> notifications = notificationRepository
+                .findByUserIdAndIsReadFalseOrderBySentAtDesc(userId, pageable);
         return notifications.map(notificationMapper::toDto);
     }
 
@@ -219,7 +218,6 @@ public class NotificationServiceImpl implements NotificationService {
     public NotificationPreferenceDto getUserPreferences(Long userId) {
         UserNotificationPreference preference = preferenceRepository.findByUserId(userId)
                 .orElseGet(() -> createDefaultPreferences(userId));
-
         return notificationMapper.toPreferenceDto(preference);
     }
 
@@ -237,49 +235,37 @@ public class NotificationServiceImpl implements NotificationService {
     }
 
     @Override
-    @Scheduled(cron = "0 0 2 * * *") // Run daily at 2 AM
+    @Scheduled(cron = "0 0 2 * * *")
     @Transactional
     public void cleanupExpiredNotifications() {
         LocalDateTime now = LocalDateTime.now();
         int deletedExpired = notificationRepository.deleteExpiredNotifications(now);
-
-        // Also delete old notifications (older than 30 days)
-        LocalDateTime cutoffDate = now.minusDays(30);
-        int deletedOld = notificationRepository.deleteOldNotifications(cutoffDate);
-
+        int deletedOld = notificationRepository.deleteOldNotifications(now.minusDays(30));
         log.info("Cleaned up notifications: {} expired, {} old", deletedExpired, deletedOld);
     }
 
     private boolean shouldSendNotification(Long userId, NotificationType type) {
         return preferenceRepository.findByUserId(userId)
-                .map(pref -> {
-                    return switch (type) {
-                        case EVENT_ALERT -> pref.getEnableEventAlerts();
-                        case WEATHER_ALERT -> pref.getEnableWeatherAlerts();
-                        case EMERGENCY_ALERT -> pref.getEnableEmergencyAlerts();
-                        case RECOMMENDATION -> pref.getEnableRecommendationAlerts();
-                    };
+                .map(pref -> switch (type) {
+                    case EVENT_ALERT      -> pref.getEnableEventAlerts();
+                    case WEATHER_ALERT    -> pref.getEnableWeatherAlerts();
+                    case EMERGENCY_ALERT  -> pref.getEnableEmergencyAlerts();
+                    case RECOMMENDATION   -> pref.getEnableRecommendationAlerts();
                 })
-                .orElse(true); // Default to true if no preferences set
+                .orElse(true);
     }
 
     private boolean isQuietHours(Long userId) {
         return preferenceRepository.findByUserId(userId)
                 .map(pref -> {
-                    if (pref.getQuietHoursStart() == null || pref.getQuietHoursEnd() == null) {
-                        return false;
-                    }
-
-                    LocalTime now = LocalTime.now();
+                    if (pref.getQuietHoursStart() == null || pref.getQuietHoursEnd() == null) return false;
+                    LocalTime now   = LocalTime.now();
                     LocalTime start = pref.getQuietHoursStart();
-                    LocalTime end = pref.getQuietHoursEnd();
-
-                    // Handle overnight quiet hours (e.g., 22:00 to 07:00)
-                    if (start.isAfter(end)) {
-                        return now.isAfter(start) || now.isBefore(end);
-                    } else {
-                        return now.isAfter(start) && now.isBefore(end);
-                    }
+                    LocalTime end   = pref.getQuietHoursEnd();
+                    // Handle overnight quiet hours (e.g. 22:00 → 07:00)
+                    return start.isAfter(end)
+                            ? now.isAfter(start) || now.isBefore(end)
+                            : now.isAfter(start) && now.isBefore(end);
                 })
                 .orElse(false);
     }
@@ -293,7 +279,6 @@ public class NotificationServiceImpl implements NotificationService {
                 .enableRecommendationAlerts(true)
                 .notificationRadiusKm(10)
                 .build();
-
         return preferenceRepository.save(preference);
     }
 }
