@@ -98,7 +98,7 @@ export default function NotificationBell() {
             {isOpen && (
                 <div
                     ref={dropdownRef}
-                    className="fixed w-80 md:w-96 bg-white rounded-xl shadow-2xl overflow-hidden z-9999"
+                    className="fixed w-80 md:w-96 bg-white rounded-xl shadow-sm overflow-hidden z-9999"
                     style={{ top: dropPos.top, right: dropPos.right }}
                 >
                     {/* Header */}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion as Motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { Calendar, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -17,6 +17,7 @@ export default function FeaturedBanner({ event }) {
 }
 
 function Banner({ event }) {
+    const reduced = useReducedMotion();
     const navigate = useNavigate();
     const [currentImage, setCurrentImage] = useState(0);
 
@@ -31,24 +32,24 @@ function Banner({ event }) {
 
 
     useEffect(() => {
-        if (bannerImages.length <= 1) return;
+        if (reduced || bannerImages.length <= 1) return;
 
         const interval = setInterval(() => {
             setCurrentImage((prev) => (prev + 1) % bannerImages.length);
         }, 3000);
 
         return () => clearInterval(interval);
-    }, [bannerImages.length]);
+    }, [bannerImages.length, reduced]);
 
 
 
     return (
         <Motion.div
-            className="group relative mb-8 h-[260px] cursor-pointer overflow-hidden rounded-2xl shadow-lg md:h-[300px]"
+            className="group relative mb-8 h-[260px] cursor-pointer overflow-hidden rounded-lg shadow-sm md:h-[300px]"
             onClick={() => navigate(`/events/${event.id}`)}
-            initial={{ opacity: 0, y: 18 }}
+            initial={reduced ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
+            transition={{ duration: reduced ? 0 : 0.45, ease: 'easeOut' }}
         >
             <AnimatePresence mode="wait">
                 <Motion.img
@@ -56,10 +57,10 @@ function Banner({ event }) {
                     src={bannerImages[currentImage]}
                     alt={event.name}
                     className="absolute inset-0 h-full w-full object-cover"
-                    initial={{ opacity: 0, scale: 1.02 }}
+                    initial={reduced ? false : { opacity: 0, scale: 1.02 }}
                     animate={{ opacity: 1, scale: 1.06 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.7, ease: 'easeInOut' }}
+                    transition={{ duration: reduced ? 0 : 0.7, ease: 'easeInOut' }}
                 />
             </AnimatePresence>
 

@@ -75,8 +75,8 @@ export default function ResetPassword() {
 
     if (tokenMissing) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
-                <Card className="max-w-md w-full text-center shadow-lg rounded-2xl border border-gray-100">
+            <div className="min-h-screen flex items-center justify-center bg-background p-4">
+                <Card className="max-w-md w-full text-center shadow-sm rounded-lg border border-gray-100">
                     <CardContent className="pt-8 pb-6 space-y-3">
                         <AlertCircle className="w-12 h-12 text-red-400 mx-auto" />
                         <p className="font-semibold text-gray-800">Invalid Reset Link</p>
@@ -85,7 +85,7 @@ export default function ResetPassword() {
                         </p>
                         <Link
                             to="/forgot-password"
-                            className="inline-block mt-2 text-sm text-teal-600 hover:underline font-medium"
+                            className="inline-block mt-2 text-sm text-foreground hover:underline font-medium"
                         >
                             Request a new link
                         </Link>
@@ -97,14 +97,13 @@ export default function ResetPassword() {
 
     return (
         <div
-            className="min-h-screen flex items-center justify-center bg-gray-100 p-4"
-            style={{ fontFamily: "'Inter Tight', sans-serif" }}
+            className="min-h-screen flex items-center justify-center bg-background p-4"
         >
             <div className="w-full max-w-md">
-                <Card className="shadow-lg border border-gray-100 rounded-2xl">
+                <Card className="shadow-sm border border-gray-100 rounded-lg">
                     <CardHeader className="text-center pb-2">
-                        <div className="w-12 h-12 rounded-full bg-teal-100 flex items-center justify-center mx-auto mb-3">
-                            <Lock className="w-6 h-6 text-teal-600" />
+                        <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center mx-auto mb-3">
+                            <Lock className="w-6 h-6 text-foreground" />
                         </div>
                         <CardTitle className="text-2xl font-bold">Reset Password</CardTitle>
                         <CardDescription className="text-gray-500 text-sm">
@@ -126,7 +125,7 @@ export default function ResetPassword() {
                             <Button
                                 type="submit"
                                 disabled={loading}
-                                className="w-full bg-teal-600 hover:bg-teal-700 text-white h-10"
+                                className="w-full bg-primary hover:bg-[#eea022] text-primary-foreground h-10"
                             >
                                 {loading
                                     ? <><Loader2 className="w-4 h-4 animate-spin mr-2" /> Resetting…</>
@@ -136,7 +135,7 @@ export default function ResetPassword() {
 
                             <p className="text-center text-sm text-gray-500">
                                 Remembered it?{' '}
-                                <Link to="/login" className="text-teal-600 hover:underline font-medium">
+                                <Link to="/login" className="text-foreground hover:underline font-medium">
                                     Sign in
                                 </Link>
                             </p>

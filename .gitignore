@@ -1,0 +1,4 @@
+# Local IDE settings, macOS metadata and agent skills
+.idea/
+.DS_Store
+**/.agents/skills/

@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Local macOS metadata and agent skills
+.DS_Store
+**/.agents/skills/

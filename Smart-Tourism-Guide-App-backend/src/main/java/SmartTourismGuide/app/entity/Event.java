@@ -1,5 +1,6 @@
 package SmartTourismGuide.app.entity;
 
+import SmartTourismGuide.app.cache.CatalogChanges;
 import SmartTourismGuide.app.enums.EventCategory;
 import jakarta.persistence.*;
 import lombok.*;
@@ -17,12 +18,12 @@ import java.util.List;
 @Entity
 @Table(name = "events", indexes = {
         @Index(name = "idx_event_date", columnList = "event_date"),
-        @Index(name = "idx_city", columnList = "city"),
-        @Index(name = "idx_deleted", columnList = "deleted"),
-        @Index(name = "idx_category", columnList = "category"),
+        @Index(name = "idx_event_city", columnList = "city"),
+        @Index(name = "idx_event_deleted", columnList = "deleted"),
+        @Index(name = "idx_event_category", columnList = "category"),
         @Index(name = "idx_composite", columnList = "deleted, event_date, city")
 })
-@EntityListeners(AuditingEntityListener.class)
+@EntityListeners({AuditingEntityListener.class, CatalogChanges.class})
 @Getter
 @Setter
 @NoArgsConstructor

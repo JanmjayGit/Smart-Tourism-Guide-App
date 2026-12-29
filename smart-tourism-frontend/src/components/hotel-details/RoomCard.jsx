@@ -19,10 +19,10 @@ export default function RoomCard({
 
     return (
         <div
-            className={`group rounded-3xl border transition-all duration-300 overflow-hidden
+            className={`group rounded-lg border transition-all duration-300 overflow-hidden
         ${isSelected
-                    ? 'border-teal-500 shadow-lg bg-white'
-                    : 'border-gray-200 hover:shadow-xl hover:-translate-y-1'
+                    ? 'border-primary shadow-sm bg-white'
+                    : 'border-gray-200 hover:border-foreground/40 '
                 }`}
         >
             <div className="grid md:grid-cols-[220px_1fr]">
@@ -79,8 +79,8 @@ export default function RoomCard({
                         <Button
                             className={`rounded-xl px-5 transition-all
                                 ${isSelected
-                                    ? 'bg-teal-600 text-white shadow-md hover:bg-teal-700'
-                                    : 'bg-teal-500 hover:bg-teal-600 text-white'
+                                    ? 'bg-primary text-primary-foreground shadow-md hover:bg-[#eea022]'
+                                    : 'bg-primary hover:bg-[#eea022] text-primary-foreground'
                                 }`}
                             onClick={() => onSelect(room)}
                         >

@@ -227,14 +227,14 @@ export default function HotelDetails() {
         return (
             <div className="max-w-6xl mx-auto px-4 py-10 space-y-6">
                 <Skeleton className="h-8 w-32 rounded-xl" />
-                <Skeleton className="h-[380px] w-full rounded-3xl" />
+                <Skeleton className="h-[380px] w-full rounded-lg" />
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     <div className="lg:col-span-2 space-y-4">
                         <Skeleton className="h-8 w-3/4" />
                         <Skeleton className="h-4 w-1/2" />
                         <Skeleton className="h-32 w-full rounded-xl" />
                     </div>
-                    <Skeleton className="h-[420px] rounded-2xl" />
+                    <Skeleton className="h-[420px] rounded-lg" />
                 </div>
             </div>
         );
@@ -255,7 +255,7 @@ export default function HotelDetails() {
     const isAvailable = hotel.availabilityStatus !== false;
 
     return (
-        <div className="min-h-screen bg-white" style={{ fontFamily: "'Inter', sans-serif" }}>
+        <div className="min-h-screen bg-background">
             <div className="max-w-6xl mx-auto px-4 pt-6 pb-1">
                 <div className="flex items-center justify-between mb-2">
                     <button
@@ -285,12 +285,12 @@ export default function HotelDetails() {
                     <div className="lg:col-span-2 space-y-7">
                         <div className="flex items-start justify-between gap-4 pb-5 border-b border-gray-100">
                             <div className="min-w-0">
-                                <h1 className="text-3xl font-black text-gray-900 mb-2 leading-tight" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                                <h1 className="text-3xl font-extrabold text-gray-900 mb-2 leading-tight">
                                     {hotel.name}
                                 </h1>
                                 {(hotel.city || hotel.address) && (
                                     <p className="flex items-center gap-1.5 text-gray-500 text-sm">
-                                        <MapPin className="w-4 h-4 text-teal-500 shrink-0" />
+                                        <MapPin className="w-4 h-4 text-foreground shrink-0" />
                                         {[hotel.address, hotel.city].filter(Boolean).join(', ')}
                                     </p>
                                 )}
@@ -304,7 +304,7 @@ export default function HotelDetails() {
 
                         {hotel.description && (
                             <div className="pb-5 border-b border-gray-100">
-                                <h2 className="text-lg font-bold text-gray-900 mb-2" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                                <h2 className="text-lg font-bold text-gray-900 mb-2">
                                     About this property
                                 </h2>
                                 <p className="text-gray-600 leading-relaxed text-sm">{hotel.description}</p>
@@ -313,7 +313,7 @@ export default function HotelDetails() {
 
                         {hotel.amenities?.length > 0 && (
                             <div className="pb-5 border-b border-gray-100">
-                                <h2 className="text-lg font-bold text-gray-900 mb-3" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                                <h2 className="text-lg font-bold text-gray-900 mb-3">
                                     What this place offers
                                 </h2>
                                 <div className="grid grid-cols-2 gap-2.5">
@@ -331,7 +331,7 @@ export default function HotelDetails() {
                         )}
 
                         <div className="pb-5 border-b border-gray-100">
-                            <h2 className="text-lg font-bold text-gray-900 mb-3" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                            <h2 className="text-lg font-bold text-gray-900 mb-3">
                                 Available Room Types
                             </h2>
 
@@ -368,7 +368,7 @@ export default function HotelDetails() {
                             </div>
                             <Button
                                 variant="outline"
-                                className="rounded-xl items-center justify-center w-full text-sm bg-teal-600 text-white"
+                                className="rounded-xl items-center justify-center w-full text-sm bg-primary text-primary-foreground"
                                 onClick={() => navigate('/map', {
                                     state: { destination: { lat: hotel.latitude, lng: hotel.longitude, name: hotel.name } }
                                 })}

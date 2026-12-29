@@ -9,10 +9,10 @@ const fmtShortDate = (dateStr) => {
 
 export default function WeatherPrediction({ days = [], loading }) {
     return (
-        <div>
+        <div className="flex flex-1 flex-col">
             <h3 className="text-lg font-bold text-slate-900 mb-4">Weather Prediction</h3>
 
-            <div className="space-y-1">
+            <div className="flex flex-1 flex-col gap-1">
                 {loading ? (
                     [1, 2, 3, 4, 5].map(i => (
                         <Skeleton key={i} className="h-12 rounded-xl" />
@@ -29,7 +29,7 @@ export default function WeatherPrediction({ days = [], loading }) {
                         return (
                             <div
                                 key={i}
-                                className="flex items-center gap-3 py-3 border-b border-slate-200 last:border-0"
+                                className="flex flex-1 items-center gap-3 py-3 border-b border-slate-200 last:border-0"
                             >
                                 {/* Emoji icon — reflects actual forecast condition */}
                                 <span className="text-2xl w-8 text-center shrink-0">
@@ -46,7 +46,7 @@ export default function WeatherPrediction({ days = [], loading }) {
 
                                 {/* Right side: high/low + optional rain % */}
                                 <div className="text-right shrink-0">
-                                    <p className="text-sm font-bold text-[#FF8C00]">
+                                    <p className="text-sm font-bold text-foreground">
                                         {day.high}° / {day.low}°
                                     </p>
                                     {showPop && (

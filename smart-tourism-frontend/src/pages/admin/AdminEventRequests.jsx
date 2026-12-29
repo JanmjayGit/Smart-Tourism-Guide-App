@@ -60,20 +60,20 @@ export default function AdminEventRequests() {
     );
 
     return (
-        <div className="p-6 max-w-6xl mx-auto" style={{ fontFamily: "'Inter', sans-serif" }}>
+        <div className="p-6 max-w-6xl mx-auto">
             {/* Header */}
             <div className="flex items-center justify-between mb-8">
                 <div>
-                    <h1 className="text-2xl font-black text-gray-900" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                    <h1 className="text-2xl font-extrabold text-gray-900">
                         Event Verification Requests
                     </h1>
                     <p className="text-sm text-gray-400 mt-0.5">Review and approve user-submitted events</p>
                 </div>
                 <div className="flex items-center gap-3">
-                    <Badge className="bg-indigo-50 text-black border-indigo-500 border">
+                    <Badge className="bg-secondary text-black border-primary border">
                         <Clock className="w-3.5 h-3.5 mr-1.5" /> {events.length} Pending
                     </Badge>
-                    <Button variant="outline" size="sm" onClick={fetchPending} className="rounded-xl gap-2 bg-indigo-600 text-white border-indigo-500 hover:bg-indigo-700">
+                    <Button variant="outline" size="sm" onClick={fetchPending} className="rounded-xl gap-2 bg-primary text-primary-foreground border-primary hover:bg-[#eea022]">
                         <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
                         Refresh
                     </Button>
@@ -90,18 +90,18 @@ export default function AdminEventRequests() {
             {/* List */}
             {loading ? (
                 <div className="flex items-center justify-center py-20">
-                    <Loader2 className="w-8 h-8 animate-spin text-teal-500" />
+                    <Loader2 className="w-8 h-8 animate-spin text-foreground" />
                 </div>
             ) : filtered.length === 0 ? (
                 <div className="text-center py-20">
-                    <CheckCircle2 className="w-12 h-12 text-indigo-600 mx-auto mb-3" />
+                    <CheckCircle2 className="w-12 h-12 text-foreground mx-auto mb-3" />
                     <p className="font-semibold text-gray-600">No pending event requests</p>
                     <p className="text-sm text-gray-500">All caught up!</p>
                 </div>
             ) : (
                 <div className="space-y-4">
                     {filtered.map(event => (
-                        <div key={event.id} className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow">
+                        <div key={event.id} className="bg-white border border-gray-100 rounded-lg p-5 shadow-sm hover:border-foreground/40 transition-shadow">
                             <div className="flex items-start gap-4">
                                 {/* Image */}
                                 <div className="w-20 h-20 rounded-xl overflow-hidden bg-gray-100 shrink-0">
@@ -153,7 +153,7 @@ export default function AdminEventRequests() {
                                     </Button>
                                     <Button
                                         size="sm"
-                                        className="rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white gap-1.5"
+                                        className="rounded-xl bg-primary hover:bg-[#eea022] text-primary-foreground gap-1.5"
                                         onClick={() => handleVerify(event.id)}
                                         disabled={actionLoading === `verify-${event.id}`}
                                     >

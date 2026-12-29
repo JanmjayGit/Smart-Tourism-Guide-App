@@ -41,7 +41,7 @@ const TABS = [
 
 function CardSkeleton() {
     return (
-        <div className="flex gap-4 p-4 rounded-2xl border border-gray-100 bg-white animate-pulse">
+        <div className="flex gap-4 p-4 rounded-lg border border-gray-100 bg-white animate-pulse">
             <div className="w-16 h-16 rounded-xl bg-gray-200 shrink-0" />
             <div className="flex-1 space-y-2 py-1">
                 <div className="h-3.5 bg-gray-200 rounded w-2/3" />
@@ -175,8 +175,8 @@ export default function MyContributions() {
                             onClick={() => setActiveTab(id)}
                             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold
                                         border transition-all duration-200 ${active
-                                    ? 'bg-teal-600 text-white border-teal-600 shadow-sm shadow-teal-200'
-                                    : 'bg-white text-gray-500 border-gray-200 hover:border-teal-300 hover:text-teal-600'
+                                    ? 'bg-primary text-primary-foreground border-primary shadow-sm shadow-none'
+                                    : 'bg-white text-gray-500 border-gray-200 hover:border-border hover:text-foreground'
                                 }`}
                         >
                             <Icon className="w-4 h-4" />
@@ -198,7 +198,7 @@ export default function MyContributions() {
                 </div>
             ) : items.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-14 text-center space-y-4">
-                    <div className="w-16 h-16 rounded-2xl bg-gray-100 flex items-center justify-center">
+                    <div className="w-16 h-16 rounded-lg bg-gray-100 flex items-center justify-center">
                         {activeCfg && <activeCfg.Icon className="w-8 h-8 text-gray-300" />}
                     </div>
                     <div>
@@ -207,8 +207,8 @@ export default function MyContributions() {
                     </div>
                     <button
                         onClick={() => navigate(activeCfg?.addRoute)}
-                        className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-teal-600 text-white
-                                   text-sm font-semibold hover:bg-teal-700 transition-colors"
+                        className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground
+                                   text-sm font-semibold hover:bg-[#eea022] transition-colors"
                     >
                         <Plus className="w-4 h-4" />
                         Add {activeCfg?.label}

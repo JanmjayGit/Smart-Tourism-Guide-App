@@ -24,7 +24,7 @@ export default function HotelCard({ hotel }) {
             onKeyDown={(e) => e.key === "Enter" && navigate(`/hotels/${hotel.id}`)}
         >
             {/* Image */}
-            <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-gray-100 transistion-all duration-200 ease-out hover:-translate-y-3 hover:shadow-2xl">
+            <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-gray-100 transistion-all duration-200 ease-out  hover:border-foreground/40">
                 {images[0] ? (
                     <img
                         src={images[0]}
@@ -40,7 +40,7 @@ export default function HotelCard({ hotel }) {
 
                 {/* Rating */}
                 {hotel.rating != null && (
-                    <div className="absolute top-3 left-3 flex items-center gap-1 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-full text-xs font-semibold shadow-sm">
+                    <div className="absolute top-3 left-3 flex items-center gap-1 bg-paper px-2 py-1 rounded-full text-xs font-semibold shadow-sm">
                         <Star className="w-3 h-3 fill-black" />
                         {Number(hotel.rating).toFixed(1)}
                     </div>

@@ -1,5 +1,6 @@
+import { EventsIcon } from '@/components/ui/TravelIcons';
 import { useNavigate } from 'react-router-dom';
-import { Calendar, MapPin, ArrowRight } from 'lucide-react';
+import { MapPin, ArrowRight } from 'lucide-react';
 import { useEvents } from '@/hooks/useEvents';
 import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -22,14 +23,15 @@ export default function EventsCard() {
     };
 
     return (
-        <Card className="p-6 rounded-2xl shadow-lg border-white/50 bg-gray-50 shadow-organic flex flex-col h-full min-h-[350px]">
-            <div className="flex items-center justify-between mb-6">
-                <h3 className="font-dmsans text-lg font-bold text-[#1a2b38] flex items-center gap-2">
+        <Card className="p-6 bg-paper gap-4">
+            <div className="flex items-center justify-between">
+                <h3 className="font-dmsans text-lg font-bold text-foreground flex items-center gap-2">
+                    <EventsIcon className="hidden shrink-0 sm:block" />
                     Upcoming Events
                 </h3>
                 <button
                     onClick={() => navigate('/events')}
-                    className="text-teal-700 bg-teal-100 px-4 py-1.5 flex items-center gap-1 rounded-full text-xs font-semibold hover:bg-teal-200 transition-colors"
+                    className="text-foreground bg-secondary px-4 py-1.5 flex items-center gap-1 rounded-xl text-xs font-semibold hover:bg-secondary transition-colors"
                 >
                     See all <span className="ml-1"><ArrowRight className="w-4 h-4" /></span>
                 </button>
@@ -41,7 +43,7 @@ export default function EventsCard() {
                         {[1, 2, 3].map(i => <Skeleton key={i} className="h-16 w-full rounded-xl" />)}
                     </div>
                 ) : error || upcomingEvents.length === 0 ? (
-                    <div className="text-center text-gray-400 text-sm py-10">
+                    <div className="text-left text-muted-foreground text-sm py-4">
                         {error ? 'Failed to load events.' : 'No upcoming events found.'}
                     </div>
                 ) : (
@@ -55,17 +57,17 @@ export default function EventsCard() {
                                 <div
                                     key={ev.id}
                                     onClick={() => navigate(`/events/${ev.id}`)}
-                                    className={`flex items-center gap-4 p-3 rounded-xl hover:bg-teal-50/50 transition-colors cursor-pointer group ${i < upcomingEvents.length - 1 ? 'border-b border-gray-100' : ''}`}
+                                    className={`flex items-center gap-4 p-3 rounded-xl hover:bg-secondary/50 transition-colors cursor-pointer group ${i < upcomingEvents.length - 1 ? 'border-b border-gray-100' : ''}`}
                                 >
                                     {/* Date Box */}
-                                    <div className="w-12 h-14 rounded-lg bg-teal-50/80 flex flex-col items-center justify-center border border-teal-100 group-hover:bg-white group-hover:border-teal-200 transition-all shadow-sm">
-                                        <span className="text-[10px] font-bold text-gray-900 uppercase tracking-widest">{month}</span>
-                                        <span className="text-lg font-black text-[#1a2b38] leading-tight">{day}</span>
+                                    <div className="w-12 h-14 rounded-lg bg-secondary/80 flex flex-col items-center justify-center border border-border group-hover:bg-white group-hover:border-border transition-all shadow-sm">
+                                        <span className="text-[10px] font-bold text-gray-900 ">{month}</span>
+                                        <span className="text-lg font-extrabold text-foreground leading-tight">{day}</span>
                                     </div>
 
                                     {/* Content */}
                                     <div className="flex-1 min-w-0">
-                                        <h4 className="font-bold text-[#1a2b38] text-sm truncate group-hover:text-gray-900 transition-colors">
+                                        <h4 className="font-bold text-foreground text-sm truncate group-hover:text-gray-900 transition-colors">
                                             {ev.name}
                                         </h4>
                                         <p className="text-xs text-[#6b7f8e] mt-0.5 truncate flex items-center gap-1">

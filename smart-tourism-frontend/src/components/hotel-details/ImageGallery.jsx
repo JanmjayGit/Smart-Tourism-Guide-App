@@ -7,7 +7,7 @@ export default function ImageGallery({ images = [] }) {
 
     if (!images.length) {
         return (
-            <div className="h-[380px] bg-gradient-to-br from-teal-50 to-gray-100 rounded-3xl flex items-center justify-center mb-8">
+            <div className="h-[380px] bg-gradient-to-br from-teal-50 to-gray-100 rounded-lg flex items-center justify-center mb-8">
                 <span className="text-6xl">🎉</span>
             </div>
         );
@@ -29,7 +29,7 @@ export default function ImageGallery({ images = [] }) {
 
                 {/* IMAGE GRID */}
                 <div
-                    className={`grid gap-2 rounded-3xl overflow-hidden mb-8 h-[380px]
+                    className={`grid gap-2 rounded-lg overflow-hidden mb-8 h-[380px]
                     ${gridImages.length >= 3
                             ? "grid-cols-4 grid-rows-2"
                             : gridImages.length === 2
@@ -60,7 +60,7 @@ export default function ImageGallery({ images = [] }) {
                 {images.length > 1 && (
                     <button
                         onClick={() => setLightboxIdx(0)}
-                        className="absolute bottom-6 right-6 bg-white/90 backdrop-blur px-4 py-2 rounded-xl text-sm font-semibold shadow-lg hover:bg-white"
+                        className="absolute bottom-6 right-6 bg-white/90 backdrop-blur px-4 py-2 rounded-xl text-sm font-semibold shadow-sm hover:bg-white"
                     >
                         Show all photos
                     </button>

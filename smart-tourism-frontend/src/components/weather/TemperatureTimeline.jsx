@@ -159,7 +159,7 @@ export default function TemperatureTimeline({ hourly }) {
 
             {/* Header */}
             <div style={{
-                display: 'flex', alignItems: 'flex-start',
+                display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'flex-start',
                 justifyContent: 'space-between', marginBottom: '16px',
                 position: 'relative', zIndex: 1,
             }}>

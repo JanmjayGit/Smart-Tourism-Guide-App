@@ -35,7 +35,7 @@ function RequestCard({ hotel, onApprove, onReject }) {
     };
 
     return (
-        <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm flex flex-col sm:flex-row">
+        <div className="bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm flex flex-col sm:flex-row">
             {/* Image */}
             <div className="sm:w-40 h-36 sm:h-auto bg-gray-100 shrink-0">
                 {img ? (
@@ -56,7 +56,7 @@ function RequestCard({ hotel, onApprove, onReject }) {
                             </p>
                         )}
                     </div>
-                    <Badge className="bg-indigo-100 text-indigo-600 shrink-0">Pending</Badge>
+                    <Badge className="bg-secondary text-foreground shrink-0">Pending</Badge>
                 </div>
 
                 {hotel.description && (
@@ -72,7 +72,7 @@ function RequestCard({ hotel, onApprove, onReject }) {
                 <div className="flex gap-2">
                     <Button
                         size="sm"
-                        className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl gap-1.5"
+                        className="bg-primary hover:bg-[#eea022] text-primary-foreground rounded-xl gap-1.5"
                         onClick={handleApprove}
                         disabled={approving || rejecting}
                     >
@@ -136,13 +136,13 @@ export default function AdminHotelRequests() {
             {/* Page Header */}
             <div className="flex items-center justify-between mb-6">
                 <div>
-                    <h1 className="text-2xl font-black text-gray-900" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                    <h1 className="text-2xl font-extrabold text-gray-900">
                         Hotel Requests
                     </h1>
                     <p className="text-gray-500 text-sm">User-submitted hotels awaiting review.</p>
                 </div>
                 {hotels.length > 0 && (
-                    <Badge className="bg-indigo-100 text-indigo-600 text-sm px-3 py-1">
+                    <Badge className="bg-secondary text-foreground text-sm px-3 py-1">
                         <Building2 className="w-3.5 h-3.5 mr-1.5" />
                         {hotels.length} pending
                     </Badge>
@@ -151,11 +151,11 @@ export default function AdminHotelRequests() {
 
             {loading ? (
                 <div className="space-y-4">
-                    {[1, 2, 3].map(i => <Skeleton key={i} className="h-40 w-full rounded-2xl" />)}
+                    {[1, 2, 3].map(i => <Skeleton key={i} className="h-40 w-full rounded-lg" />)}
                 </div>
             ) : hotels.length === 0 ? (
                 <div className="text-center py-20 space-y-3">
-                    <CheckCircle2 className="mx-auto w-12 h-12 text-indigo-600" />
+                    <CheckCircle2 className="mx-auto w-12 h-12 text-foreground" />
                     <h3 className="text-xl font-bold text-gray-700">All caught up!</h3>
                     <p className="text-gray-500 text-sm">No pending hotel submission requests.</p>
                 </div>

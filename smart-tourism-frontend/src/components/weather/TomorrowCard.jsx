@@ -77,7 +77,7 @@ function getTravelTip(condition = '', temp = null) {
 }
 
 export default function TomorrowCard({ cityName, tomorrow, currentTemp }) {
-    const condition = tomorrow?.condition ?? 'Clear';
+    const condition = tomorrow?.condition ?? '';
     const highTemp = tomorrow?.high ?? null;
     const lowTemp = tomorrow?.low ?? null;
     const humidity = tomorrow?.humidity ?? null;

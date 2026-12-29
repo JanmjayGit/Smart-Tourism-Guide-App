@@ -63,9 +63,9 @@ export default function LoginForm() {
     };
 
     return (
-        <Card className="w-full max-w-md mx-auto shadow-lg border border-gray-100 rounded-2xl">
+        <Card className="w-full max-w-md mx-auto shadow-sm border border-gray-100 rounded-lg">
             <CardHeader className="space-y-1">
-                <CardTitle className="text-3xl font-bold text-center">Welcome Back</CardTitle>
+                <CardTitle className="text-3xl font-bold text-center">Sign in to VayGo</CardTitle>
                 <CardDescription className="text-center text-gray-500">
                     Sign in to your VayGo account
                 </CardDescription>
@@ -74,7 +74,7 @@ export default function LoginForm() {
             <CardContent className={"-mb-2"}>
                 {/* Success banner */}
                 {successMsg && (
-                    <div className="mb-4 px-3 py-2.5 bg-teal-50 border border-teal-100 rounded-lg text-sm text-teal-700 font-medium">
+                    <div className="mb-4 px-3 py-2.5 bg-secondary border border-border rounded-lg text-sm text-foreground font-medium">
                         {successMsg}
                     </div>
                 )}
@@ -104,7 +104,7 @@ export default function LoginForm() {
                             <Label htmlFor="password">Password</Label>
                             <Link
                                 to="/forgot-password"
-                                className="text-xs text-teal-600 hover:underline font-medium"
+                                className="text-xs text-foreground hover:underline font-medium"
                             >
                                 Forgot password?
                             </Link>
@@ -144,7 +144,7 @@ export default function LoginForm() {
                     <Button
                         type="submit"
                         disabled={loading}
-                        className="w-full bg-teal-600 hover:bg-teal-700 text-white h-10"
+                        className="w-full bg-primary hover:bg-[#eea022] text-primary-foreground h-10"
                     >
                         {loading
                             ? <><Loader2 className="w-4 h-4 animate-spin mr-2" /> Signing in…</>
@@ -157,7 +157,7 @@ export default function LoginForm() {
             <CardFooter className="flex justify-center border-t pt-4 mb-1 ">
                 <p className="text-sm text-gray-600">
                     Don't have an account?{' '}
-                    <Link to="/register" className="text-teal-600 hover:underline font-medium">
+                    <Link to="/register" className="text-foreground hover:underline font-medium">
                         Sign up
                     </Link>
                 </p>

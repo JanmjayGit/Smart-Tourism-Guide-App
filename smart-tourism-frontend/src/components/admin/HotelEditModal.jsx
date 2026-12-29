@@ -11,7 +11,7 @@ export default function HotelEditModal({
 }) {
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 overflow-y-auto">
-            <div className="w-full max-w-5xl rounded-2xl bg-white shadow-2xl max-h-[92vh] overflow-y-auto">
+            <div className="w-full max-w-5xl rounded-lg bg-white shadow-sm max-h-[92vh] overflow-y-auto">
 
                 {/* Header */}
                 <div className="sticky top-0 z-10 flex items-center justify-between border-b bg-white px-6 py-4">
@@ -29,7 +29,7 @@ export default function HotelEditModal({
                 <div className="p-6 space-y-8">
                     {/* Basic Info */}
                     <section className="space-y-4">
-                        <h3 className="text-sm font-semibold text-slate-700 uppercase tracking-wide border-b pb-2">
+                        <h3 className="text-sm font-semibold text-slate-700  border-b pb-2">
                             Basic Information
                         </h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -64,7 +64,7 @@ export default function HotelEditModal({
 
                     {/* Location */}
                     <section className="space-y-4">
-                        <h3 className="text-sm font-semibold text-slate-700 uppercase tracking-wide border-b pb-2">Location</h3>
+                        <h3 className="text-sm font-semibold text-slate-700  border-b pb-2">Location</h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
                                 <label className="text-sm text-slate-600">Latitude</label>
@@ -83,7 +83,7 @@ export default function HotelEditModal({
 
                     {/* Hotel Details */}
                     <section className="space-y-4">
-                        <h3 className="text-sm font-semibold text-slate-700 uppercase tracking-wide border-b pb-2">Hotel Details</h3>
+                        <h3 className="text-sm font-semibold text-slate-700  border-b pb-2">Hotel Details</h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
                                 <label className="text-sm text-slate-600">Price Per Night</label>
@@ -136,7 +136,7 @@ export default function HotelEditModal({
 
                     {/* Photos */}
                     <section className="space-y-4">
-                        <h3 className="text-sm font-semibold text-slate-700 uppercase tracking-wide border-b pb-2">Hotel Photos</h3>
+                        <h3 className="text-sm font-semibold text-slate-700  border-b pb-2">Hotel Photos</h3>
                         <CloudinaryUpload
                             value={form.imageUrls || []}
                             onChange={(urls) => setForm({ ...form, imageUrls: urls })}
@@ -146,7 +146,7 @@ export default function HotelEditModal({
 
                 {/* Footer */}
                 <div className="sticky bottom-0 flex justify-end gap-3 border-t bg-white px-6 py-4">
-                    <Button variant="outline" className="bg-teal-50 border-teal-500 text-black hover:bg-teal-500 hover:text-white"
+                    <Button variant="outline" className="bg-secondary border-primary text-black hover:bg-[#eea022] hover:text-white"
                         onClick={onClose}>Cancel</Button>
                     <Button className="bg-gray-800 hover:bg-gray-700" onClick={onSave}>Update Hotel</Button>
                 </div>

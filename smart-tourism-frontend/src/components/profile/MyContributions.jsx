@@ -71,7 +71,7 @@ function ContributionCard({ item, type, onDelete }) {
                 <button
                     onClick={() => navigate(editRoute)}
                     title="Edit"
-                    className="p-1.5 rounded-lg text-gray-400 hover:text-teal-600 hover:bg-teal-50 transition-colors"
+                    className="p-1.5 rounded-lg text-gray-400 hover:text-foreground hover:bg-secondary transition-colors"
                 >
                     <Edit2 className="w-3.5 h-3.5" />
                 </button>
@@ -171,7 +171,7 @@ export default function MyContributions() {
                         <Icon className="w-3.5 h-3.5" />
                         {label}
                         {contributions[key]?.length > 0 && (
-                            <span className={`ml-0.5 text-[10px] font-bold px-1.5 py-0.5 rounded-full ${activeTab === key ? 'bg-teal-100 text-teal-700' : 'bg-gray-200 text-gray-600'}`}>
+                            <span className={`ml-0.5 text-[10px] font-bold px-1.5 py-0.5 rounded-full ${activeTab === key ? 'bg-secondary text-foreground' : 'bg-gray-200 text-gray-600'}`}>
                                 {contributions[key].length}
                             </span>
                         )}
@@ -182,7 +182,7 @@ export default function MyContributions() {
             {/* Content */}
             {loading ? (
                 <div className="flex items-center justify-center py-8">
-                    <Loader2 className="w-5 h-5 animate-spin text-teal-500" />
+                    <Loader2 className="w-5 h-5 animate-spin text-foreground" />
                 </div>
             ) : activeItems.length === 0 ? (
                 <div className="text-center py-10 text-gray-400">

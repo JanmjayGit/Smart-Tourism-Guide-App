@@ -1,8 +1,9 @@
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { PlacesIcon, EventsIcon, HotelIcon, EmergencyIcon } from '@/components/ui/TravelIcons';
+import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import {
-    LayoutDashboard, MapPin, Calendar, MessageSquare,
-    Siren, Bell, Users, ChevronLeft, Shield, LogOut, ExternalLink, Hotel, PlusCircle
+    LayoutDashboard, MessageSquare,
+    Bell, Users, ChevronLeft, LogOut, ExternalLink, PlusCircle
 } from 'lucide-react';
 import { useState } from 'react';
 import { Badge } from '@/components/ui/badge';
@@ -17,20 +18,20 @@ const NAV_SECTIONS = [
     {
         label: 'Content',
         items: [
-            { path: '/admin/places', label: 'Places', icon: MapPin },
-            { path: '/admin/events', label: 'Events', icon: Calendar },
+            { path: '/admin/places', label: 'Places', icon: PlacesIcon },
+            { path: '/admin/events', label: 'Events', icon: EventsIcon },
             { path: '/admin/reviews', label: 'Reviews', icon: MessageSquare, badge: 'Mod' },
-            { path: '/admin/event-requests', label: 'Event Requests', icon: Calendar, badge: 'New' },
-            { path: '/admin/place-requests', label: 'Place Requests', icon: MapPin, badge: 'New' },
-            { path: '/admin/hotels', label: 'All Hotels', icon: Hotel },
-            // { path: '/admin/hotel-requests', label: 'Hotel Requests', icon: Hotel, badge: 'New' },
+            { path: '/admin/event-requests', label: 'Event Requests', icon: EventsIcon, badge: 'New' },
+            { path: '/admin/place-requests', label: 'Place Requests', icon: PlacesIcon, badge: 'New' },
+            { path: '/admin/hotels', label: 'All Hotels', icon: HotelIcon },
+            // { path: '/admin/hotel-requests', label: 'Hotel Requests', icon: HotelIcon, badge: 'New' },
             { path: '/admin/add-hotel', label: 'Add Hotel', icon: PlusCircle },
         ]
     },
     {
         label: 'Operations',
         items: [
-            { path: '/admin/emergency', label: 'Emergency', icon: Siren },
+            { path: '/admin/emergency', label: 'Emergency', icon: EmergencyIcon },
             { path: '/admin/notifications', label: 'Notifications', icon: Bell },
             { path: '/admin/users', label: 'Users', icon: Users },
         ]
@@ -40,7 +41,6 @@ const NAV_SECTIONS = [
 export default function AdminSidebar() {
     const { user, logout } = useAuth();
     const location = useLocation();
-    const navigate = useNavigate();
     const [collapsed, setCollapsed] = useState(false);
 
     const isActive = (item) =>
@@ -50,16 +50,14 @@ export default function AdminSidebar() {
 
     return (
         <aside
-            className={`fixed left-0 top-0 h-screen bg-white border-r border-slate-200 flex flex-col transition-all duration-300 z-40 ${collapsed ? 'w-[68px]' : 'w-[240px]'
+            className={`fixed left-0 top-0 h-screen bg-sidebar border-r border-slate-200 flex flex-col transition-all duration-300 z-40 ${collapsed ? 'w-[68px]' : 'w-[240px]'
                 }`}
         >
             {/* Branding strip */}
             <div className={`flex items-center h-16 px-4 border-b border-slate-100 shrink-0 ${collapsed ? 'justify-center' : 'justify-between'}`}>
                 {!collapsed && (
                     <div className="flex items-center gap-2.5">
-                        <div className="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center">
-                            <Shield className="w-3.5 h-3.5 text-white" />
-                        </div>
+                        <img src="/vaygo.svg" alt="" width="28" height="28" />
                         <div>
                             <p className="text-[13px] font-bold text-slate-800 leading-none">Admin Panel</p>
                             <p className="text-[10px] text-slate-400 mt-0.5">VayGo</p>
@@ -79,7 +77,7 @@ export default function AdminSidebar() {
                 {NAV_SECTIONS.map((section) => (
                     <div key={section.label}>
                         {!collapsed && (
-                            <p className="px-2 mb-1.5 text-[10px] font-semibold uppercase tracking-widest text-slate-400">
+                            <p className="px-2 mb-1.5 text-[10px] font-semibold  text-slate-400">
                                 {section.label}
                             </p>
                         )}
@@ -95,13 +93,13 @@ export default function AdminSidebar() {
                                         className={`flex items-center gap-3 rounded-lg transition-all duration-150 group
                                             ${collapsed ? 'justify-center px-0 py-2.5' : 'px-3 py-2.5'}
                                             ${active
-                                                ? 'bg-indigo-50 text-indigo-700'
+                                                ? 'bg-secondary text-foreground'
                                                 : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                                             }`}
                                     >
-                                        <Icon className={`w-[18px] h-[18px] shrink-0 ${active ? 'text-indigo-600' : 'text-slate-400 group-hover:text-slate-600'}`} />
+                                        <Icon className={`w-[18px] h-[18px] shrink-0 ${active ? 'text-foreground' : 'text-slate-400 group-hover:text-slate-600'}`} />
                                         {!collapsed && (
-                                            <span className={`text-[13.5px] font-medium flex-1 ${active ? 'text-indigo-700' : ''}`}>
+                                            <span className={`text-sm font-medium flex-1 ${active ? 'text-foreground' : ''}`}>
                                                 {item.label}
                                             </span>
                                         )}
@@ -111,7 +109,7 @@ export default function AdminSidebar() {
                                             </Badge>
                                         )}
                                         {active && !collapsed && (
-                                            <div className="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0" />
+                                            <div className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
                                         )}
                                     </Link>
                                 );
@@ -127,7 +125,7 @@ export default function AdminSidebar() {
                 <Link
                     to="/dashboard"
                     title="Go to user site"
-                    className={`flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 transition-colors border-b border-slate-100 ${collapsed ? 'justify-center' : ''}`}
+                    className={`flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-foreground hover:bg-secondary transition-colors border-b border-slate-100 ${collapsed ? 'justify-center' : ''}`}
                 >
                     <ExternalLink className="w-4 h-4 shrink-0" />
                     {!collapsed && <span className="text-[13px] font-medium">View Site</span>}
@@ -135,8 +133,8 @@ export default function AdminSidebar() {
 
                 {/* User info + logout */}
                 <div className={`flex items-center gap-2.5 px-3 py-3 ${collapsed ? 'justify-center' : ''}`}>
-                    <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center shrink-0">
-                        <span className="text-xs font-bold text-indigo-700">{initials}</span>
+                    <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center shrink-0">
+                        <span className="text-xs font-bold text-foreground">{initials}</span>
                     </div>
                     {!collapsed && (
                         <div className="flex-1 min-w-0">
@@ -146,7 +144,7 @@ export default function AdminSidebar() {
                     )}
                     {!collapsed && (
                         <button
-                            onClick={() => { logout(); navigate('/login'); }}
+                            onClick={logout}
                             className="p-1.5 rounded-md text-slate-400 hover:text-red-500 hover:bg-red-50 transition-all cursor-pointer"
                             title="Logout"
                         >

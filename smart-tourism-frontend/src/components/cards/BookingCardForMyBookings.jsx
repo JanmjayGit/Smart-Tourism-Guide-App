@@ -38,7 +38,7 @@ function formatDate(d) {
 function StatItem({ label, value, valueClass = '' }) {
     return (
         <div className="min-w-0">
-            <p className="text-[10px] uppercase tracking-wider font-semibold text-gray-400 mb-0.5">
+            <p className="text-[10px]  font-semibold text-gray-400 mb-0.5">
                 {label}
             </p>
             <p className={`text-sm font-semibold text-gray-800 truncate ${valueClass}`}>
@@ -78,13 +78,13 @@ export default function BookingCard({ booking, onCancel }) {
         : '—';
 
     return (
-        <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden
+        <div className="bg-white border border-gray-200 rounded-lg overflow-hidden
                         hover:border-gray-300 hover:shadow-sm transition-all duration-200">
             <div className="flex flex-col sm:flex-row">
 
                 {/* ── Image — row on sm+, hidden on xs to save space ── */}
                 <div
-                    className="hidden sm:block sm:w-36 md:w-44 shrink-0 bg-teal-50
+                    className="hidden sm:block sm:w-36 md:w-44 shrink-0 bg-secondary
                                 cursor-pointer overflow-hidden"
                     onClick={() => navigate(`/hotels/${booking.hotelId}`)}
                 >
@@ -107,7 +107,7 @@ export default function BookingCard({ booking, onCancel }) {
 
                     {/* Mobile-only image strip */}
                     <div
-                        className="sm:hidden w-full h-32 rounded-xl bg-teal-50 overflow-hidden
+                        className="sm:hidden w-full h-32 rounded-xl bg-secondary overflow-hidden
                                    cursor-pointer mb-0.5"
                         onClick={() => navigate(`/hotels/${booking.hotelId}`)}
                     >
@@ -129,7 +129,7 @@ export default function BookingCard({ booking, onCancel }) {
                         <div className="min-w-0 flex-1">
                             <h3
                                 className="font-bold text-gray-900 text-[14px] sm:text-[15px]
-                                           leading-snug cursor-pointer hover:text-teal-700
+                                           leading-snug cursor-pointer hover:text-foreground
                                            transition-colors truncate"
                                 onClick={() => navigate(`/hotels/${booking.hotelId}`)}
                             >
@@ -166,7 +166,7 @@ export default function BookingCard({ booking, onCancel }) {
                         <StatItem
                             label="Total"
                             value={`₹${Number(booking.totalPrice).toLocaleString('en-IN')}`}
-                            valueClass="font-black text-gray-900"
+                            valueClass="font-extrabold text-gray-900"
                         />
                         <StatItem label="Check-in" value={formatDate(booking.checkIn)} />
                         <StatItem label="Check-out" value={formatDate(booking.checkOut)} />

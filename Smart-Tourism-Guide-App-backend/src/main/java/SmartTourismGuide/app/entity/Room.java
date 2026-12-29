@@ -1,5 +1,6 @@
 package SmartTourismGuide.app.entity;
 
+import SmartTourismGuide.app.cache.CatalogChanges;
 import SmartTourismGuide.app.enums.RoomType;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -11,6 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
+@EntityListeners(CatalogChanges.class)
 @Table(name = "rooms", indexes = {
         @Index(name = "idx_room_hotel", columnList = "hotel_id"),
         @Index(name = "idx_room_type", columnList = "room_type, hotel_id")

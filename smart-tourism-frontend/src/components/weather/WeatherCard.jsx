@@ -1,71 +1,11 @@
-// export default function WeatherCard({ weather }) {
-//     const temp = weather ? `${Math.round(weather.temperature)}°C` : '—';
-//     const feels = weather ? `${Math.round(weather.feelsLike)}°C` : null;
-//     const vis = weather?.visibility ? `${(weather.visibility / 1000).toFixed(1)} km` : '—';
-
-//     return (
-//         <div
-//             className="rounded-3xl shadow-lg overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-//             style={{ background: 'linear-gradient(135deg, #c8e8f7 0%, #dbeffe 40%, #f5e6cb 100%)' }}
-//         >
-//             <div className="p-5 relative">
-//                 {/* Inline cloud + sun illustration */}
-//                 <svg className="absolute right-3 top-2 opacity-80" width="120" height="90" viewBox="0 0 120 90">
-//                     <circle cx="88" cy="28" r="22" fill="#FFD166" opacity="0.9" />
-//                     <circle cx="88" cy="28" r="16" fill="#FFEB99" opacity="0.7" />
-//                     <ellipse cx="45" cy="58" rx="36" ry="22" fill="white" opacity="0.95" />
-//                     <ellipse cx="65" cy="52" rx="28" ry="18" fill="white" opacity="0.9" />
-//                     <ellipse cx="30" cy="62" rx="22" ry="14" fill="white" opacity="0.85" />
-//                     <ellipse cx="60" cy="68" rx="40" ry="18" fill="#e0f0ff" opacity="0.6" />
-//                 </svg>
-
-//                 {/* Label */}
-//                 <div className="mb-2">
-//                     <p className="text-lg font-bold text-slate-800">Weather</p>
-//                     <p className="text-md text-slate-600">What's the weather.</p>
-//                 </div>
-
-//                 {/* Temperature */}
-//                 <div className="mt-6">
-//                     <div className="flex items-end gap-2">
-//                         <span className="text-5xl font-extrabold text-slate-800">{temp}</span>
-//                         {feels && <span className="text-md text-slate-600 mb-2">{feels}</span>}
-//                     </div>
-//                     <p className="text-md text-slate-800 mt-1 capitalize">
-//                         {weather?.description || weather?.condition || '—'}
-//                     </p>
-//                 </div>
-
-//                 {/* Stat pills */}
-//                 <div className="flex gap-8 mt-5">
-//                     <div className="rounded-2xl px-6 py-4 bg-slate-800 text-white text-center">
-//                         <p className="text-[14px] opacity-60">Pressure</p>
-//                         <p className="text-md font-semibold">{weather?.pressure || '—'} mb</p>
-//                     </div>
-//                     <div className="rounded-2xl px-6 py-4 bg-green-500 text-white text-center">
-//                         <p className="text-[14px] opacity-90">Visibility</p>
-//                         <p className="text-md font-semibold">{vis}</p>
-//                     </div>
-//                     <div className="rounded-2xl px-6 py-4 bg-white text-slate-700 text-center">
-//                         <p className="text-[14px] text-slate-600">Humidity</p>
-//                         <p className="text-md font-semibold">{weather?.humidity || '—'}%</p>
-//                     </div>
-//                 </div>
-
-//             </div>
-//         </div>
-//     );
-// }
-
-
 export default function WeatherCard({ weather }) {
-    const temp = weather ? `${Math.round(weather.temperature)}°C` : '—';
-    const feels = weather ? `${Math.round(weather.feelsLike)}°C` : null;
-    const vis = weather?.visibility ? `${(weather.visibility / 1000).toFixed(1)} km` : '—';
+    const temp = Number.isFinite(weather?.temperature) ? `${Math.round(weather.temperature)}°C` : '—';
+    const feels = Number.isFinite(weather?.feelsLike) ? `${Math.round(weather.feelsLike)}°C` : null;
+    const vis = Number.isFinite(weather?.visibility) ? `${(weather.visibility / 1000).toFixed(1)} km` : '—';
 
     return (
         <div
-            className="rounded-3xl overflow-hidden transition-all duration-300"
+            className="rounded-[24px] overflow-hidden transition-all duration-300"
             style={{
                 background: 'linear-gradient(160deg, #0f2027 0%, #203a43 50%, #2c5364 100%)',
                 minHeight: '260px',
@@ -153,7 +93,7 @@ export default function WeatherCard({ weather }) {
 
                     {/* Pressure */}
                     <div style={{
-                        flex: 1, borderRadius: '16px', padding: '12px 10px',
+                        flex: 1, borderRadius: '16px', padding: '12px clamp(3px, 2.8vw - 6px, 10px)',
                         background: 'rgba(255,255,255,0.08)',
                         border: '1px solid rgba(255,255,255,0.12)',
                         textAlign: 'center',
@@ -166,13 +106,13 @@ export default function WeatherCard({ weather }) {
                             Pressure
                         </p>
                         <p style={{ fontSize: '14px', fontWeight: '700', color: '#fff', margin: 0 }}>
-                            {weather?.pressure || '—'} <span style={{ fontSize: '11px', fontWeight: '400', opacity: 0.6 }}>mb</span>
+                            {weather?.pressure ?? '—'} <span style={{ fontSize: '11px', fontWeight: '400', opacity: 0.6 }}>mb</span>
                         </p>
                     </div>
 
                     {/* Visibility */}
                     <div style={{
-                        flex: 1, borderRadius: '16px', padding: '12px 10px',
+                        flex: 1, borderRadius: '16px', padding: '12px clamp(3px, 2.8vw - 6px, 10px)',
                         background: 'linear-gradient(135deg, rgba(45,210,150,0.3) 0%, rgba(16,185,129,0.2) 100%)',
                         border: '1px solid rgba(45,210,150,0.25)',
                         textAlign: 'center',
@@ -190,7 +130,7 @@ export default function WeatherCard({ weather }) {
 
                     {/* Humidity */}
                     <div style={{
-                        flex: 1, borderRadius: '16px', padding: '12px 10px',
+                        flex: 1, borderRadius: '16px', padding: '12px clamp(3px, 2.8vw - 6px, 10px)',
                         background: 'linear-gradient(135deg, rgba(96,165,250,0.25) 0%, rgba(59,130,246,0.15) 100%)',
                         border: '1px solid rgba(96,165,250,0.2)',
                         textAlign: 'center',
@@ -202,7 +142,7 @@ export default function WeatherCard({ weather }) {
                             Humidity
                         </p>
                         <p style={{ fontSize: '14px', fontWeight: '700', color: '#93c5fd', margin: 0 }}>
-                            {weather?.humidity || '—'}<span style={{ fontSize: '11px', fontWeight: '400', opacity: 0.7 }}>%</span>
+                            {weather?.humidity ?? '—'}<span style={{ fontSize: '11px', fontWeight: '400', opacity: 0.7 }}>%</span>
                         </p>
                     </div>
 

@@ -1,5 +1,6 @@
 package SmartTourismGuide.app.entity;
 
+import SmartTourismGuide.app.cache.CatalogChanges;
 import SmartTourismGuide.app.enums.PlaceCategory;
 import SmartTourismGuide.app.enums.PlaceStatus;
 import jakarta.persistence.*;
@@ -15,9 +16,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
+@EntityListeners(CatalogChanges.class)
 @Table(name = "places", indexes = {
-        @Index(name = "idx_location", columnList = "latitude, longitude"),
-        @Index(name = "idx_category", columnList = "category"),
+        @Index(name = "idx_place_location", columnList = "latitude, longitude"),
+        @Index(name = "idx_place_category", columnList = "category"),
         @Index(name = "idx_rating", columnList = "rating"),
         @Index(name = "idx_popularity", columnList = "popularity"),
         @Index(name = "idx_deleted_category", columnList = "deleted, category"),

@@ -22,7 +22,7 @@ const AMENITIES = [
 
 function SectionCard({ title, children }) {
     return (
-        <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-5">
+        <div className="bg-white rounded-lg border border-gray-200 shadow-sm p-5">
             <h2 className="text-lg font-semibold text-gray-800 mb-4">{title}</h2>
             <div className="space-y-4">{children}</div>
         </div>
@@ -148,7 +148,7 @@ export default function UserRequestHotel() {
         return (
             <div className="min-h-screen flex items-center justify-center">
                 <div className="text-center">
-                    <CheckCircle2 className="w-16 h-16 text-teal-500 mx-auto" />
+                    <CheckCircle2 className="w-16 h-16 text-foreground mx-auto" />
                     <h2 className="text-xl font-bold mt-4">Submitted Successfully</h2>
                 </div>
             </div>
@@ -156,7 +156,7 @@ export default function UserRequestHotel() {
     }
 
     return (
-        <div className="min-h-screen bg-gray-50 p-6">
+        <div className="min-h-screen bg-background p-6">
             <button onClick={() => navigate(-1)} className="mb-4 flex items-center gap-1 text-sm ml-32">
                 <ChevronLeft className="w-4 h-4" /> Back
             </button>
@@ -281,7 +281,7 @@ export default function UserRequestHotel() {
                                 type="button"
                                 onClick={() => toggleAmenity(item)}
                                 className={`p-2 rounded-lg border ${form.amenities.includes(item)
-                                    ? 'bg-teal-100 border-teal-400'
+                                    ? 'bg-secondary border-primary'
                                     : 'bg-white'
                                     }`}
                             >
@@ -309,7 +309,7 @@ export default function UserRequestHotel() {
                 <Button
                     type="submit"
                     disabled={loading}
-                    className="w-full bg-teal-600 hover:bg-teal-700 text-white py-3"
+                    className="w-full bg-primary hover:bg-[#eea022] text-primary-foreground py-3"
                 >
                     {loading ? 'Submitting...' : 'Submit'}
                 </Button>

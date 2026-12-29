@@ -61,7 +61,7 @@ function SunArc({ sunrise, sunset }) {
 
 export default function SunArcCard({ sunrise, sunset }) {
     return (
-        <div className="bg-slate-200 rounded-2xl p-5">
+        <div className="bg-slate-200 rounded-lg p-5">
             <SunArc sunrise={sunrise} sunset={sunset} />
         </div>
     );

@@ -24,9 +24,9 @@ export default function BookingCard({
     pricePerNight,
 }) {
     return (
-        <div className="sticky top-24 bg-white border border-gray-200 rounded-3xl shadow-xl p-6">
+        <div className="sticky top-24 bg-white border border-gray-200 rounded-lg shadow-sm p-6">
             <div className="flex items-baseline gap-1 mb-5">
-                <span className="text-2xl font-black text-gray-900" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                <span className="text-2xl font-extrabold text-gray-900">
                     ₹{Number(pricePerNight).toLocaleString('en-IN')}
                 </span>
                 <span className="text-gray-500 text-sm">/ night</span>
@@ -39,9 +39,9 @@ export default function BookingCard({
             </div>
 
             <form onSubmit={onSubmit} className="space-y-3">
-                <div className="grid grid-cols-2 rounded-2xl border-2 border-gray-200 overflow-hidden divide-x divide-gray-200 focus-within:border-gray-900 transition-colors">
+                <div className="grid grid-cols-2 rounded-lg border-2 border-gray-200 overflow-hidden divide-x divide-gray-200 focus-within:border-gray-900 transition-colors">
                     <div className="p-3">
-                        <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider flex items-center gap-1">
+                        <label className="text-[10px] font-bold text-gray-500  flex items-center gap-1">
                             <Calendar className="w-3 h-3" /> Check-in
                         </label>
                         <input
@@ -55,7 +55,7 @@ export default function BookingCard({
                     </div>
 
                     <div className="p-3">
-                        <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider flex items-center gap-1">
+                        <label className="text-[10px] font-bold text-gray-500  flex items-center gap-1">
                             <Calendar className="w-3 h-3" /> Check-out
                         </label>
                         <input
@@ -69,8 +69,8 @@ export default function BookingCard({
                     </div>
                 </div>
 
-                <div className="rounded-2xl border-2 border-gray-200 p-3 focus-within:border-gray-900 transition-colors">
-                    <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider flex items-center gap-1">
+                <div className="rounded-lg border-2 border-gray-200 p-3 focus-within:border-gray-900 transition-colors">
+                    <label className="text-[10px] font-bold text-gray-500  flex items-center gap-1">
                         <Users className="w-3 h-3" /> Guests
                     </label>
                     <input
@@ -83,14 +83,14 @@ export default function BookingCard({
                 </div>
 
                 {rooms.length > 0 && (
-                    <div className="rounded-2xl border-2 border-gray-200 p-3 space-y-3">
-                        <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block">
+                    <div className="rounded-lg border-2 border-gray-200 p-3 space-y-3">
+                        <label className="text-[10px] font-bold text-gray-500  block">
                             Selected Room
                         </label>
 
                         {selectedRoom ? (
                             <>
-                                <div className="rounded-2xl overflow-hidden border border-gray-200 bg-gray-50">
+                                <div className="rounded-lg overflow-hidden border border-gray-200 bg-gray-50">
                                     {selectedRoom.imageUrls?.length > 0 ? (
                                         <img
                                             src={selectedRoom.imageUrls[0]}
@@ -113,7 +113,7 @@ export default function BookingCard({
                                             ₹{Number(selectedRoom.pricePerNight).toLocaleString('en-IN')}/night
                                         </span>
                                     </div>
-                                    <p className="text-xs text-teal-600 font-medium">
+                                    <p className="text-xs text-foreground font-medium">
                                         {selectedRoom.availableRooms} available · up to {selectedRoom.capacity} guests
                                     </p>
                                 </div>
@@ -131,7 +131,7 @@ export default function BookingCard({
                                     <Button
                                         type="button"
                                         variant="outline"
-                                        className="flex-1 rounded-xl bg-teal-600 text-white hover:bg-teal-700"
+                                        className="flex-1 rounded-xl bg-primary text-primary-foreground hover:bg-[#eea022]"
                                     >
                                         <CheckCircle2 className="w-4 h-4 mr-2" />
                                         Selected
@@ -158,7 +158,7 @@ export default function BookingCard({
                 <Button
                     type="submit"
                     disabled={booking || !hotel.availabilityStatus || !checkIn || !checkOut || nights <= 0 || !selectedRoomId}
-                    className="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-4 rounded-2xl text-base shadow-lg transition-all"
+                    className="w-full bg-primary hover:bg-[#eea022] text-primary-foreground font-bold py-4 rounded-lg text-base shadow-sm transition-all"
                 >
                     {booking ? (
                         <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Processing...</>

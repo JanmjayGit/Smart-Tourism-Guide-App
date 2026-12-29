@@ -49,8 +49,8 @@ const AdminHotelsPage = lazy(() => import('@/pages/admin/AdminHotelsPage'));
 
 function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
+    <BrowserRouter>
+      <AuthProvider>
         <Suspense fallback={null}>
           <Routes>
             {/* Auth Routes - No Layout */}
@@ -118,9 +118,9 @@ function App() {
 
           </Routes>
         </Suspense>
-      </BrowserRouter>
-      <Toaster position="bottom-right" richColors />
-    </AuthProvider>
+        <Toaster position="bottom-right" richColors />
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
 

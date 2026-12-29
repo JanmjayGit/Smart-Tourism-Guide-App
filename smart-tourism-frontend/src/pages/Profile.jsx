@@ -13,10 +13,10 @@ import { Mail, Shield, Calendar, Edit2, Check, X } from 'lucide-react';
 import MyContributions from '@/pages/MyContributions';
 
 
-//  Role badge 
+//  Role badge
 const ROLE_LABELS = {
     ROLE_ADMIN: { label: 'Admin', cls: 'bg-red-100  text-red-700' },
-    ROLE_USER: { label: 'User', cls: 'bg-teal-100 text-teal-700' },
+    ROLE_USER: { label: 'User', cls: 'bg-secondary text-foreground' },
 
 };
 
@@ -29,7 +29,7 @@ function RoleBadge({ role }) {
     );
 }
 
-//  Main page 
+//  Main page
 export default function Profile() {
     const { updateUser } = useAuth();
     const token = localStorage.getItem('token');
@@ -67,7 +67,7 @@ export default function Profile() {
         fetchProfile();
     }, [token]);
 
-    // Username update 
+    // Username update
     const handleSaveUsername = async () => {
         if (!newUsername.trim() || newUsername.trim().length < 3) {
             toast.error('Username must be at least 3 characters');
@@ -97,16 +97,16 @@ export default function Profile() {
         setEditingName(false);
     };
 
-    // Loading / Error states 
+    // Loading / Error states
     if (loading) {
         return (
             <div className="p-4 sm:p-6 space-y-4 max-w-5xl mx-auto">
                 <Skeleton className="h-8 w-48" />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <Skeleton className="h-56 w-full rounded-2xl" />
-                    <Skeleton className="h-56 w-full rounded-2xl" />
+                    <Skeleton className="h-56 w-full rounded-lg" />
+                    <Skeleton className="h-56 w-full rounded-lg" />
                 </div>
-                <Skeleton className="h-40 w-full rounded-2xl" />
+                <Skeleton className="h-40 w-full rounded-lg" />
             </div>
         );
     }
@@ -128,7 +128,7 @@ export default function Profile() {
     const hasPreferences = Object.keys(preferences).length > 0;
 
     return (
-        <div className="p-4 sm:p-6 max-w-5xl mx-auto space-y-6" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+        <div className="p-4 sm:p-6 max-w-5xl mx-auto space-y-6">
 
             {/* Page Heading */}
             <div>
@@ -154,7 +154,7 @@ export default function Profile() {
 
                         {/* Username */}
                         <div className="p-3 rounded-xl border border-gray-100 bg-gray-50 hover:bg-gray-100 transition-all">
-                            <Label className="text-[10px] text-gray-400 uppercase tracking-wider mb-1 block">
+                            <Label className="text-[10px] text-gray-400  mb-1 block">
                                 Username
                             </Label>
 
@@ -174,7 +174,7 @@ export default function Profile() {
                                     <Button
                                         size="icon"
                                         variant="ghost"
-                                        className="text-teal-600 hover:text-teal-700 h-9 w-9"
+                                        className="text-foreground hover:text-foreground h-9 w-9"
                                         onClick={handleSaveUsername}
                                         disabled={saving}
                                     >
@@ -198,7 +198,7 @@ export default function Profile() {
 
                                     <button
                                         onClick={() => setEditingName(true)}
-                                        className="flex items-center gap-1 text-xs text-teal-600 hover:text-teal-700 font-medium"
+                                        className="flex items-center gap-1 text-xs text-foreground hover:text-foreground font-medium"
                                     >
                                         <Edit2 className="w-3 h-3" /> Edit
                                     </button>
@@ -208,7 +208,7 @@ export default function Profile() {
 
                         {/* Email */}
                         <div className="p-3 rounded-xl border border-gray-100 bg-gray-50">
-                            <Label className="text-[10px] text-gray-400 uppercase tracking-wider mb-1 block">
+                            <Label className="text-[10px] text-gray-400  mb-1 block">
                                 Email
                             </Label>
 
@@ -226,7 +226,7 @@ export default function Profile() {
 
                         {/* Role */}
                         <div className="p-3 rounded-xl border border-gray-100 bg-gray-50">
-                            <Label className="text-[10px] text-gray-400 uppercase tracking-wider mb-1 block">
+                            <Label className="text-[10px] text-gray-400  mb-1 block">
                                 Role
                             </Label>
 
@@ -238,7 +238,7 @@ export default function Profile() {
                         {/* Member Since */}
                         {profile.createdAt && (
                             <div className="p-3 rounded-xl border border-gray-100 bg-gray-50">
-                                <Label className="text-[10px] text-gray-400 uppercase tracking-wider mb-1 block">
+                                <Label className="text-[10px] text-gray-400  mb-1 block">
                                     Member Since
                                 </Label>
 
@@ -289,7 +289,7 @@ export default function Profile() {
                                         className="p-3 rounded-xl border border-gray-100 bg-gray-50 hover:bg-gray-100 transition-all duration-200"
                                     >
                                         {/* Label */}
-                                        <p className="text-[10px] uppercase tracking-wider text-gray-400 font-medium">
+                                        <p className="text-[10px]  text-gray-400 font-medium">
                                             {key.replace(/([A-Z])/g, ' $1').trim()}
                                         </p>
 

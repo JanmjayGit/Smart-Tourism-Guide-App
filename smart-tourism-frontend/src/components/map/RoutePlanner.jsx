@@ -23,7 +23,7 @@ const TRAVEL_MODES = [
 /** Pick a maneuver icon based on Google's maneuver string */
 function ManeuverIcon({ maneuver, isFirst, isLast }) {
     if (isFirst) return (
-        <div className="w-8 h-8 rounded-full bg-teal-600 flex items-center justify-center shrink-0 shadow">
+        <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 shadow">
             <Navigation className="w-4 h-4 text-white" />
         </div>
     );
@@ -34,16 +34,16 @@ function ManeuverIcon({ maneuver, isFirst, isLast }) {
     );
 
     const m = maneuver || '';
-    let icon = <MoveRight className="w-4 h-4 text-teal-700" />;
+    let icon = <MoveRight className="w-4 h-4 text-foreground" />;
     if (m.includes('turn-right') || m.includes('ramp-right'))
-        icon = <CornerUpRight className="w-4 h-4 text-teal-700" />;
+        icon = <CornerUpRight className="w-4 h-4 text-foreground" />;
     else if (m.includes('turn-left') || m.includes('ramp-left'))
-        icon = <CornerDownRight className="w-4 h-4 text-teal-700 scale-x-[-1]" />;
+        icon = <CornerDownRight className="w-4 h-4 text-foreground scale-x-[-1]" />;
     else if (m.includes('roundabout'))
-        icon = <CircleDot className="w-4 h-4 text-teal-700" />;
+        icon = <CircleDot className="w-4 h-4 text-foreground" />;
 
     return (
-        <div className="w-8 h-8 rounded-full bg-teal-50 border-2 border-teal-200 flex items-center justify-center shrink-0">
+        <div className="w-8 h-8 rounded-full bg-secondary border-2 border-border flex items-center justify-center shrink-0">
             {icon}
         </div>
     );
@@ -82,7 +82,7 @@ export default function RoutePlanner({
     onShowMap,       // mobile: switch to map view
 }) {
     return (
-        <aside className="w-full md:w-[300px] shrink-0 bg-white flex flex-col shadow-lg z-10 overflow-y-auto
+        <aside className="w-full md:w-[300px] shrink-0 bg-white flex flex-col shadow-sm z-10 overflow-y-auto
                           h-full">
 
             {/* Header */}
@@ -98,8 +98,8 @@ export default function RoutePlanner({
                 {onShowMap && (
                     <button
                         onClick={onShowMap}
-                        className="md:hidden flex items-center gap-1.5 text-xs font-semibold text-teal-600
-                                   bg-teal-50 px-3 py-2 rounded-xl border border-teal-200"
+                        className="md:hidden flex items-center gap-1.5 text-xs font-semibold text-foreground
+                                   bg-secondary px-3 py-2 rounded-xl border border-border"
                     >
                         <Map className="w-4 h-4" /> Map
                     </button>
@@ -115,7 +115,7 @@ export default function RoutePlanner({
                             onClick={() => onTravelModeChange(key)}
                             className={`flex-1 flex flex-col items-center gap-0.5 py-2 rounded-xl
                                         text-[10px] font-semibold transition-all ${travelMode === key
-                                    ? 'bg-teal-600 text-white shadow'
+                                    ? 'bg-primary text-primary-foreground shadow'
                                     : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                                 }`}
                         >
@@ -132,7 +132,7 @@ export default function RoutePlanner({
                 {/* Origin */}
                 <div className="relative">
                     <div className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full
-                                    bg-teal-500 flex items-center justify-center z-10">
+                                    bg-primary flex items-center justify-center z-10">
                         <div className="w-2 h-2 rounded-full bg-white" />
                     </div>
                     {isLoaded ? (
@@ -168,7 +168,7 @@ export default function RoutePlanner({
                         disabled={locatingOrigin}
                         title="Use my current location"
                         className="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center
-                                   justify-center text-teal-600 hover:text-teal-800 transition-colors
+                                   justify-center text-foreground hover:text-foreground transition-colors
                                    disabled:opacity-50"
                     >
                         {locatingOrigin
@@ -217,8 +217,8 @@ export default function RoutePlanner({
                 <button
                     onClick={onGetDirections}
                     disabled={loading || !isLoaded}
-                    className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-teal-600
-                               hover:bg-teal-700 disabled:opacity-60 text-white font-semibold text-sm
+                    className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-primary
+                               hover:bg-[#eea022] disabled:opacity-60 text-white font-semibold text-sm
                                transition-colors"
                 >
                     {loading
@@ -251,22 +251,22 @@ export default function RoutePlanner({
                                     key={idx}
                                     onClick={() => onSelectRoute(idx)}
                                     className={`w-full text-left px-3 py-3 rounded-xl border transition-all ${isSelected
-                                        ? 'border-teal-500 bg-teal-50 shadow-sm'
+                                        ? 'border-primary bg-secondary shadow-sm'
                                         : 'border-gray-200 bg-gray-50 hover:border-gray-300'
                                         }`}
                                 >
                                     <div className="flex items-center justify-between">
                                         <div>
-                                            <p className={`font-bold text-sm ${isSelected ? 'text-teal-800' : 'text-gray-700'}`}>
+                                            <p className={`font-bold text-sm ${isSelected ? 'text-foreground' : 'text-gray-700'}`}>
                                                 {leg.duration.text}
                                             </p>
-                                            <p className={`text-xs mt-0.5 ${isSelected ? 'text-teal-600' : 'text-gray-500'}`}>
+                                            <p className={`text-xs mt-0.5 ${isSelected ? 'text-foreground' : 'text-gray-500'}`}>
                                                 {leg.distance.text}
                                             </p>
                                         </div>
                                         <div className="flex items-center gap-2">
                                             {idx === 0 && (
-                                                <span className="text-[10px] font-semibold bg-teal-600 text-white px-2 py-0.5 rounded-full">
+                                                <span className="text-[10px] font-semibold bg-primary text-primary-foreground px-2 py-0.5 rounded-full">
                                                     Fastest
                                                 </span>
                                             )}
@@ -290,13 +290,13 @@ export default function RoutePlanner({
 
                     {/* Summary card */}
                     {allRoutes.length <= 1 && (
-                        <div className="bg-gradient-to-r from-teal-600 to-teal-500 rounded-2xl px-4 py-4 mb-3 shadow">
+                        <div className="bg-gradient-to-r from-teal-600 to-teal-500 rounded-lg px-4 py-4 mb-3 shadow">
                             <div className="flex items-center justify-between text-white">
                                 <div>
                                     <p className="text-xs font-semibold text-teal-100 mb-1">Estimated Time</p>
                                     <div className="flex items-center gap-2">
                                         <Clock className="w-5 h-5" />
-                                        <span className="font-black text-xl">{routeSummary.duration}</span>
+                                        <span className="font-extrabold text-xl">{routeSummary.duration}</span>
                                     </div>
                                 </div>
                                 <div className="w-px h-10 bg-teal-400" />
@@ -330,7 +330,7 @@ export default function RoutePlanner({
                     <button
                         onClick={onToggleSteps}
                         className="w-full flex items-center justify-between px-1 py-2 text-sm font-bold
-                                   text-gray-700 hover:text-teal-700 transition-colors mb-2"
+                                   text-gray-700 hover:text-foreground transition-colors mb-2"
                     >
                         <span>Directions <span className="text-gray-400 font-normal">({steps.length} steps)</span></span>
                         {showSteps
@@ -389,7 +389,7 @@ export default function RoutePlanner({
                                             {/* Distance + duration for this step */}
                                             <div className="flex items-center gap-3 mt-1">
                                                 {step.distance?.text && (
-                                                    <span className="text-xs text-teal-600 font-semibold">
+                                                    <span className="text-xs text-foreground font-semibold">
                                                         {step.distance.text}
                                                     </span>
                                                 )}

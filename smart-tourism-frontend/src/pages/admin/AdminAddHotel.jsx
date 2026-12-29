@@ -189,14 +189,14 @@ export default function AdminAddHotel() {
                 <p className="text-slate-500 text-sm">The hotel is now live on the platform.</p>
                 <div className="flex gap-3 justify-center">
                     <Button variant="outline" className="rounded-lg" onClick={() => navigate('/hotels')}>View Hotels</Button>
-                    <Button className="bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg" onClick={reset}>Add Another</Button>
+                    <Button className="bg-primary hover:bg-[#eea022] text-primary-foreground rounded-lg" onClick={reset}>Add Another</Button>
                 </div>
             </div>
         </div>
     );
 
     return (
-        <div className="p-6 max-w-4xl mx-auto" style={{ fontFamily: "'Inter', sans-serif" }}>
+        <div className="p-6 max-w-4xl mx-auto">
             {/* Header */}
             <div className="mb-8">
                 <button onClick={() => navigate(-1)} className="text-slate-400 hover:text-slate-700 text-sm flex items-center gap-1 mb-4">
@@ -261,7 +261,7 @@ export default function AdminAddHotel() {
                     <div className="flex items-center justify-between border-b pb-2">
                         <h2 className="text-base font-semibold text-slate-800">Amenities</h2>
                         {form.amenities.length > 0 && (
-                            <span className="text-xs text-indigo-600 font-medium">{form.amenities.length} selected</span>
+                            <span className="text-xs text-foreground font-medium">{form.amenities.length} selected</span>
                         )}
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
@@ -271,7 +271,7 @@ export default function AdminAddHotel() {
                                 type="button"
                                 onClick={() => toggleAmenity(item)}
                                 className={`px-3 py-2 rounded-lg border text-sm font-medium text-left transition-colors ${form.amenities.includes(item)
-                                    ? 'bg-indigo-50 border-indigo-300 text-indigo-700'
+                                    ? 'bg-secondary border-border text-foreground'
                                     : 'bg-white border-slate-200 text-slate-600 hover:border-slate-300'
                                     }`}
                             >
@@ -284,7 +284,7 @@ export default function AdminAddHotel() {
                 {/* Room Types */}
                 <section className="bg-white border border-slate-100 rounded-xl shadow-xs p-6 space-y-3">
                     <h2 className="text-base font-semibold text-slate-800 border-b pb-2">Room Types</h2>
-                    <div className="grid grid-cols-3 gap-3 text-xs font-bold text-slate-400 uppercase tracking-wider px-1">
+                    <div className="grid grid-cols-3 gap-3 text-xs font-bold text-slate-400  px-1">
                         <span>Type</span>
                         <span>Price / Night (₹)</span>
                         <span>Number of Rooms</span>
@@ -303,10 +303,10 @@ export default function AdminAddHotel() {
 
                 {/* Submit */}
                 <div className="flex gap-3">
-                    <Button type="button" variant="outline" className="rounded-lg flex-1 bg-indigo-100 text-indigo-600 border-2 border-indigo-600 hover:bg-indigo-200 hover:text-indigo-600" onClick={() => navigate(-1)}>
+                    <Button type="button" variant="outline" className="rounded-lg flex-1 bg-secondary text-foreground border-2 border-primary hover:bg-secondary hover:text-foreground" onClick={() => navigate(-1)}>
                         Cancel
                     </Button>
-                    <Button type="submit" disabled={loading} className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg py-2.5 font-semibold">
+                    <Button type="submit" disabled={loading} className="flex-1 bg-primary hover:bg-[#eea022] text-primary-foreground rounded-lg py-2.5 font-semibold">
                         {loading ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Creating...</> : 'Create & Publish Hotel'}
                     </Button>
                 </div>

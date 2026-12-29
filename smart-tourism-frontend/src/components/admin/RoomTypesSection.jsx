@@ -8,8 +8,8 @@ export default function RoomTypesSection({
     return (
         <section className="space-y-4">
             <div className="flex items-center justify-between border-b pb-2">
-                <h3 className="text-sm font-semibold text-slate-700 uppercase tracking-wide">Room Types</h3>
-                <Button type="button" onClick={onAdd} className="bg-indigo-600 hover:bg-indigo-700 text-white">
+                <h3 className="text-sm font-semibold text-slate-700 ">Room Types</h3>
+                <Button type="button" onClick={onAdd} className="bg-primary hover:bg-[#eea022] text-primary-foreground">
                     Add Room Type
                 </Button>
             </div>

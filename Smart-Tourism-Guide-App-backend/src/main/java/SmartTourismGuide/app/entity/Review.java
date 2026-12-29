@@ -13,10 +13,10 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "reviews", uniqueConstraints = {
-        @UniqueConstraint(name = "uk_user_place", columnNames = { "user_id", "place_id" })
+        @UniqueConstraint(name = "uk_review_user_place", columnNames = { "user_id", "place_id" })
 }, indexes = {
         @Index(name = "idx_place_id", columnList = "place_id"),
-        @Index(name = "idx_user_id", columnList = "user_id"),
+        @Index(name = "idx_review_user_id", columnList = "user_id"),
         @Index(name = "idx_place_deleted", columnList = "place_id, deleted")
 })
 @Data

@@ -31,7 +31,7 @@ export default function HotelRow({ hotel, onVerify, onReject, onDelete, verifyin
             <td className="px-4 py-3">
                 <div className="flex items-center gap-2">
                     {!hotel.verified && (
-                        <Button size="sm" className="h-7 px-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs"
+                        <Button size="sm" className="h-7 px-2.5 bg-primary hover:bg-[#eea022] text-primary-foreground text-xs"
                             onClick={() => onVerify(hotel.id)} disabled={verifying === hotel.id}>
                             {verifying === hotel.id
                                 ? <Loader2 className="w-3 h-3 animate-spin" />
@@ -43,7 +43,7 @@ export default function HotelRow({ hotel, onVerify, onReject, onDelete, verifyin
                         <Pencil className="w-4 h-4" />
                     </Button>
                     <Button size="sm" variant="outline"
-                        className="h-7 px-2.5 text-xs border-slate-200 text-white bg-indigo-600 hover:bg-indigo-600"
+                        className="h-7 px-2.5 text-xs border-slate-200 text-primary-foreground bg-primary hover:bg-[#eea022]"
                         onClick={() => navigate(`/hotels/${hotel.id}`)}>
                         View
                     </Button>

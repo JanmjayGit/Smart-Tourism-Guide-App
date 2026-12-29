@@ -1,4 +1,3 @@
-import { Sun } from 'lucide-react';
 import { uvLabel } from '@/hooks/useWeather';
 
 export default function UVIndexCard({ temperature }) {
@@ -7,13 +6,9 @@ export default function UVIndexCard({ temperature }) {
 
     return (
         <div
-            className="rounded-2xl p-5 flex items-center gap-4 text-white"
-            style={{ background: '#1B2A4A' }}
+            className="rounded-lg p-5 flex items-center gap-4 text-white"
+            style={{ background: '#141b2b' }}
         >
-            {/* Sun icon */}
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-b from-yellow-400 to-[#FF8C00] flex items-center justify-center shrink-0">
-                <Sun className="w-6 h-6 text-white" />
-            </div>
 
             {/* UVI + badge */}
             <div className="flex-1">
@@ -23,12 +18,12 @@ export default function UVIndexCard({ temperature }) {
                     </p>
                     <span
                         className="text-xs font-bold px-2.5 py-0.5 rounded-full"
-                        style={{ background: meta.color + '33', color: meta.color }}
+                        style={{ background: '#eeefe9', color: '#111111', border: '1px solid ' + meta.color }}
                     >
                         {meta.label}
                     </span>
                 </div>
-                <p className="text-sm text-white/60 mt-1">Moderate risk of UV rays</p>
+                <p className="text-sm text-white/60 mt-1">Temperature-based estimate</p>
             </div>
         </div>
     );

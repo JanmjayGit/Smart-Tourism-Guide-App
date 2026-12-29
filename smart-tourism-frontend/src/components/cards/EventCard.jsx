@@ -22,7 +22,7 @@ export default function EventCard({ event }) {
             onClick={() => navigate(`/events/${event.id}`)}
         >
             {/* Image */}
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-gray-100 transistion-all duration-200 ease-out hover:-translate-y-3 hover:shadow-2xl">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-gray-100 transistion-all duration-200 ease-out  hover:border-foreground/40">
                 <img
                     src={event.imageUrl || "/placeholder-event.jpg"}
                     alt={event.name}
@@ -32,7 +32,7 @@ export default function EventCard({ event }) {
 
                 {/* Category badge */}
                 {event.category && (
-                    <span className={`absolute top-3 left-3 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${categoryColor}`}>
+                    <span className={`absolute top-3 left-3 text-white text-[10px] font-bold  px-2.5 py-1 rounded-full ${categoryColor}`}>
                         {event.category.replace(/_/g, ' ')}
                     </span>
                 )}

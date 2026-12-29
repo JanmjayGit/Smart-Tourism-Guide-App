@@ -1,5 +1,7 @@
 package SmartTourismGuide.app.controller;
 
+import SmartTourismGuide.app.cache.CatalogCache;
+import static SmartTourismGuide.app.cache.CatalogCache.Domain.EVENTS;
 import SmartTourismGuide.app.dto.request.CreateEventRequest;
 import SmartTourismGuide.app.dto.response.EventDto;
 import SmartTourismGuide.app.dto.response.EventSummaryDto;
@@ -31,11 +33,12 @@ import java.util.List;
 public class EventController {
 
     private final EventService eventService;
+    private final CatalogCache cache;
 
     @GetMapping("/{id}")
     public ResponseEntity<EventDto> getEventById(@PathVariable Long id) {
         log.info("Fetching event details for id: {}", id);
-        EventDto event = eventService.getEventById(id);
+        EventDto event = cache.detail(EVENTS, id, EventDto.class, () -> eventService.getEventById(id));
         return ResponseEntity.ok(event);
     }
 
@@ -52,7 +55,8 @@ public class EventController {
                 city, category, startDate, endDate);
 
         Pageable pageable = PageRequest.of(page, size, Sort.by("eventDate").ascending());
-        Page<EventSummaryDto> events = eventService.searchEvents(city, category, startDate, endDate, pageable);
+        Page<EventSummaryDto> events = cache.page(EVENTS, "search", pageable, EventSummaryDto.class,
+                () -> eventService.searchEvents(city, category, startDate, endDate, pageable), city, category, startDate, endDate);
 
         return ResponseEntity.ok(events);
     }
@@ -65,7 +69,8 @@ public class EventController {
         log.info("Fetching upcoming events");
 
         Pageable pageable = PageRequest.of(page, size);
-        Page<EventSummaryDto> events = eventService.getUpcomingEvents(pageable);
+        Page<EventSummaryDto> events = cache.page(EVENTS, "upcoming", pageable, EventSummaryDto.class,
+                () -> eventService.getUpcomingEvents(pageable));
 
         return ResponseEntity.ok(events);
     }
@@ -78,7 +83,8 @@ public class EventController {
         log.info("Fetching past events");
 
         Pageable pageable = PageRequest.of(page, size);
-        Page<EventSummaryDto> events = eventService.getPastEvents(pageable);
+        Page<EventSummaryDto> events = cache.page(EVENTS, "past", pageable, EventSummaryDto.class,
+                () -> eventService.getPastEvents(pageable));
 
         return ResponseEntity.ok(events);
     }
@@ -91,7 +97,8 @@ public class EventController {
         log.info("Fetching current events");
 
         Pageable pageable = PageRequest.of(page, size);
-        Page<EventSummaryDto> events = eventService.getCurrentEvents(pageable);
+        Page<EventSummaryDto> events = cache.page(EVENTS, "current", pageable, EventSummaryDto.class,
+                () -> eventService.getCurrentEvents(pageable));
 
         return ResponseEntity.ok(events);
     }
@@ -105,7 +112,8 @@ public class EventController {
         log.info("Fetching events for city: {}", city);
 
         Pageable pageable = PageRequest.of(page, size);
-        Page<EventSummaryDto> events = eventService.getEventsByCity(city, pageable);
+        Page<EventSummaryDto> events = cache.page(EVENTS, "city", pageable, EventSummaryDto.class,
+                () -> eventService.getEventsByCity(city, pageable), city);
 
         return ResponseEntity.ok(events);
     }
@@ -119,7 +127,8 @@ public class EventController {
         log.info("Fetching events for category: {}", category);
 
         Pageable pageable = PageRequest.of(page, size);
-        Page<EventSummaryDto> events = eventService.getEventsByCategory(category, pageable);
+        Page<EventSummaryDto> events = cache.page(EVENTS, "category", pageable, EventSummaryDto.class,
+                () -> eventService.getEventsByCategory(category, pageable), category);
 
         return ResponseEntity.ok(events);
     }
@@ -135,7 +144,8 @@ public class EventController {
         log.info("Fetching events near coordinates: lat={}, lon={}, radius={}km", lat, lon, radius);
 
         Pageable pageable = PageRequest.of(page, size);
-        Page<EventSummaryDto> events = eventService.getNearbyEvents(lat, lon, radius, pageable);
+        Page<EventSummaryDto> events = cache.page(EVENTS, "nearby", pageable, EventSummaryDto.class,
+                () -> eventService.getNearbyEvents(lat, lon, radius, pageable), lat, lon, radius);
 
         return ResponseEntity.ok(events);
     }
@@ -150,7 +160,8 @@ public class EventController {
         log.info("Fetching events between {} and {}", startDate, endDate);
 
         Pageable pageable = PageRequest.of(page, size);
-        Page<EventSummaryDto> events = eventService.getEventsByDateRange(startDate, endDate, pageable);
+        Page<EventSummaryDto> events = cache.page(EVENTS, "date-range", pageable, EventSummaryDto.class,
+                () -> eventService.getEventsByDateRange(startDate, endDate, pageable), startDate, endDate);
 
         return ResponseEntity.ok(events);
     }
@@ -174,7 +185,8 @@ public class EventController {
             @RequestParam Long eventId,
             @RequestParam(defaultValue = "8") int limit) {
         log.info("Fetching similar events for eventId: {}", eventId);
-        return ResponseEntity.ok(eventService.getSimilarEvents(eventId, limit));
+        return ResponseEntity.ok(cache.list(EVENTS, "similar", EventSummaryDto.class,
+                () -> eventService.getSimilarEvents(eventId, limit), eventId, limit));
     }
 
     //  User: fetch own event submissions

@@ -3,7 +3,7 @@ import AdminSidebar from './AdminSidebar';
 
 export default function AdminLayout() {
     return (
-        <div className="min-h-screen bg-slate-50 flex">
+        <div className="min-h-screen bg-background flex">
             <AdminSidebar />
             {/* sidebar is the only navigation */}
             <main className="flex-1 ml-[240px] min-h-screen transition-all duration-300 overflow-y-auto">

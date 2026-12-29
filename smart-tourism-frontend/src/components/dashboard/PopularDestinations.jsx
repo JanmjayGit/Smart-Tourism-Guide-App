@@ -54,12 +54,12 @@ export default function PopularDestinations() {
     return (
         <div className="w-full">
             <div className="flex items-end justify-between mb-8">
-                <h2 className="text-[#1a2b38] font-playfair text-3xl font-bold tracking-tight">
+                <h2 className="text-foreground font-playfair text-3xl font-bold tracking-tight">
                     Popular Destinations
                 </h2>
                 <button
                     onClick={() => navigate('/places')}
-                    className="text-white font-semibold text-sm bg-teal-500 hover:bg-teal-600 px-4 py-2 rounded-2xl flex items-center gap-1 group"
+                    className="text-primary-foreground font-semibold text-sm bg-primary hover:bg-[#eea022] px-4 py-2 rounded-lg flex items-center gap-1 group"
                 >
                     View all <span className="group-hover:translate-x-1 transition-transform">→</span>
                 </button>
@@ -68,7 +68,7 @@ export default function PopularDestinations() {
             {loading ? (
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                     {[1, 2, 3, 4].map(i => (
-                        <Card key={i} className="overflow-hidden border-0 shadow-sm rounded-2xl">
+                        <Card key={i} className="overflow-hidden border-0 shadow-sm rounded-lg">
                             <Skeleton className="h-[200px] w-full rounded-none" />
                             <div className="p-5 space-y-3">
                                 <Skeleton className="h-6 w-2/3" />
@@ -88,7 +88,7 @@ export default function PopularDestinations() {
                             className="cursor-pointer group"
                         >
                             {/* Image */}
-                            <div className="relative w-full aspect-[4/3] overflow-hidden rounded-2xl transition-all duration-200 hover:-translate-y-3">
+                            <div className="relative w-full aspect-[4/3] overflow-hidden rounded-lg transition-all duration-200 ">
                                 <img
                                     src={place.imageUrl || "/placeholder.jpg"}
                                     alt={place.name}

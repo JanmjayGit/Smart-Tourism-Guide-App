@@ -28,7 +28,7 @@ export default function Lightbox({ images, startIndex, onClose }) {
             <img
                 src={images[cur]}
                 alt={`Photo ${cur + 1}`}
-                className="max-h-[88vh] max-w-[88vw] object-contain rounded-xl shadow-2xl"
+                className="max-h-[88vh] max-w-[88vw] object-contain rounded-xl shadow-sm"
                 onClick={e => e.stopPropagation()}
             />
             <button

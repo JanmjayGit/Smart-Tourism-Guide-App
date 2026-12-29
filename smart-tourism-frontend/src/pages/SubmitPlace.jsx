@@ -109,13 +109,13 @@ export default function SubmitPlace() {
         return (
             <div className="min-w-6xl bg-white flex items-center justify-center px-4">
                 <div className="text-center max-w-md space-y-4">
-                    <CheckCircle2 className="w-16 h-16 text-teal-500 mx-auto" />
+                    <CheckCircle2 className="w-16 h-16 text-foreground mx-auto" />
                     <h2 className="text-2xl font-bold text-gray-900">Place Submitted!</h2>
                     <p className="text-gray-500">Your place is pending admin review. It'll be live once approved.</p>
                     <div className="flex gap-3 justify-center">
                         <Button variant="outline" onClick={() => navigate('/places')}>Browse Places</Button>
                         <Button
-                            className="bg-teal-600 hover:bg-teal-700 text-white"
+                            className="bg-primary hover:bg-[#eea022] text-primary-foreground"
                             onClick={() => {
                                 setSubmitted(false);
                                 setForm({ name: '', description: '', category: '', latitude: '', longitude: '', address: '', city: '', contactInfo: '', openingHours: '' });
@@ -138,8 +138,8 @@ export default function SubmitPlace() {
                     <button onClick={() => navigate(-1)} className="text-white/60 hover:text-white text-sm flex items-center gap-1 mb-4 transition-colors">
                         <ChevronLeft className="w-4 h-4" /> Back
                     </button>
-                    <p className="text-teal-400 text-xs font-bold tracking-[0.25em] uppercase mb-2">Community</p>
-                    <h1 className="text-3xl md:text-4xl font-black text-white mb-2">Add a Place</h1>
+                    <p className="text-teal-400 text-xs font-bold  mb-2">Community</p>
+                    <h1 className="text-3xl md:text-4xl font-extrabold text-white mb-2">Add a Place</h1>
                     <p className="text-white/50 text-sm">Discovered a hidden gem? Submit it for our community to explore.</p>
                 </div>
             </div>
@@ -238,7 +238,7 @@ export default function SubmitPlace() {
                     <Button
                         type="submit"
                         disabled={loading}
-                        className="w-full bg-teal-600 hover:bg-teal-700 text-white py-3 text-base font-semibold"
+                        className="w-full bg-primary hover:bg-[#eea022] text-primary-foreground py-3 text-base font-semibold"
                     >
                         {loading
                             ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Submitting...</>

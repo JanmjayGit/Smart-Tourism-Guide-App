@@ -51,8 +51,8 @@ function Field({ label, name, type = 'text', placeholder, required, hint, value,
 
 function SectionCard({ title, children }) {
     return (
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 sm:p-6 space-y-5 h-full">
-            <h2 className="font-bold text-5xl text-gray-800 flex items-center gap-2" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+        <div className="bg-white rounded-lg border border-gray-100 shadow-sm p-4 sm:p-6 space-y-5 h-full">
+            <h2 className="font-bold text-5xl text-gray-800 flex items-center gap-2">
                 {title}
             </h2>
             {children}
@@ -117,15 +117,15 @@ export default function SubmitEvent() {
 
     if (submitted) {
         return (
-            <div className="min-h-screen bg-white flex items-center justify-center px-4" style={{ fontFamily: "'Inter', sans-serif" }}>
+            <div className="min-h-screen bg-background flex items-center justify-center px-4">
                 <div className="text-center max-w-md space-y-4">
-                    <CheckCircle2 className="w-16 h-16 text-teal-500 mx-auto" />
-                    <h2 className="text-2xl font-bold text-gray-900" style={{ fontFamily: "'Inter Tight', sans-serif" }}>Event Submitted!</h2>
+                    <CheckCircle2 className="w-16 h-16 text-foreground mx-auto" />
+                    <h2 className="text-2xl font-bold text-gray-900">Event Submitted!</h2>
                     <p className="text-gray-500">Your event is pending admin review and will be visible once approved.</p>
                     <div className="flex gap-3 justify-center">
                         <Button variant="outline" className="rounded-xl" onClick={() => navigate('/events')}>Browse Events</Button>
                         <Button
-                            className="bg-teal-600 hover:bg-teal-700 text-white rounded-xl"
+                            className="bg-primary hover:bg-[#eea022] text-primary-foreground rounded-xl"
                             onClick={() => {
                                 setSubmitted(false);
                                 setForm({ name: '', description: '', category: '', eventDate: '', endDate: '', eventTime: '', city: '', venue: '', address: '', latitude: '', longitude: '', organizerName: '', organizerContact: '', ticketInfo: '', entryFee: '', isFree: false, websiteUrl: '' });
@@ -140,7 +140,7 @@ export default function SubmitEvent() {
     }
 
     return (
-        <div className="min-h-screen bg-gray-50" style={{ fontFamily: "'Inter', sans-serif" }}>
+        <div className="min-h-screen bg-background">
 
             {/* Header */}
             <div className="bg-[#0f2d3d] py-8 sm:py-12 px-4">
@@ -148,8 +148,8 @@ export default function SubmitEvent() {
                     <button onClick={() => navigate(-1)} className="text-white/60 hover:text-white text-sm flex items-center gap-1 mb-4 transition-colors">
                         <ChevronLeft className="w-4 h-4" /> Back
                     </button>
-                    <p className="text-teal-400 text-xs font-bold tracking-[0.25em] uppercase mb-2">Community</p>
-                    <h1 className="text-3xl md:text-4xl font-black text-white mb-2" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                    <p className="text-teal-400 text-xs font-bold  mb-2">Community</p>
+                    <h1 className="text-3xl md:text-4xl font-extrabold text-white mb-2">
                         Submit an Event
                     </h1>
                     <p className="text-white/50 text-sm">Share an event. Our team reviews and publishes within 24–48 hours.</p>
@@ -260,8 +260,8 @@ export default function SubmitEvent() {
                         </SectionCard>
 
                         {/* Event Photos + Website */}
-                        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 sm:p-6 space-y-5 h-full">
-                            <h2 className="font-bold text-5xl text-gray-800 flex items-center gap-2" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                        <div className="bg-white rounded-lg border border-gray-100 shadow-sm p-4 sm:p-6 space-y-5 h-full">
+                            <h2 className="font-bold text-5xl text-gray-800 flex items-center gap-2">
                                 Event Photos
                             </h2>
                             <CloudinaryUpload value={imageUrls} onChange={setImageUrls} />
@@ -281,7 +281,7 @@ export default function SubmitEvent() {
                     <Button
                         type="submit"
                         disabled={loading}
-                        className="w-full bg-teal-600 hover:bg-teal-700 text-white rounded-xl py-3 text-base font-semibold shadow-md shadow-teal-100"
+                        className="w-full bg-primary hover:bg-[#eea022] text-primary-foreground rounded-xl py-3 text-base font-semibold shadow-md shadow-teal-100"
                     >
                         {loading
                             ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Submitting...</>

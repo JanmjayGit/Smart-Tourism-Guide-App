@@ -4,7 +4,7 @@ import { GoogleMap, useJsApiLoader, MarkerF } from '@react-google-maps/api';
 const containerStyle = {
     width: '100%',
     height: '100%',
-    borderRadius: '0.75rem',
+    borderRadius: '6px',
 };
 
 const defaultCenter = { lat: 28.6139, lng: 77.2090 }; // Delhi default
@@ -39,7 +39,7 @@ export default function MapView({
     if (loadError) {
         return (
             <div
-                className={`flex items-center justify-center bg-[#F5F1E8] rounded-xl border border-[#D4C4B0] ${className}`}
+                className={`flex items-center justify-center bg-[#eeefe9] rounded-xl border border-[#D4C4B0] ${className}`}
                 style={{ height }}
             >
                 <div className="text-center p-8">
@@ -53,7 +53,7 @@ export default function MapView({
     if (!isLoaded) {
         return (
             <div
-                className={`flex items-center justify-center bg-[#F5F1E8] rounded-xl animate-pulse ${className}`}
+                className={`flex items-center justify-center bg-[#eeefe9] rounded-xl animate-pulse ${className}`}
                 style={{ height }}
             >
                 <div className="text-center">

@@ -107,13 +107,13 @@ export default function CloudinaryUpload({ value = [], onChange }) {
                     border-2 border-dashed rounded-xl p-8 cursor-pointer
                     transition-colors duration-200 select-none
                     ${dragging
-                        ? 'border-indigo-400 bg-indigo-50'
-                        : 'border-slate-200 hover:border-indigo-300 hover:bg-slate-50'}
+                        ? 'border-primary bg-secondary'
+                        : 'border-slate-200 hover:border-border hover:bg-slate-50'}
                 `}
             >
                 {anyLoading
                     ? <Loader2 className="w-8 h-8 text-indigo-400 animate-spin" />
-                    : <UploadCloud className={`w-8 h-8 ${dragging ? 'text-indigo-500' : 'text-slate-300'}`} />
+                    : <UploadCloud className={`w-8 h-8 ${dragging ? 'text-foreground' : 'text-slate-300'}`} />
                 }
                 <div className="text-center">
                     <p className="text-sm font-medium text-slate-700">
@@ -141,7 +141,7 @@ export default function CloudinaryUpload({ value = [], onChange }) {
                                 <p className="text-xs font-medium text-slate-600 truncate max-w-[70%]">{u.name}</p>
                                 {u.error
                                     ? <span className="text-[11px] text-red-500 font-medium">Failed</span>
-                                    : <span className="text-[11px] text-indigo-600 font-medium">{u.progress}%</span>
+                                    : <span className="text-[11px] text-foreground font-medium">{u.progress}%</span>
                                 }
                             </div>
                             {u.error
@@ -149,7 +149,7 @@ export default function CloudinaryUpload({ value = [], onChange }) {
                                 : (
                                     <div className="h-1 rounded-full bg-slate-200 overflow-hidden">
                                         <div
-                                            className="h-full bg-indigo-500 rounded-full transition-all duration-300"
+                                            className="h-full bg-primary rounded-full transition-all duration-300"
                                             style={{ width: `${u.progress}%` }}
                                         />
                                     </div>
@@ -178,7 +178,7 @@ export default function CloudinaryUpload({ value = [], onChange }) {
                                 />
                                 {/* Primary badge */}
                                 {i === 0 && (
-                                    <span className="absolute top-1 left-1 bg-indigo-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full leading-none">
+                                    <span className="absolute top-1 left-1 bg-primary text-primary-foreground text-[9px] font-bold px-1.5 py-0.5 rounded-full leading-none">
                                         PRIMARY
                                     </span>
                                 )}
@@ -196,7 +196,7 @@ export default function CloudinaryUpload({ value = [], onChange }) {
                         <button
                             type="button"
                             onClick={() => inputRef.current?.click()}
-                            className="aspect-square rounded-lg border-2 border-dashed border-slate-200 flex flex-col items-center justify-center text-slate-300 hover:border-indigo-300 hover:text-indigo-400 transition-colors"
+                            className="aspect-square rounded-lg border-2 border-dashed border-slate-200 flex flex-col items-center justify-center text-slate-300 hover:border-border hover:text-indigo-400 transition-colors"
                         >
                             <ImagePlus className="w-5 h-5" />
                             <span className="text-[10px] mt-1">Add more</span>

@@ -62,7 +62,7 @@ export default function Favorites() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-gray-50">
+            <div className="min-h-screen bg-background">
                 <div className="bg-gray-50">
                     <div className="max-w-7xl mx-auto w-full px-4 py-8">
                         <h1 className="text-4xl font-bold">My Favorites</h1>
@@ -85,7 +85,7 @@ export default function Favorites() {
 
     if (error) {
         return (
-            <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+            <div className="min-h-screen bg-background flex items-center justify-center">
                 <div className="text-center">
                     <Heart className="h-16 w-16 mx-auto text-gray-300 mb-4" />
                     <h2 className="text-2xl font-bold mb-2">Failed to load favorites</h2>
@@ -117,7 +117,7 @@ export default function Favorites() {
                         <p className="text-gray-600 mb-6">
                             Start exploring and save your favorite places!
                         </p>
-                        <Button onClick={() => navigate('/places')} className="bg-teal-600 text-white hover:bg-teal-700">
+                        <Button onClick={() => navigate('/places')} className="bg-primary text-primary-foreground hover:bg-[#eea022]">
                             Explore Places
                         </Button>
                     </div>
@@ -128,7 +128,7 @@ export default function Favorites() {
 
                                 {/* Image */}
                                 <div
-                                    className="relative w-full aspect-[4/3] overflow-hidden rounded-xl transistion-all duration-200 ease-out hover:-translate-y-3 hover:shadow-2xl"
+                                    className="relative w-full aspect-[4/3] overflow-hidden rounded-xl transistion-all duration-200 ease-out  hover:border-foreground/40"
                                     onClick={() => navigate(`/places/${favorite.placeId}`)}
                                 >
                                     <img

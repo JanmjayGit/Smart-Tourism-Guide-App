@@ -57,6 +57,7 @@
 
 package SmartTourismGuide.app.controller;
 
+import SmartTourismGuide.app.cache.CatalogCache;
 import SmartTourismGuide.app.dto.request.CreateBookingDto;
 import SmartTourismGuide.app.dto.response.BookingResponseDto;
 import SmartTourismGuide.app.dto.response.RoomResponseDto;
@@ -79,6 +80,7 @@ import java.util.List;
 public class BookingController {
 
     private final BookingService bookingService;
+    private final CatalogCache cache;
 
     @PostMapping
     @PreAuthorize("isAuthenticated()")
@@ -114,6 +116,7 @@ public class BookingController {
 
     @GetMapping("/hotels/{hotelId}/rooms")
     public ResponseEntity<List<RoomResponseDto>> getRoomsByHotel(@PathVariable Long hotelId) {
-        return ResponseEntity.ok(bookingService.getRoomsByHotel(hotelId));
+        return ResponseEntity.ok(cache.list(CatalogCache.Domain.HOTELS, "rooms", RoomResponseDto.class,
+                () -> bookingService.getRoomsByHotel(hotelId), hotelId));
     }
 }

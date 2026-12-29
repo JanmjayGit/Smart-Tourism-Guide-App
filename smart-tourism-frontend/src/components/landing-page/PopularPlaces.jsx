@@ -16,7 +16,7 @@ function PlaceCard({ place }) {
             onClick={() => navigate(`/places/${place.id}`)}
         >
             {/* Image */}
-            <div className="relative aspect-4/3 rounded-2xl overflow-hidden bg-gray-50 mb-3">
+            <div className="relative aspect-4/3 rounded-lg overflow-hidden bg-gray-50 mb-3">
                 {place.imageUrl ? (
                     <img
                         src={place.imageUrl}
@@ -31,13 +31,13 @@ function PlaceCard({ place }) {
                 )}
                 {/* Category badge */}
                 <div className="absolute top-3 left-3">
-                    <span className="bg-white/90 backdrop-blur-sm text-gray-700 text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full shadow-sm">
+                    <span className="bg-paper text-gray-700 text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full shadow-sm">
                         {place.category?.replace(/_/g, ' ')}
                     </span>
                 </div>
                 {/* Rating badge */}
                 {Number(rating) > 0 && (
-                    <div className="absolute top-3 right-3 flex items-center gap-1 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-full shadow-sm">
+                    <div className="absolute top-3 right-3 flex items-center gap-1 bg-paper px-2 py-1 rounded-full shadow-sm">
                         <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
                         <span className="text-xs font-bold text-gray-800">{Number(rating).toFixed(1)}</span>
                     </div>
@@ -63,7 +63,7 @@ function PlaceCard({ place }) {
 function Skeleton() {
     return (
         <div className="animate-pulse">
-            <div className="aspect-4/3 rounded-2xl bg-gray-200 mb-3" />
+            <div className="aspect-4/3 rounded-lg bg-gray-200 mb-3" />
             <div className="h-3.5 bg-gray-200 rounded w-2/3 mb-2" />
             <div className="h-3 bg-gray-100 rounded w-1/2" />
         </div>
@@ -85,29 +85,25 @@ export default function PopularPlaces() {
     if (!loading && places.length === 0) return null;
 
     return (
-        <section className="py-20 px-4 bg-gray-50">
-            <div className="max-w-6xl mx-auto">
+        <section className="atlas-section bg-paper">
+            <div className="atlas-wrap">
                 {/* Header */}
-                <div className="flex items-end justify-between mb-10">
+                <div className="flex items-end justify-between mb-7">
                     <div>
-                        <p className="text-teal-600 text-xs font-bold tracking-[0.3em] uppercase mb-2">Popular Destinations</p>
-                        <h2
-                            className="text-4xl sm:text-5xl font-black text-gray-900"
-                            style={{ fontFamily: "'Inter Tight', sans-serif" }}
-                        >
-                            Most Visited Places
+                        <h2>
+                            Popular places
                         </h2>
                     </div>
                     <button
                         onClick={() => navigate('/places')}
-                        className="hidden sm:flex items-center gap-1.5 text-sm font-semibold text-teal-600 hover:text-teal-700 transition-colors group"
+                        className="hidden sm:flex items-center gap-1.5 text-sm font-semibold text-foreground hover:text-foreground transition-colors group"
                     >
                         View all <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </button>
                 </div>
 
                 {/* Grid */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                     {loading
                         ? Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} />)
                         : places.map(p => <PlaceCard key={p.id} place={p} />)
@@ -118,7 +114,7 @@ export default function PopularPlaces() {
                 <div className="flex justify-center mt-8 sm:hidden">
                     <button
                         onClick={() => navigate('/places')}
-                        className="text-sm font-semibold text-white bg-teal-500 px-6 py-2.5 rounded-full hover:bg-teal-600 transition-colors"
+                        className="text-sm font-semibold text-primary-foreground bg-primary px-6 py-2.5 rounded-xl hover:bg-[#eea022] transition-colors"
                     >
                         View All Places
                     </button>

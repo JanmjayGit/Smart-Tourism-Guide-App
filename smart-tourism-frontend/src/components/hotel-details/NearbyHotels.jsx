@@ -22,7 +22,6 @@ export default function NearbyHotels({ hasCoords, loading, checked, hotels, onFe
                 <div className="mt-5">
                     <h2
                         className="text-lg font-bold text-gray-900 mb-3"
-                        style={{ fontFamily: "'Inter Tight', sans-serif" }}
                     >
                         Nearby Hotels
                     </h2>

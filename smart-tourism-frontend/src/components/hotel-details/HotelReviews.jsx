@@ -34,9 +34,8 @@ export default function HotelReviews({ hotelId }) {
         <section className="pb-5 border-t border-gray-100 pt-7">
             <h2
                 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2"
-                style={{ fontFamily: "'Inter Tight', sans-serif" }}
             >
-                <MessageSquare className="w-5 h-5 text-teal-500" />
+                <MessageSquare className="w-5 h-5 text-foreground" />
                 Guest Reviews
                 {reviews.length > 0 && (
                     <span className="text-sm font-normal text-gray-400">({reviews.length})</span>
@@ -52,8 +51,8 @@ export default function HotelReviews({ hotelId }) {
                     {reviews.map(r => (
                         <div key={r.id} className="border-b border-gray-50 pb-4 last:border-0 last:pb-0">
                             <div className="flex items-start gap-3">
-                                <div className="w-8 h-8 rounded-full bg-teal-50 flex items-center justify-center shrink-0">
-                                    <User className="w-4 h-4 text-teal-500" />
+                                <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center shrink-0">
+                                    <User className="w-4 h-4 text-foreground" />
                                 </div>
                                 <div className="flex-1 min-w-0">
                                     <div className="flex items-center justify-between gap-2 mb-1">

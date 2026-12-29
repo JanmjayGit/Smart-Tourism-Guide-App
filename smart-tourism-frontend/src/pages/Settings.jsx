@@ -111,7 +111,7 @@ function NotificationsSection({ token }) {
         <Card className="border border-gray-200 shadow-sm">
             <CardHeader className="pb-3">
                 <CardTitle className="text-base font-semibold text-gray-700 flex items-center gap-2">
-                    <Bell className="w-4 h-4 text-teal-500" /> Notifications
+                    <Bell className="w-4 h-4 text-foreground" /> Notifications
                 </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -136,7 +136,7 @@ function NotificationsSection({ token }) {
                                     checked={!!prefs[key]}
                                     onCheckedChange={(next) => handleToggle(key, next)}
                                     disabled={saving !== null}
-                                    className="data-[state=checked]:bg-teal-600 shrink-0"
+                                    className="data-[state=checked]:bg-primary shrink-0"
                                 />
                             )}
                         </div>
@@ -202,7 +202,7 @@ function PasswordSection({ token }) {
         <Card className="border border-gray-200 shadow-sm h-fit">
             <CardHeader className="pb-3">
                 <CardTitle className="text-base font-semibold text-gray-700 flex items-center gap-2">
-                    <Lock className="w-4 h-4 text-teal-500" /> Password & Security
+                    <Lock className="w-4 h-4 text-foreground" /> Password & Security
                 </CardTitle>
             </CardHeader>
             <CardContent className="flex items-center justify-between gap-4">
@@ -247,7 +247,7 @@ function PasswordSection({ token }) {
                             <Button
                                 onClick={handleSubmit}
                                 disabled={saving}
-                                className="bg-teal-600 hover:bg-teal-700 text-white"
+                                className="bg-primary hover:bg-[#eea022] text-primary-foreground"
                             >
                                 {saving && <Loader2 className="w-4 h-4 animate-spin mr-1" />}
                                 Update Password
@@ -267,7 +267,6 @@ export default function Settings() {
     return (
         <div
             className="p-4 sm:p-6 max-w-5xl mx-auto space-y-6"
-            style={{ fontFamily: "'Inter Tight', sans-serif" }}
         >
             <div>
                 <h1 className="text-2xl font-bold text-gray-800">Settings</h1>

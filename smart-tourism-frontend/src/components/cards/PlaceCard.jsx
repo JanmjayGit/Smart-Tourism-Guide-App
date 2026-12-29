@@ -46,10 +46,9 @@ export default function PlaceCard({ place, onToggleFavorite }) {
         <div
             onClick={() => navigate(`/places/${place.id}`)}
             className="group cursor-pointer select-none"
-            style={{ fontFamily: "'Circular', 'Helvetica Neue', Helvetica, Arial, sans-serif" }}
         >
             {/* Photo — 4:3 ratio */}
-            <div className="relative w-full overflow-hidden rounded-xl bg-gray-100 transistion-all duration-200 ease-out hover:-translate-y-3 hover:shadow-2xl" style={{ aspectRatio: '4/3' }}>
+            <div className="relative w-full overflow-hidden rounded-xl bg-gray-100 transistion-all duration-200 ease-out  hover:border-foreground/40" style={{ aspectRatio: '4/3' }}>
                 {!imgError ? (
                     <img
                         src={images[currentImg]}
@@ -87,7 +86,7 @@ export default function PlaceCard({ place, onToggleFavorite }) {
                 {/* Category pill */}
                 <div className="absolute top-2.5 left-2.5 z-10">
                     <span
-                        className="text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-black/40 text-white"
+                        className="text-[9px] font-bold  px-2 py-0.5 rounded-full bg-black/40 text-white"
                     // style={{ background: 'rgba(255,255,255,0.92)', color: '#222', backdropFilter: 'blur(4px)' }}
                     >
                         {place.category}

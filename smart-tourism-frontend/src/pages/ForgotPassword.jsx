@@ -43,8 +43,7 @@ export default function ForgotPassword() {
 
     return (
         <div
-            className="min-h-screen flex items-center justify-center bg-gray-100 p-4"
-            style={{ fontFamily: "'Inter Tight', sans-serif" }}
+            className="min-h-screen flex items-center justify-center bg-background p-4"
         >
             <div className="w-full max-w-md">
                 {/* Back to login */}
@@ -55,10 +54,10 @@ export default function ForgotPassword() {
                     <ArrowLeft className="w-4 h-4" /> Back to Login
                 </Link>
 
-                <Card className="shadow-lg border border-gray-100 rounded-2xl">
+                <Card className="shadow-sm border border-gray-100 rounded-lg">
                     <CardHeader className="text-center pb-2">
-                        <div className="w-12 h-12 rounded-full bg-teal-100 flex items-center justify-center mx-auto mb-3">
-                            <Mail className="w-6 h-6 text-teal-600" />
+                        <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center mx-auto mb-3">
+                            <Mail className="w-6 h-6 text-foreground" />
                         </div>
                         <CardTitle className="text-2xl font-bold">Forgot Password?</CardTitle>
                         <CardDescription className="text-gray-500 text-sm">
@@ -70,7 +69,7 @@ export default function ForgotPassword() {
                         {success ? (
                             /* ── Success state ───────────────────────── */
                             <div className="text-center py-4 space-y-3">
-                                <CheckCircle className="w-12 h-12 text-teal-500 mx-auto" />
+                                <CheckCircle className="w-12 h-12 text-foreground mx-auto" />
                                 <p className="font-semibold text-gray-800">Check your inbox!</p>
                                 <p className="text-sm text-gray-500">
                                     We've sent a password reset link to{' '}
@@ -79,7 +78,7 @@ export default function ForgotPassword() {
                                 </p>
                                 <Link
                                     to="/login"
-                                    className="inline-block mt-2 text-sm text-teal-600 hover:underline font-medium"
+                                    className="inline-block mt-2 text-sm text-foreground hover:underline font-medium"
                                 >
                                     Return to Login
                                 </Link>
@@ -109,7 +108,7 @@ export default function ForgotPassword() {
                                 <Button
                                     type="submit"
                                     disabled={loading}
-                                    className="w-full bg-teal-600 hover:bg-teal-700 text-white h-10"
+                                    className="w-full bg-primary hover:bg-[#eea022] text-primary-foreground h-10"
                                 >
                                     {loading
                                         ? <><Loader2 className="w-4 h-4 animate-spin mr-2" /> Sending…</>

@@ -97,7 +97,7 @@ export default function RegisterForm() {
     };
 
     return (
-        <Card className="w-full max-w-md mx-auto shadow-lg border-none ">
+        <Card className="w-full max-w-md mx-auto shadow-sm border-none ">
             <CardHeader className="space-y-1">
                 <CardTitle className="text-3xl font-bold text-center">Create Account</CardTitle>
                 <CardDescription className="text-center">
@@ -227,7 +227,7 @@ export default function RegisterForm() {
                     {/* Submit Button */}
                     <Button
                         type="submit"
-                        className="w-full bg-teal-600 hover:bg-teal-700 text-white"
+                        className="w-full bg-primary hover:bg-[#eea022] text-primary-foreground"
                         disabled={loading}
                     >
                         {loading ? (
@@ -244,7 +244,7 @@ export default function RegisterForm() {
             <CardFooter className="flex justify-center border-none pt-4">
                 <p className="text-sm text-gray-600">
                     Already have an account?{' '}
-                    <Link to="/login" className="text-teal-600 hover:underline font-medium">
+                    <Link to="/login" className="text-foreground hover:underline font-medium">
                         Sign in
                     </Link>
                 </p>

@@ -1,3 +1,4 @@
+import { FavoritesIcon } from '@/components/ui/TravelIcons';
 import { Heart, Plus, ArrowRight } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Card } from '@/components/ui/card';
@@ -11,21 +12,22 @@ export default function FavoritesCard() {
     // Use only top 4 for 2x2 grid
     const topFavorites = favorites ? favorites.slice(0, 4) : [];
 
-    // Add placeholders if less than 4
+    // Show one shortcut while space remains
     const displayTiles = [...topFavorites];
-    while (displayTiles.length < 4) {
+    if (displayTiles.length < 4) {
         displayTiles.push({ isPlaceholder: true });
     }
 
     return (
-        <Card className="p-6 rounded-2xl shadow-lg border-white/50 bg-white shadow-organic flex flex-col h-full min-h-[350px]">
-            <div className="flex items-center justify-between mb-6">
-                <h3 className="font-dmsans text-lg font-bold text-[#1a2b38] flex items-center gap-2">
+        <Card className="p-6 bg-paper gap-4">
+            <div className="flex items-center justify-between">
+                <h3 className="font-dmsans text-lg font-bold text-foreground flex items-center gap-2">
+                    <FavoritesIcon className="hidden shrink-0 sm:block" />
                     Favorite Places
                 </h3>
                 <button
                     onClick={() => navigate('/favorites')}
-                    className="text-teal-700 bg-teal-100 px-4 py-1.5 flex items-center gap-1 rounded-full text-xs font-semibold hover:bg-teal-200 transition-colors"
+                    className="text-foreground bg-secondary px-4 py-1.5 flex items-center gap-1 rounded-xl text-xs font-semibold hover:bg-secondary transition-colors"
                 >
                     Manage <span className="ml-1"><ArrowRight className="w-4 h-4" /></span>
                 </button>
@@ -49,7 +51,7 @@ export default function FavoritesCard() {
                                     <div
                                         key={`placeholder-${i}`}
                                         onClick={() => navigate('/places')}
-                                        className="aspect-4/3 rounded-xl border-2 border-dashed border-teal-100 bg-teal-50/30 flex flex-col justify-center items-center text-teal-600/70 cursor-pointer hover:bg-teal-50 hover:border-teal-200 hover:text-teal-700 transition-all font-medium text-sm gap-1 group"
+                                        className="min-h-24 rounded-lg border border-dashed border-border bg-secondary/30 flex flex-col justify-center items-center text-foreground/70 cursor-pointer hover:bg-secondary hover:border-border hover:text-foreground transition-all font-medium text-sm gap-1 group"
                                     >
                                         <Plus className="w-5 h-5 group-hover:scale-110 transition-transform" />
                                         Add Place

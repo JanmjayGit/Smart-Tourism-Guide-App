@@ -24,7 +24,7 @@ export default function AirQualityCard({ aqi, windSpeed }) {
 
     return (
         <div
-            className="rounded-3xl overflow-hidden transition-all duration-300"
+            className="rounded-[24px] overflow-hidden transition-all duration-300"
             style={{
                 background: 'linear-gradient(160deg, #0f2027 0%, #203a43 50%, #2c5364 100%)',
                 minHeight: '260px',
@@ -170,6 +170,7 @@ export default function AirQualityCard({ aqi, windSpeed }) {
                 {/* Progress bar */}
                 <div style={{
                     marginTop: '16px',
+                    position: 'relative',
                     height: '6px',
                     borderRadius: '999px',
                     background: 'rgba(255,255,255,0.1)',

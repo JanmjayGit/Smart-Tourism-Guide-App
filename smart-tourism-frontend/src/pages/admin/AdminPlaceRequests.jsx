@@ -63,20 +63,20 @@ export default function AdminPlaceRequests() {
     );
 
     return (
-        <div className="p-6 max-w-6xl mx-auto" style={{ fontFamily: "'Inter', sans-serif" }}>
+        <div className="p-6 max-w-6xl mx-auto">
             {/* Header */}
             <div className="flex items-center justify-between mb-8">
                 <div>
-                    <h1 className="text-2xl font-black text-gray-900" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                    <h1 className="text-2xl font-extrabold text-gray-900">
                         Place Verification Requests
                     </h1>
                     <p className="text-sm text-gray-400 mt-0.5">Review and approve user-submitted places</p>
                 </div>
                 <div className="flex items-center gap-3">
-                    <Badge className="bg-indigo-50 text-black border-indigo-500 border">
+                    <Badge className="bg-secondary text-black border-primary border">
                         <Clock className="w-3.5 h-3.5 mr-1.5" /> {places.length} Pending
                     </Badge>
-                    <Button variant="outline" size="sm" onClick={fetchPending} className="rounded-xl gap-2 bg-indigo-500 text-white border-indigo-500 hover:bg-indigo-600 hover:text-white hover:border-indigo-500">
+                    <Button variant="outline" size="sm" onClick={fetchPending} className="rounded-xl gap-2 bg-primary text-primary-foreground border-primary hover:bg-[#eea022] hover:text-primary-foreground hover:border-primary">
                         <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} /> Refresh
                     </Button>
                 </div>
@@ -94,11 +94,11 @@ export default function AdminPlaceRequests() {
                 <div className="lg:col-span-2">
                     {loading ? (
                         <div className="flex items-center justify-center py-20">
-                            <Loader2 className="w-8 h-8 animate-spin text-indigo-600" />
+                            <Loader2 className="w-8 h-8 animate-spin text-foreground" />
                         </div>
                     ) : filtered.length === 0 ? (
                         <div className="text-center py-20">
-                            <CheckCircle2 className="w-12 h-12 text-indigo-600 mx-auto mb-3" />
+                            <CheckCircle2 className="w-12 h-12 text-foreground mx-auto mb-3" />
                             <p className="font-semibold text-gray-600">No pending place requests</p>
                             <p className="text-sm text-gray-400">All caught up!</p>
                         </div>
@@ -107,7 +107,7 @@ export default function AdminPlaceRequests() {
                             {filtered.map(place => (
                                 <div
                                     key={place.id}
-                                    className={`bg-white border rounded-2xl p-4 shadow-sm cursor-pointer transition-all ${previewPlace?.id === place.id ? 'border-teal-300 ring-1 ring-teal-200' : 'border-gray-100 hover:shadow-md'}`}
+                                    className={`bg-white border rounded-lg p-4 shadow-sm cursor-pointer transition-all ${previewPlace?.id === place.id ? 'border-border ring-1 ring-teal-200' : 'border-gray-100 hover:border-foreground/40'}`}
                                     onClick={() => setPreviewPlace(previewPlace?.id === place.id ? null : place)}
                                 >
                                     <div className="flex items-center gap-3">
@@ -123,7 +123,7 @@ export default function AdminPlaceRequests() {
                                                 {place.city && <span className="text-xs text-gray-400"><MapPin className="w-3 h-3 inline mr-0.5" />{place.city}</span>}
                                             </div>
                                         </div>
-                                        <Eye className={`w-4 h-4 shrink-0 ${previewPlace?.id === place.id ? 'text-teal-500' : 'text-gray-300'}`} />
+                                        <Eye className={`w-4 h-4 shrink-0 ${previewPlace?.id === place.id ? 'text-foreground' : 'text-gray-300'}`} />
                                     </div>
 
                                     <div className="flex gap-2 mt-3">
@@ -133,7 +133,7 @@ export default function AdminPlaceRequests() {
                                             {actionLoading === `reject-${place.id}` ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <XCircle className="w-3.5 h-3.5" />}
                                             Reject
                                         </Button>
-                                        <Button size="sm" className="rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white flex-1 gap-1.5"
+                                        <Button size="sm" className="rounded-xl bg-primary hover:bg-[#eea022] text-primary-foreground flex-1 gap-1.5"
                                             onClick={e => { e.stopPropagation(); handleVerify(place.id); }}
                                             disabled={actionLoading === `verify-${place.id}`}>
                                             {actionLoading === `verify-${place.id}` ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
@@ -149,7 +149,7 @@ export default function AdminPlaceRequests() {
                 {/* Preview Panel */}
                 <div className="lg:col-span-1">
                     {previewPlace ? (
-                        <div className="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm sticky top-6">
+                        <div className="bg-white border border-gray-100 rounded-lg overflow-hidden shadow-sm sticky top-6">
                             {/* Image */}
                             <div className="relative h-48 bg-gray-100">
                                 {(previewPlace.imageUrls?.length > 0 || previewPlace.imageUrl) ? (
@@ -167,7 +167,7 @@ export default function AdminPlaceRequests() {
                                 )}
                             </div>
                             <div className="p-4 space-y-3">
-                                <h3 className="font-bold text-gray-900" style={{ fontFamily: "'Inter Tight', sans-serif" }}>{previewPlace.name}</h3>
+                                <h3 className="font-bold text-gray-900">{previewPlace.name}</h3>
                                 {previewPlace.category && <Badge variant="secondary">{previewPlace.category}</Badge>}
                                 {previewPlace.description && <p className="text-sm text-gray-500 line-clamp-3">{previewPlace.description}</p>}
                                 <div className="space-y-1 text-sm text-gray-600">
@@ -182,7 +182,7 @@ export default function AdminPlaceRequests() {
                                         onClick={() => handleReject(previewPlace.id)} disabled={actionLoading?.startsWith('reject')}>
                                         Reject
                                     </Button>
-                                    <Button size="sm" className="flex-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white"
+                                    <Button size="sm" className="flex-1 rounded-xl bg-primary hover:bg-[#eea022] text-primary-foreground"
                                         onClick={() => handleVerify(previewPlace.id)} disabled={actionLoading?.startsWith('verify')}>
                                         Approve
                                     </Button>
@@ -190,7 +190,7 @@ export default function AdminPlaceRequests() {
                             </div>
                         </div>
                     ) : (
-                        <div className="bg-gray-50 border border-dashed border-gray-200 rounded-2xl p-8 text-center text-gray-400 sticky top-6">
+                        <div className="bg-gray-50 border border-dashed border-gray-200 rounded-lg p-8 text-center text-gray-400 sticky top-6">
                             <Eye className="w-8 h-8 mx-auto mb-2 opacity-50" />
                             <p className="text-sm">Click a place to preview</p>
                         </div>

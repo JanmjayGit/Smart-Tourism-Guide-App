@@ -94,8 +94,8 @@ export default function RoomEditorCard({ room, index, onFieldChange, onToggleAme
                                 type="button"
                                 onClick={() => onToggleAmenity(index, amenity)}
                                 className={`px-3 py-2 rounded-lg border text-sm transition ${selected
-                                    ? 'bg-indigo-50 text-black border-indigo-600'
-                                    : 'bg-white text-slate-600 border-slate-200 hover:border-indigo-400'
+                                    ? 'bg-secondary text-black border-primary'
+                                    : 'bg-white text-slate-600 border-slate-200 hover:border-primary'
                                     }`}
                             >
                                 {amenity}

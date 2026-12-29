@@ -7,7 +7,7 @@ import {
 
 const STATUS_CFG = {
     APPROVED: { label: 'Approved', cls: 'bg-emerald-500/15 text-emerald-700 ring-emerald-500/20', icon: CheckCircle2 },
-    PENDING: { label: 'Pending', cls: 'bg-teal-500/15  text-teal-700  ring-teal-500/20', icon: Clock },
+    PENDING: { label: 'Pending', cls: 'bg-primary/15  text-foreground  ring-teal-500/20', icon: Clock },
     REJECTED: { label: 'Rejected', cls: 'bg-red-500/15    text-red-700    ring-red-500/20', icon: XCircle },
 };
 
@@ -54,8 +54,8 @@ export default function ContributionCard({ item, type, onNavigate, onEdit = null
         : null;
 
     return (
-        <div className="group flex gap-4 p-4 rounded-2xl border border-gray-100 bg-white
-                        hover:border-teal-200 hover:shadow-lg hover:shadow-teal-50
+        <div className="group flex gap-4 p-4 rounded-lg border border-gray-100 bg-white
+                        hover:border-border hover:border-foreground/40 hover:shadow-teal-50
                         transition-all duration-300">
 
             {/* Thumbnail */}
@@ -77,7 +77,7 @@ export default function ContributionCard({ item, type, onNavigate, onEdit = null
                 {/* Type badge */}
                 <div className={`absolute bottom-0 left-0 right-0 bg-gradient-to-t ${grad}
                                  opacity-90 py-0.5 text-center`}>
-                    <span className="text-[9px] font-bold text-white uppercase tracking-wider">
+                    <span className="text-[9px] font-bold text-white ">
                         {typeLabel}
                     </span>
                 </div>
@@ -89,7 +89,7 @@ export default function ContributionCard({ item, type, onNavigate, onEdit = null
                 <div className="flex items-start justify-between gap-2">
                     <p
                         className="text-sm font-semibold text-gray-800 truncate leading-snug
-                                   group-hover:text-teal-700 transition-colors cursor-pointer"
+                                   group-hover:text-foreground transition-colors cursor-pointer"
                         onClick={() => onNavigate?.(type, item.id)}
                     >
                         {title}
@@ -123,8 +123,8 @@ export default function ContributionCard({ item, type, onNavigate, onEdit = null
                 <button
                     onClick={() => onNavigate?.(type, item.id)}
                     title="View"
-                    className="p-1.5 rounded-lg text-gray-300 hover:text-teal-600
-                               hover:bg-teal-50 transition-colors"
+                    className="p-1.5 rounded-lg text-gray-300 hover:text-foreground
+                               hover:bg-secondary transition-colors"
                 >
                     <ExternalLink className="w-4 h-4" />
                 </button>
@@ -135,7 +135,7 @@ export default function ContributionCard({ item, type, onNavigate, onEdit = null
                         className="p-1.5 rounded-lg text-gray-300 hover:text-gray-600
                                    hover:bg-gray-50 transition-colors"
                     >
-                        <Pencil className="w-4 h-4 hover:bg-teal-50 hover:text-teal-600" />
+                        <Pencil className="w-4 h-4 hover:bg-secondary hover:text-foreground" />
                     </button>
                 )}
             </div>

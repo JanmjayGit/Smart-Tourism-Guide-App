@@ -193,14 +193,14 @@ export default function AdminHotelsPage() {
     const rows = tab === 'pending' ? pending : verified;
 
     return (
-        <div className="p-6 max-w-6xl mx-auto" style={{ fontFamily: "'Inter', sans-serif" }}>
+        <div className="p-6 max-w-6xl mx-auto">
             <div className="flex items-center justify-between mb-6">
                 <div>
                     <h1 className="text-2xl font-bold text-slate-900">Hotel Management</h1>
                     <p className="text-sm text-slate-400 mt-0.5">Review, approve and manage all hotels on the platform</p>
                 </div>
                 <Button variant="outline" size="sm" onClick={fetchData}
-                    className="gap-1.5 text-xs bg-indigo-600 text-white border-indigo-600 hover:bg-indigo-700 hover:text-white">
+                    className="gap-1.5 text-xs bg-primary text-primary-foreground border-primary hover:bg-[#eea022] hover:text-primary-foreground">
                     <RefreshCw className="w-3.5 h-3.5" /> Refresh
                 </Button>
             </div>
@@ -213,7 +213,7 @@ export default function AdminHotelsPage() {
                             }`}>
                         {t.label}
                         {t.badge && pending.length > 0 && (
-                            <span className="bg-indigo-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">
+                            <span className="bg-primary text-primary-foreground text-[10px] font-bold px-1.5 py-0.5 rounded-full">
                                 {pending.length}
                             </span>
                         )}
@@ -222,7 +222,7 @@ export default function AdminHotelsPage() {
             </div>
 
             {/* Table */}
-            <div className="bg-white border border-slate-100 rounded-2xl shadow-sm overflow-hidden">
+            <div className="bg-white border border-slate-100 rounded-lg shadow-sm overflow-hidden">
                 {loading ? (
                     <div className="flex items-center justify-center py-16 gap-2 text-slate-400">
                         <Loader2 className="w-5 h-5 animate-spin" /> Loading hotels...
@@ -239,7 +239,7 @@ export default function AdminHotelsPage() {
                         <thead>
                             <tr className="border-b border-slate-100 bg-slate-50">
                                 {['Hotel', 'City', 'Price/Night', 'Status', 'Submitted By', 'Actions'].map(h => (
-                                    <th key={h} className="px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">{h}</th>
+                                    <th key={h} className="px-4 py-3 text-xs font-semibold text-slate-500 ">{h}</th>
                                 ))}
                             </tr>
                         </thead>

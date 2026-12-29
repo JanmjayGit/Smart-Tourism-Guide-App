@@ -153,6 +153,7 @@ const apiEndpoints = {
     ADMIN_DELETE_ROOM: (roomId) => `${BASE_URL}/api/admin/rooms/${roomId}`,
 
     // Admin - Reviews
+    ADMIN_DASHBOARD_COUNTS: `${BASE_URL}/api/admin/dashboard/counts`,
     ADMIN_DELETE_REVIEW: (id) => `${BASE_URL}/api/admin/reviews/${id}`,
 
     // Admin - Notifications

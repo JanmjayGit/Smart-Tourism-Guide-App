@@ -14,6 +14,8 @@ import java.util.Optional;
 @Repository
 public interface EmergencyServiceRepository extends JpaRepository<EmergencyServiceEntity, Long> {
 
+    long countByDeletedFalse();
+
     Optional<EmergencyServiceEntity> findByIdAndDeletedFalse(Long id);
 
     List<EmergencyServiceEntity> findByCategoryAndDeletedFalse(EmergencyServiceCategory category);

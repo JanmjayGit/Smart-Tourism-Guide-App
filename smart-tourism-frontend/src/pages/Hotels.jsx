@@ -13,10 +13,10 @@ const HOTEL_TYPES = ['ALL', 'LUXURY', 'BOUTIQUE', 'BUDGET', 'RESORT', 'HOSTEL'];
 function HotelSkeleton() {
     return (
         <div className="space-y-3">
-            <Skeleton className="aspect-4/3 w-full rounded-2xl" />
-            <Skeleton className="h-4 w-3/4 rounded-full" />
-            <Skeleton className="h-3 w-1/2 rounded-full" />
-            <Skeleton className="h-4 w-1/3 rounded-full" />
+            <Skeleton className="aspect-4/3 w-full rounded-lg" />
+            <Skeleton className="h-4 w-3/4 rounded-xl" />
+            <Skeleton className="h-3 w-1/2 rounded-xl" />
+            <Skeleton className="h-4 w-1/3 rounded-xl" />
         </div>
     );
 }
@@ -103,46 +103,47 @@ export default function Hotels() {
     const activeFilterCount = [minPrice, maxPrice, minRating].filter(Boolean).length;
 
     return (
-        <div className="min-h-screen bg-gray-50">
+        <div className="min-h-screen bg-background">
 
             {/* HERO */}
-            <div className="py-12 px-4 border-b">
-                <div className="max-w-4xl mx-auto text-center">
+            <div className="atlas-wrap py-7">
+                <div className="max-w-4xl">
 
-                    <h1 className="text-5xl font-extrabold text-gray-900">
+                    <h1 className="text-foreground">
                         Hotels & Stays
                     </h1>
 
                     <p className="text-gray-500 mt-3 mb-8">
-                        Discover handpicked hotels and unique stays.
+                        Search by city and compare room prices, ratings and availability.
                     </p>
 
                     {/* SEARCH */}
                     <form
                         onSubmit={handleSearch}
-                        className="flex items-center gap-2 bg-white rounded-full shadow-lg border px-2 py-2"
+                        className="flex items-center gap-2 bg-card rounded-lg border p-3"
                     >
-                        <Search className="ml-4 text-gray-400 w-4 h-4" />
+                        <Search className="hidden sm:block text-gray-400 w-4 h-4" />
 
                         <input
                             value={draftSearch}
                             onChange={(e) => setDraftSearch(e.target.value)}
-                            placeholder="Search city..."
-                            className="flex-1 px-4 py-2 outline-none bg-transparent"
+                            placeholder="Search city"
+                            className="min-w-0 flex-1 px-1 sm:px-4 py-2 outline-none bg-transparent"
                         />
 
-                        <Button className="rounded-full bg-teal-600 hover:bg-teal-700 text-white">
+                        <Button className="rounded-xl bg-primary hover:bg-[#eea022] text-primary-foreground">
                             Search
                         </Button>
 
                         {/* FILTER BUTTON */}
                         <button
                             type="button"
+                            aria-label="Filters" aria-expanded={showFilters}
                             onClick={() => setShowFilters(prev => !prev)}
                             className={`
-                                h-10 w-10 flex items-center justify-center rounded-full transition
+                                shrink-0 h-10 w-10 flex items-center justify-center rounded-xl transition
                                 ${showFilters
-                                    ? 'bg-teal-600 text-white'
+                                    ? 'bg-primary text-primary-foreground'
                                     : 'bg-gray-100 hover:bg-gray-200 text-gray-600'}
                             `}
                         >
@@ -153,7 +154,7 @@ export default function Hotels() {
                     {/*  FILTER PANEL */}
                     {showFilters && (
                         <div className="mt-6">
-                            <div className="bg-white border rounded-2xl shadow-lg p-4 flex gap-3 flex-wrap justify-center">
+                            <div className="bg-white border rounded-lg shadow-sm p-4 flex gap-3 flex-wrap justify-center">
 
                                 <input
                                     type="number"
@@ -192,15 +193,15 @@ export default function Hotels() {
                     )}
 
                     {/* HOTEL TYPES */}
-                    <div className="mt-6 flex gap-2 overflow-x-auto justify-center">
+                    <div className="mt-4 flex flex-wrap gap-2">
                         {HOTEL_TYPES.map(type => (
                             <button
                                 key={type}
                                 onClick={() => setSelectedType(type)}
                                 className={`
-                                    px-4 py-2 rounded-full text-sm font-semibold border
+                                    px-4 py-2 rounded-xl text-sm font-semibold border capitalize
                                     ${selectedType === type
-                                        ? 'bg-teal-50 border border-teal-600 text-teal-600'
+                                        ? 'bg-primary border-[#b17816] text-primary-foreground'
                                         : 'bg-white text-gray-600 hover:border-gray-400'}
                                 `}
                             >
@@ -233,6 +234,11 @@ export default function Hotels() {
                     <div className="text-center">
                         <p>{error}</p>
                         <Button onClick={fetchHotels}>Retry</Button>
+                    </div>
+                ) : hotels.length === 0 ? (
+                    <div role="status" className="py-12 text-center">
+                        <h3 className="font-semibold">No hotels found</h3>
+                        <p className="mt-1 text-muted-foreground">Try a different city or hotel type.</p>
                     </div>
                 ) : (
                     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">

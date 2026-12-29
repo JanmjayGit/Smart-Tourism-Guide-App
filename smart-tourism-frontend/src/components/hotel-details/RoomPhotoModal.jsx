@@ -26,7 +26,7 @@ export default function RoomPhotoModal({
                     </button>
                 </div>
 
-                <div className="overflow-hidden rounded-3xl bg-black shadow-2xl">
+                <div className="overflow-hidden rounded-lg bg-black shadow-sm">
                     <img
                         src={images[index]}
                         alt={`${title} ${index + 1}`}
@@ -61,7 +61,7 @@ export default function RoomPhotoModal({
                                 key={`${img}-${i}`}
                                 type="button"
                                 onClick={() => onSelect(i)}
-                                className={`shrink-0 rounded-2xl overflow-hidden border-2 ${i === index ? 'border-teal-400' : 'border-transparent'
+                                className={`shrink-0 rounded-lg overflow-hidden border-2 ${i === index ? 'border-primary' : 'border-transparent'
                                     }`}
                             >
                                 <img

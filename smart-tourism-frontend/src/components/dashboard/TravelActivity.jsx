@@ -1,3 +1,4 @@
+import { HotelIcon, ContributionsIcon } from '@/components/ui/TravelIcons';
 import { deriveStatus } from '@/util/bookingStatus';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -35,7 +36,7 @@ function ContributionCount({ label, url }) {
     return (
         <div className="flex flex-col-reverse px-3 first:pl-0 sm:px-6">
             <dt className="text-sm text-slate-600">{label}</dt>
-            <dd className="text-2xl font-bold tabular-nums text-teal-800">{items === null ? 'N/A' : items?.length ?? '…'}</dd>
+            <dd className="text-2xl font-bold tabular-nums text-foreground">{items === null ? 'N/A' : items?.length ?? '…'}</dd>
         </div>
     );
 }
@@ -48,8 +49,8 @@ function formatDate(value) {
     return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
-const action = 'rounded-full bg-teal-100 px-4 py-1.5 text-xs font-semibold text-teal-800 hover:bg-teal-200';
-const panel = 'rounded-3xl bg-white p-5 sm:p-6 shadow-md border border-slate-100';
+const action = 'rounded-lg bg-secondary px-4 py-1.5 text-xs font-semibold text-foreground hover:bg-secondary';
+const panel = 'rounded-lg bg-paper p-5 sm:p-6 border';
 
 export default function TravelActivity() {
     const bookings = useAccountList(apiEndpoints.GET_MY_BOOKINGS);
@@ -58,14 +59,14 @@ export default function TravelActivity() {
         <div className="grid min-w-0 gap-5 text-slate-800">
             <section className={panel}>
                 <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-lg font-bold">Hotel Bookings</h2>
+                    <h2 className="flex items-center gap-2 text-lg font-bold"><HotelIcon className="hidden shrink-0 sm:block" />Hotel Bookings</h2>
                     <Link className={action} to="/my-bookings">View all</Link>
                 </div>
                 <div className="mt-4 grid min-h-24 content-center gap-3 text-sm text-slate-600">
                     {bookings === undefined ? 'Loading bookings…' : bookings === null ? 'Could not load bookings.' :
-                        !stays.length ? <p>No hotel bookings yet. <Link className="font-semibold text-teal-700" to="/hotels">Explore hotels</Link></p> :
+                        !stays.length ? <p>No hotel bookings yet. <Link className="font-semibold text-foreground" to="/hotels">Explore hotels</Link></p> :
                         stays.slice(0, 2).map(b => (
-                            <Link key={b.id} to="/my-bookings" className="flex items-center gap-3 hover:text-teal-700">
+                            <Link key={b.id} to="/my-bookings" className="flex items-center gap-3 hover:text-foreground">
                                 {b.hotelImageUrl && <img className="size-12 rounded-xl object-cover" src={b.hotelImageUrl} alt="" />}
                                 <div className="min-w-0 flex-1">
                                     <p className="truncate font-semibold text-slate-900">{b.hotelName}</p>
@@ -78,7 +79,7 @@ export default function TravelActivity() {
             </section>
             <section className={panel}>
                 <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-lg font-bold">My Contributions</h2>
+                    <h2 className="flex items-center gap-2 text-lg font-bold"><ContributionsIcon className="hidden shrink-0 sm:block" />My Contributions</h2>
                     <Link className={action} to="/profile#contributions">Manage</Link>
                 </div>
                 <dl className="mt-5 grid grid-cols-3 divide-x divide-slate-200">

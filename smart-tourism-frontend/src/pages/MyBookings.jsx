@@ -53,11 +53,11 @@ export default function MyBookings() {
         : bookings.filter(b => deriveStatus(b) === activeTab);
 
     return (
-        <div className="min-h-screen bg-gray-50" style={{ fontFamily: "'Inter', sans-serif" }}>
+        <div className="min-h-screen bg-background">
             {/* Header */}
             <div className="bg-white border-b border-gray-200">
                 <div className="max-w-4xl mx-auto px-4 py-8">
-                    <h1 className="text-3xl font-black text-gray-900 mb-1" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                    <h1 className="text-3xl font-extrabold text-gray-900 mb-1">
                         My Bookings
                     </h1>
                     <p className="text-gray-500 text-sm">All your hotel reservations in one place.</p>
@@ -89,16 +89,16 @@ export default function MyBookings() {
             <div className="max-w-4xl mx-auto px-4 py-8">
                 {loading ? (
                     <div className="space-y-4">
-                        {[1, 2, 3].map(i => <Skeleton key={i} className="h-44 w-full rounded-3xl" />)}
+                        {[1, 2, 3].map(i => <Skeleton key={i} className="h-44 w-full rounded-lg" />)}
                     </div>
                 ) : filtered.length === 0 ? (
                     <div className="text-center py-24 space-y-4">
                         <p className="text-6xl">🏨</p>
-                        <h3 className="text-2xl font-bold text-gray-800" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+                        <h3 className="text-2xl font-bold text-gray-800">
                             {activeTab === 'ALL' ? 'No bookings yet' : `No ${activeTab.toLowerCase()} bookings`}
                         </h3>
                         <p className="text-gray-500">Start planning your next trip!</p>
-                        <Button onClick={() => navigate('/hotels')} className="bg-teal-600 hover:bg-teal-700 text-white rounded-xl px-6">
+                        <Button onClick={() => navigate('/hotels')} className="bg-primary hover:bg-[#eea022] text-primary-foreground rounded-xl px-6">
                             Browse Hotels
                         </Button>
                     </div>

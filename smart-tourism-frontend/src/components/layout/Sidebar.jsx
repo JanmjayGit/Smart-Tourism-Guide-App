@@ -46,7 +46,7 @@ export default function Sidebar() {
             <ScrollArea className="h-full py-6 px-3">
                 {/* Main Navigation */}
                 <div className="space-y-1">
-                    <p className="px-3 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                    <p className="px-3 text-xs font-semibold text-gray-500  mb-2">
                         Navigation
                     </p>
                     {mainNavItems.map((item) => {
@@ -56,7 +56,7 @@ export default function Sidebar() {
                                 key={item.path}
                                 to={item.path}
                                 className={`flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors ${isActive(item.path)
-                                    ? 'bg-teal-50 text-teal-700'
+                                    ? 'bg-secondary text-foreground'
                                     : 'text-gray-700 hover:bg-gray-100'
                                     }`}
                             >
@@ -72,7 +72,7 @@ export default function Sidebar() {
                     <>
                         <Separator className="my-4" />
                         <div className="space-y-1">
-                            <p className="px-3 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+                            <p className="px-3 text-xs font-semibold text-gray-500  mb-2">
                                 Admin
                             </p>
                             {adminNavItems.map((item) => {
@@ -82,7 +82,7 @@ export default function Sidebar() {
                                         key={item.path}
                                         to={item.path}
                                         className={`flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors ${isActive(item.path)
-                                            ? 'bg-indigo-50 text-indigo-700'
+                                            ? 'bg-secondary text-foreground'
                                             : 'text-gray-700 hover:bg-gray-100'
                                             }`}
                                     >
@@ -101,7 +101,7 @@ export default function Sidebar() {
                     <Link
                         to="/settings"
                         className={`flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors ${isActive('/settings')
-                            ? 'bg-teal-50 text-teal-700'
+                            ? 'bg-secondary text-foreground'
                             : 'text-gray-700 hover:bg-gray-100'
                             }`}
                     >

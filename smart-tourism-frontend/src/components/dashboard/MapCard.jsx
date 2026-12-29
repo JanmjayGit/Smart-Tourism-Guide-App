@@ -19,7 +19,7 @@ export default function MapCard() {
     }, []);
 
     return (
-        <div className="relative w-full min-h-[300px] h-full sm:h-[400px] rounded-2xl overflow-hidden shadow-xl border border-white/40 bg-white/20 group">
+        <div className="relative w-full min-h-[300px] h-full sm:h-[400px] rounded-lg overflow-hidden shadow-sm border border-white/40 bg-white/20 group">
 
             {/* Map Container */}
             <div className="absolute inset-0">
@@ -48,7 +48,7 @@ export default function MapCard() {
 
                 <button
                     onClick={() => navigate('/map')}
-                    className="flex items-center gap-2 px-5 py-2.5 bg-white text-[#1a2b38] rounded-full font-semibold text-sm hover:bg-teal-50! hover:text-teal-700 transition-all shadow-lg active:scale-95"
+                    className="flex items-center gap-2 px-5 py-2.5 bg-white text-foreground rounded-full font-semibold text-sm hover:bg-secondary! hover:text-foreground transition-all shadow-sm active:scale-95"
                 >
                     <Maximize2 className="w-4 h-4" />
                     Full Map

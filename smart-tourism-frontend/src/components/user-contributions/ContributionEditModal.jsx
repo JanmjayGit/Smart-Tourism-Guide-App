@@ -38,12 +38,12 @@ function buildInitialForm(type, item) {
 function InputField({ label, value, onChange, type = 'text' }) {
     return (
         <div>
-            <label className="text-xs font-semibold text-gray-500 uppercase tracking-wide block mb-1">
+            <label className="text-xs font-semibold text-gray-500  block mb-1">
                 {label}
             </label>
             <input
                 type={type}
-                className="w-full border border-gray-200 rounded-lg p-2 text-sm focus:outline-none focus:border-teal-500"
+                className="w-full border border-gray-200 rounded-lg p-2 text-sm focus:outline-none focus:border-primary"
                 value={value}
                 onChange={onChange}
             />
@@ -54,12 +54,12 @@ function InputField({ label, value, onChange, type = 'text' }) {
 function TextAreaField({ label, value, onChange, rows = 4 }) {
     return (
         <div>
-            <label className="text-xs font-semibold text-gray-500 uppercase tracking-wide block mb-1">
+            <label className="text-xs font-semibold text-gray-500  block mb-1">
                 {label}
             </label>
             <textarea
                 rows={rows}
-                className="w-full border border-gray-200 rounded-lg p-2 text-sm focus:outline-none focus:border-teal-500"
+                className="w-full border border-gray-200 rounded-lg p-2 text-sm focus:outline-none focus:border-primary"
                 value={value}
                 onChange={onChange}
             />
@@ -91,7 +91,7 @@ export default function ContributionEditModal({ item, type, onSave, onClose }) {
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-            <div className="w-full max-w-3xl bg-white rounded-2xl shadow-2xl overflow-hidden">
+            <div className="w-full max-w-3xl bg-white rounded-lg shadow-sm overflow-hidden">
                 <div className="flex items-center justify-between px-5 py-4 border-b">
                     <div>
                         <h3 className="font-semibold text-gray-800">{title}</h3>
@@ -176,7 +176,7 @@ export default function ContributionEditModal({ item, type, onSave, onClose }) {
                     )}
 
                     <div>
-                        <label className="text-xs font-semibold text-gray-500 uppercase tracking-wide block mb-2">
+                        <label className="text-xs font-semibold text-gray-500  block mb-2">
                             Images
                         </label>
                         <CloudinaryUpload
@@ -193,7 +193,7 @@ export default function ContributionEditModal({ item, type, onSave, onClose }) {
                     <Button
                         onClick={handleSave}
                         disabled={saving}
-                        className="bg-teal-600 hover:bg-teal-700 text-white rounded-xl gap-2"
+                        className="bg-primary hover:bg-[#eea022] text-primary-foreground rounded-xl gap-2"
                     >
                         {saving && <Loader2 className="w-4 h-4 animate-spin" />}
                         Save Changes

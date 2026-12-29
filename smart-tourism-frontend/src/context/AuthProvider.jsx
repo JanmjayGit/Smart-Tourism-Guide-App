@@ -1,10 +1,12 @@
-import { useState, useEffect } from 'react';
+import { startTransition, useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import apiEndpoints from '@/util/apiEndpoints';
 
 import { AuthContext } from './AuthContext';
 
 export const AuthProvider = ({ children }) => {
+    const navigate = useNavigate();
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
     const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -82,8 +84,13 @@ export const AuthProvider = ({ children }) => {
     const logout = () => {
         localStorage.removeItem('token');
         localStorage.removeItem('user');
-        setUser(null);
-        setIsAuthenticated(false);
+        // Commit the route and session change together so the protected route
+        // never renders signed out while we are still on the previous page.
+        startTransition(() => {
+            setUser(null);
+            setIsAuthenticated(false);
+            navigate('/', { replace: true });
+        });
     };
 
     // Check if user has admin role

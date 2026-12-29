@@ -71,7 +71,7 @@ export default function Places() {
     };
 
     return (
-        <div className="min-h-screen bg-gray-100">
+        <div className="min-h-screen bg-background">
             {/* Hero Section */}
             <PlacesHero
                 searchQuery={searchQuery}

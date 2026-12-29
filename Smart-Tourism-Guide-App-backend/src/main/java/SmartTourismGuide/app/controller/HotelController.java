@@ -1,5 +1,7 @@
 package SmartTourismGuide.app.controller;
 
+import SmartTourismGuide.app.cache.CatalogCache;
+import static SmartTourismGuide.app.cache.CatalogCache.Domain.HOTELS;
 import SmartTourismGuide.app.dto.request.CreateHotelDto;
 import SmartTourismGuide.app.dto.request.HotelSearchRequestDto;
 import SmartTourismGuide.app.dto.response.HotelResponseDto;
@@ -12,6 +14,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -29,6 +32,7 @@ import java.util.List;
 public class HotelController {
 
     private final HotelService hotelService;
+    private final CatalogCache cache;
     private final BookingService bookingService;
 
     @GetMapping("/search")
@@ -46,7 +50,9 @@ public class HotelController {
                 .minRating(minRating).availableOnly(availableOnly)
                 .page(page).size(size).build();
 
-        return ResponseEntity.ok(hotelService.searchHotels(request));
+        return ResponseEntity.ok(cache.page(HOTELS, "search", PageRequest.of(page, size), HotelResponseDto.class,
+                () -> hotelService.searchHotels(request),
+                request));
     }
 
     @GetMapping("/nearby")
@@ -60,13 +66,14 @@ public class HotelController {
             @RequestParam(defaultValue = "0") @Min(0) Integer page,
             @RequestParam(defaultValue = "20") @Min(1) @Max(100) Integer size) {
 
-        return ResponseEntity.ok(hotelService.findNearbyHotels(
-                lat, lon, radius, minPrice, maxPrice, minRating, page, size));
+        return ResponseEntity.ok(cache.page(HOTELS, "nearby", PageRequest.of(page, size), HotelResponseDto.class,
+                () -> hotelService.findNearbyHotels(lat, lon, radius, minPrice, maxPrice, minRating, page, size),
+                lat, lon, radius, minPrice, maxPrice, minRating));
     }
 
     @GetMapping("/{hotelId}")
     public ResponseEntity<HotelResponseDto> getHotelById(@PathVariable Long hotelId) {
-        return ResponseEntity.ok(hotelService.getHotelById(hotelId));
+        return ResponseEntity.ok(cache.detail(HOTELS, hotelId, HotelResponseDto.class, () -> hotelService.getHotelById(hotelId)));
     }
 
     @GetMapping("/{hotelId}/available-rooms")
@@ -75,7 +82,8 @@ public class HotelController {
             @RequestParam @NotNull LocalDate checkIn,
             @RequestParam @NotNull LocalDate checkOut,
             @RequestParam(defaultValue = "1") @Min(1) Integer guests) {
-        return ResponseEntity.ok(bookingService.getAvailableRooms(hotelId, checkIn, checkOut, guests));
+        return ResponseEntity.ok(cache.list(HOTELS, "available-rooms", RoomResponseDto.class,
+                () -> bookingService.getAvailableRooms(hotelId, checkIn, checkOut, guests), hotelId, checkIn, checkOut, guests));
     }
 
     @GetMapping("/city/{city}")
@@ -83,7 +91,9 @@ public class HotelController {
             @PathVariable String city,
             @RequestParam(defaultValue = "0") @Min(0) Integer page,
             @RequestParam(defaultValue = "20") @Min(1) @Max(100) Integer size) {
-        return ResponseEntity.ok(hotelService.findHotelsByCity(city, page, size));
+        return ResponseEntity.ok(cache.page(HOTELS, "city", PageRequest.of(page, size), HotelResponseDto.class,
+                () -> hotelService.findHotelsByCity(city, page, size),
+                city));
     }
 
     @GetMapping("/price")
@@ -96,7 +106,9 @@ public class HotelController {
         if (minPrice.compareTo(maxPrice) > 0)
             throw new IllegalArgumentException("Minimum price cannot be greater than maximum price");
 
-        return ResponseEntity.ok(hotelService.filterByPriceRange(minPrice, maxPrice, page, size));
+        return ResponseEntity.ok(cache.page(HOTELS, "price", PageRequest.of(page, size), HotelResponseDto.class,
+                () -> hotelService.filterByPriceRange(minPrice, maxPrice, page, size),
+                minPrice, maxPrice));
     }
 
     @PostMapping("/request")

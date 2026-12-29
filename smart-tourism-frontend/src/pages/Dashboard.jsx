@@ -23,16 +23,16 @@ export default function Dashboard() {
 
 
     return (
-        <div className="min-h-screen bg-gray-50">
+        <div className="min-h-screen bg-background">
 
             {/* Main Content */}
-            <main className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-10 pb-16 relative z-10 mt-10">
+            <main className="max-w-[1300px] mx-auto px-4 sm:px-6 lg:px-10 pb-16 relative z-10 pt-7">
 
                 <div className="grid gap-6 mb-6 lg:grid-cols-[3fr_2fr]">
                     <TravelActivity />
                     <div className="min-w-0">
                         {weatherLoading || !coords ? (
-                            <Skeleton className="w-full rounded-2xl" style={{ minHeight: '420px' }} />
+                            <Skeleton className="w-full h-full min-h-64 rounded-lg" />
                         ) : (
                             <DashboardWeatherCard weather={weather} />
                         )}
@@ -40,13 +40,9 @@ export default function Dashboard() {
                 </div>
 
                 {/* Events 50% + Favorites 50% */}
-                <div className="flex flex-col lg:flex-row gap-6 mb-10">
-                    <div className="w-full lg:w-[50%]">
-                        <EventsCard />
-                    </div>
-                    <div className="w-full lg:w-[50%]">
-                        <FavoritesCard />
-                    </div>
+                <div className="grid grid-cols-1 gap-6 mb-7 lg:grid-cols-2">
+                    <EventsCard />
+                    <FavoritesCard />
                 </div>
 
                 {/* Popular Destinations */}

@@ -40,7 +40,7 @@ export default function PhotoUrlInput({ value = [], onChange }) {
                             <PhotoThumb url={url} />
                             {/* Primary badge */}
                             {idx === 0 && (
-                                <div className="absolute top-1.5 left-1.5 flex items-center gap-1 bg-indigo-600 text-white text-[10px] font-semibold px-1.5 py-0.5 rounded shadow-sm">
+                                <div className="absolute top-1.5 left-1.5 flex items-center gap-1 bg-primary text-primary-foreground text-[10px] font-semibold px-1.5 py-0.5 rounded shadow-sm">
                                     <Star className="w-2.5 h-2.5 fill-white" /> Primary
                                 </div>
                             )}

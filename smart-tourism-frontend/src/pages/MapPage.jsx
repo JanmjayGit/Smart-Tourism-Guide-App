@@ -256,7 +256,6 @@ export default function MapPage() {
     return (
         <div
             className="flex flex-col md:flex-row h-[calc(100vh-64px)] overflow-hidden bg-gray-100"
-            style={{ fontFamily: "'Inter Tight', sans-serif" }}
         >
             {/* ── Mobile toggle bar ── */}
             <div className="md:hidden flex border-b border-gray-200 bg-white shrink-0">
@@ -264,7 +263,7 @@ export default function MapPage() {
                     onClick={() => setMobileView('planner')}
                     className={`flex-1 flex items-center justify-center gap-2 py-3 text-sm font-semibold
                                 transition-colors ${mobileView === 'planner'
-                            ? 'text-teal-600 border-b-2 border-teal-600'
+                            ? 'text-foreground border-b-2 border-primary'
                             : 'text-gray-500'
                         }`}
                 >
@@ -274,7 +273,7 @@ export default function MapPage() {
                     onClick={() => setMobileView('map')}
                     className={`flex-1 flex items-center justify-center gap-2 py-3 text-sm font-semibold
                                 transition-colors ${mobileView === 'map'
-                            ? 'text-teal-600 border-b-2 border-teal-600'
+                            ? 'text-foreground border-b-2 border-primary'
                             : 'text-gray-500'
                         }`}
                 >

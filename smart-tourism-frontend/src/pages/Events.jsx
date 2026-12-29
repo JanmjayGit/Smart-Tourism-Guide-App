@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Calendar, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
@@ -129,47 +129,34 @@ export default function Events() {
     const gridEvents = filteredEvents.slice(1);
 
     return (
-        <div className="min-h-screen bg-gray-50" style={{ fontFamily: "'Inter Tight', sans-serif" }}>
+        <div className="min-h-screen bg-background">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-8">
-                {/* <h1 className="text-3xl font-bold text-[#1a2b38]">Explore Events</h1>
-                <p className="mt-1 text-gray-500">
-                    Experience the culture and festivities across India.
-                </p> */}
-
-                {/* Featured Events */}
-                <div className="mt-4">
-                    <div className="mb-4 flex items-center justify-between">
-                        <h2 className="text-2xl font-bold text-[#1a2b38]">Featured Events</h2>
-                    </div>
-
-                    {loading && page === 0 ? (
-                        <Skeleton className="h-[260px] w-full rounded-2xl" />
-                    ) : error ? null : featured ? (
+                <h1>Events</h1>
+                {loading && page === 0 ? (
+                    <Skeleton className="mt-7 h-[260px] w-full rounded-lg" />
+                ) : !error && featured ? (
+                    <section className="mt-7" aria-label="Featured event">
                         <FeaturedBanner event={featured} />
-                    ) : (
-                        <div className="rounded-2xl border border-gray-200 bg-white p-10 text-center text-gray-500">
-                            No featured event available.
-                        </div>
-                    )}
-                </div>
+                    </section>
+                ) : null}
 
                 {/* Time frame + Search + Filter */}
-                <div className="mt-8 rounded-[32px] border border-slate-200 bg-white p-5 shadow-[0_10px_30px_rgba(15,23,42,0.06)] sm:p-6">
+                <div className="mt-7 rounded-lg border bg-card p-4 sm:p-7">
                     <div className="flex flex-col gap-5">
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                             <div>
                                 <h3 className="mt-1 text-xl font-semibold text-slate-900">
-                                    Search Events
+                                    Search events
                                 </h3>
                             </div>
 
-                            <div className="inline-flex w-fit items-center rounded-full bg-slate-100 p-1">
+                            <div className="inline-flex max-w-full flex-wrap items-center rounded-lg bg-slate-100 p-1">
                                 {TIMEFRAMES.map((t) => (
                                     <button
                                         key={t.value}
                                         onClick={() => loadEvents(t.value, 0)}
-                                        className={`rounded-full px-4 py-2 text-sm font-semibold transition-all ${activeTab === t.value
-                                            ? 'bg-slate-900 text-white shadow-sm'
+                                        className={`rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${activeTab === t.value
+                                            ? 'bg-primary text-primary-foreground shadow-sm'
                                             : 'text-slate-600 hover:text-slate-900'
                                             }`}
                                     >
@@ -187,13 +174,13 @@ export default function Events() {
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
                                     placeholder="Search events or cities..."
-                                    className="h-14 w-full rounded-2xl border border-slate-200 bg-slate-50 pl-14 pr-4 text-[15px] text-slate-700 outline-none transition-all placeholder:text-slate-400 focus:border-teal-500 focus:bg-white"
+                                    className="h-12 w-full rounded-lg border border-slate-200 bg-paper pl-14 pr-4 text-[15px] text-slate-700 outline-none transition-all placeholder:text-slate-400 focus:border-primary focus:bg-white"
                                 />
                             </div>
 
                             <div className="relative">
                                 <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                                    <SelectTrigger className="h-14 w-full rounded-2xl border border-slate-200 bg-slate-50 px-5 text-[15px] text-slate-700 shadow-none transition-all focus:border-teal-500 focus:bg-white">
+                                    <SelectTrigger className="h-12 w-full rounded-lg border border-slate-200 bg-paper px-5 text-[15px] text-slate-700 shadow-none transition-all focus:border-primary focus:bg-white">
                                         <SelectValue placeholder="All Categories" />
                                     </SelectTrigger>
                                     <SelectContent>
@@ -210,10 +197,10 @@ export default function Events() {
                 </div>
 
 
-                {/* All Events */}
+                {/* All events */}
                 <div className="mt-8">
                     <div className="mb-5 flex items-center justify-between">
-                        <h2 className="text-2xl font-bold text-[#1a2b38]">All Events</h2>
+                        <h2 className="text-2xl font-bold text-foreground">All events</h2>
                         {!loading && !error && (
                             <p className="text-sm text-gray-500">{filteredEvents.length} events</p>
                         )}
@@ -223,7 +210,7 @@ export default function Events() {
                         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
                             {[1, 2, 3, 4, 5, 6].map((i) => (
                                 <div key={i} className="space-y-3">
-                                    <Skeleton className="h-44 w-full rounded-2xl" />
+                                    <Skeleton className="h-44 w-full rounded-lg" />
                                     <Skeleton className="h-4 w-3/4" />
                                     <Skeleton className="h-4 w-1/2" />
                                 </div>
@@ -231,18 +218,16 @@ export default function Events() {
                         </div>
                     ) : error ? (
                         <div className="py-20 text-center">
-                            <Calendar className="mx-auto mb-4 h-14 w-14 text-gray-300" />
                             <h3 className="mb-2 text-lg font-semibold text-gray-600">
                                 Failed to load events
                             </h3>
                             <p className="mb-6 text-gray-500">{error}</p>
-                            <Button onClick={() => loadEvents(activeTab, page)} className="bg-teal-600 text-white hover:bg-teal-700">
+                            <Button onClick={() => loadEvents(activeTab, page)} className="bg-primary text-primary-foreground hover:bg-[#eea022]">
                                 Try Again
                             </Button>
                         </div>
                     ) : filteredEvents.length === 0 ? (
                         <div className="py-20 text-center">
-                            <Calendar className="mx-auto mb-4 h-14 w-14 text-gray-300" />
                             <h3 className="text-lg font-semibold text-gray-600">No events found</h3>
                             <p className="mt-1 text-gray-500">
                                 {hasMore ? 'Load more events to search further.' : 'Try another search or category.'}

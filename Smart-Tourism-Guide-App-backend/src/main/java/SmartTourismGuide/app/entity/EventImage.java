@@ -1,9 +1,11 @@
 package SmartTourismGuide.app.entity;
 
+import SmartTourismGuide.app.cache.CatalogChanges;
 import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
+@EntityListeners(CatalogChanges.class)
 @Table(name = "event_images")
 @Getter
 @Setter

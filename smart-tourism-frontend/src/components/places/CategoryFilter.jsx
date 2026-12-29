@@ -32,8 +32,8 @@ export default function CategoryFilter({ activeCategory, onCategoryChange }) {
                                     flex items-center gap-2 px-6 py-3 rounded-full font-outfit font-medium
                                     whitespace-nowrap transition-all duration-300 transform
                                     ${isActive
-                                        ? 'bg-teal-600 text-white shadow-lg scale-105 hover:bg-teal-700'
-                                        : 'bg-white text-gray-700 hover:bg-gray-100 border-2 border-gray-200 hover:border-teal-300'
+                                        ? 'bg-primary text-primary-foreground shadow-sm scale-105 hover:bg-[#eea022]'
+                                        : 'bg-white text-gray-700 hover:bg-gray-100 border-2 border-gray-200 hover:border-border'
                                     }
                                 `}
                             >

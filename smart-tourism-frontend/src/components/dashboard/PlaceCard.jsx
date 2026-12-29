@@ -23,7 +23,7 @@ export default function PlaceCard({ place, onToggleFavorite }) {
 
     const getCategoryColor = (category) => {
         const colors = {
-            TEMPLE: 'bg-teal-100 text-teal-700',
+            TEMPLE: 'bg-secondary text-foreground',
             NATURE: 'bg-green-100 text-green-700',
             MUSEUM: 'bg-purple-100 text-purple-700',
             PARK: 'bg-emerald-100 text-emerald-700',
@@ -34,7 +34,7 @@ export default function PlaceCard({ place, onToggleFavorite }) {
     };
 
     return (
-        <Card className="overflow-hidden hover:shadow-lg transition-shadow cursor-pointer group">
+        <Card className="overflow-hidden hover:border-foreground/40 transition-shadow cursor-pointer group">
             {/* Image Section */}
             <div className="relative h-48 overflow-hidden">
                 <img

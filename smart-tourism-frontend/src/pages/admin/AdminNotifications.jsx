@@ -85,7 +85,7 @@ export default function AdminNotifications() {
                 {/* Header */}
                 <CardHeader className="border-b border-gray-100 pb-4">
                     <CardTitle className="text-lg flex items-center gap-2 text-gray-800">
-                        <Bell className="w-5 h-5 text-teal-600" />
+                        <Bell className="w-5 h-5 text-foreground" />
                         New Broadcast
                     </CardTitle>
                     <p className="text-xs text-gray-400 mt-1">
@@ -114,7 +114,7 @@ export default function AdminNotifications() {
                                         className={`
                 group p-4 rounded-xl border text-center transition-all
                 ${isActive
-                                                ? 'border-indigo-500 bg-indigo-50 shadow-sm'
+                                                ? 'border-primary bg-secondary shadow-sm'
                                                 : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50'
                                             }
               `}
@@ -195,7 +195,7 @@ export default function AdminNotifications() {
                     {/* Preview */}
                     {form.title && (
                         <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
-                            <p className="text-[10px] uppercase tracking-wider text-gray-400 mb-2">
+                            <p className="text-[10px]  text-gray-400 mb-2">
                                 Live Preview
                             </p>
 
@@ -234,7 +234,7 @@ export default function AdminNotifications() {
                     <Button
                         onClick={handleSend}
                         disabled={sending}
-                        className="w-full h-11 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl"
+                        className="w-full h-11 bg-primary hover:bg-[#eea022] text-primary-foreground rounded-xl"
                     >
                         {sending ? (
                             <>

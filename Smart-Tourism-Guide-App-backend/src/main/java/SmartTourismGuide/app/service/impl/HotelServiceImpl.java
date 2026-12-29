@@ -138,8 +138,6 @@ public class HotelServiceImpl implements HotelService {
     public HotelResponseDto getHotelById(Long hotelId) {
         Hotel hotel = hotelRepository.findByIdAndDeletedFalse(hotelId)
                 .orElseThrow(() -> new ResourceNotFoundException("Hotel", "id", hotelId));
-        List<Room> rooms = roomRepository.findByHotelId(hotelId);
-//        return HotelMapper.toHotelResponseDto(hotel, null, rooms);
         return withRooms(hotel, null);
     }
 

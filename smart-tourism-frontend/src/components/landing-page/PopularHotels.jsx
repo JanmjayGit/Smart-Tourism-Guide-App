@@ -15,7 +15,7 @@ function HotelCard({ hotel }) {
             onClick={() => navigate(`/hotels/${hotel.id}`)}
         >
             {/* Image */}
-            <div className="relative aspect-4/3 rounded-2xl overflow-hidden bg-gray-100 mb-3">
+            <div className="relative aspect-4/3 rounded-lg overflow-hidden bg-gray-100 mb-3">
                 {image ? (
                     <img
                         src={image}
@@ -30,7 +30,7 @@ function HotelCard({ hotel }) {
                 )}
                 {/* Star rating */}
                 {hotel.starRating && (
-                    <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-full">
+                    <div className="absolute top-3 left-3 bg-paper px-2 py-1 rounded-full">
                         <div className="flex items-center gap-0.5">
                             {Array.from({ length: Math.min(hotel.starRating, 5) }).map((_, i) => (
                                 <Star key={i} className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />
@@ -40,7 +40,7 @@ function HotelCard({ hotel }) {
                 )}
                 {/* Rating */}
                 {rating != null && rating > 0 && (
-                    <div className="absolute top-3 right-3 flex items-center gap-1 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-full shadow-sm">
+                    <div className="absolute top-3 right-3 flex items-center gap-1 bg-paper px-2 py-1 rounded-full shadow-sm">
                         <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
                         <span className="text-xs font-bold text-gray-800">{rating.toFixed(1)}</span>
                     </div>
@@ -71,7 +71,7 @@ function HotelCard({ hotel }) {
 function Skeleton() {
     return (
         <div className="animate-pulse">
-            <div className="aspect-4/3 rounded-2xl bg-gray-200 mb-3" />
+            <div className="aspect-4/3 rounded-lg bg-gray-200 mb-3" />
             <div className="h-3.5 bg-gray-200 rounded w-2/3 mb-2" />
             <div className="h-3 bg-gray-100 rounded w-1/3" />
         </div>
@@ -93,29 +93,25 @@ export default function PopularHotels() {
     if (!loading && hotels.length === 0) return null;
 
     return (
-        <section className="py-20 px-4 bg-gray-50">
-            <div className="max-w-6xl mx-auto">
+        <section className="atlas-section bg-paper">
+            <div className="atlas-wrap">
                 {/* Header */}
-                <div className="flex items-end justify-between mb-10">
+                <div className="flex items-end justify-between mb-7">
                     <div>
-                        <p className="text-teal-600 text-xs font-bold tracking-[0.3em] uppercase mb-2">Handpicked Stays</p>
-                        <h2
-                            className="text-4xl sm:text-5xl font-black text-gray-900"
-                            style={{ fontFamily: "'Inter Tight', sans-serif" }}
-                        >
-                            Popular Hotels
+                        <h2>
+                            Popular hotels
                         </h2>
                     </div>
                     <button
                         onClick={() => navigate('/hotels')}
-                        className="hidden sm:flex items-center gap-1.5 text-sm font-semibold text-teal-600 hover:text-teal-700 transition-colors group"
+                        className="hidden sm:flex items-center gap-1.5 text-sm font-semibold text-foreground hover:text-foreground transition-colors group"
                     >
                         View all <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </button>
                 </div>
 
                 {/* Grid */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                     {loading
                         ? Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} />)
                         : hotels.map(h => <HotelCard key={h.id} hotel={h} />)
@@ -125,7 +121,7 @@ export default function PopularHotels() {
                 <div className="flex justify-center mt-8 sm:hidden">
                     <button
                         onClick={() => navigate('/hotels')}
-                        className="text-sm font-semibold text-teal-600 border border-teal-200 px-6 py-2.5 rounded-full hover:bg-teal-50 transition-colors"
+                        className="text-sm font-semibold text-foreground border border-border px-6 py-2.5 rounded-xl hover:bg-secondary transition-colors"
                     >
                         View All Hotels
                     </button>

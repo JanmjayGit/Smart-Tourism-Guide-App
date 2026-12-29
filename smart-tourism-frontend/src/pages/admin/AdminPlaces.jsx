@@ -36,7 +36,7 @@ const CAT_STYLES = {
     BEACH: 'bg-cyan-50 text-cyan-700 border-cyan-200',
     HOTEL: 'bg-blue-50 text-blue-700 border-blue-200',
     RESORT: 'bg-sky-50 text-sky-700 border-sky-200',
-    HOSTEL: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+    HOSTEL: 'bg-secondary text-foreground border-border',
     MOUNTAIN: 'bg-stone-50 text-stone-700 border-stone-200',
     TREK: 'bg-lime-50 text-lime-700 border-lime-200',
     RESTAURANT: 'bg-orange-50 text-orange-700 border-orange-200',
@@ -46,7 +46,7 @@ const CAT_STYLES = {
     ADVENTURE_ACTIVITY: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     SHOPPING_MALL: 'bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200',
     AIRPORT: 'bg-slate-50 text-slate-700 border-slate-200',
-    HOSPITAL: 'bg-teal-50 text-teal-700 border-teal-200',
+    HOSPITAL: 'bg-secondary text-foreground border-border',
 };
 
 const emptyForm = {
@@ -174,7 +174,7 @@ export default function AdminPlaces() {
                     <h1 className="text-xl font-bold text-slate-900">Manage Places</h1>
                     <p className="text-sm text-slate-500 mt-0.5">Add, edit, and remove tourist destinations</p>
                 </div>
-                <Button onClick={openCreate} className="bg-indigo-600 hover:bg-indigo-700 gap-2">
+                <Button onClick={openCreate} className="bg-primary hover:bg-[#eea022] gap-2">
                     Add Place
                 </Button>
             </div>
@@ -226,7 +226,7 @@ export default function AdminPlaces() {
                         </div>
                         <p className="font-medium text-slate-500 text-lg">No places found</p>
                         <p className="text-sm mt-1">Try adjusting your search or filters</p>
-                        <Button onClick={openCreate} variant="outline" className="mt-4 gap-2 text-white bg-indigo-600 hover:bg-indigo-700 cursor-pointer">
+                        <Button onClick={openCreate} variant="outline" className="mt-4 gap-2 text-primary-foreground bg-primary hover:bg-[#eea022] cursor-pointer">
                             Add your first place
                         </Button>
                     </CardContent>
@@ -235,13 +235,13 @@ export default function AdminPlaces() {
                         <table className="w-full">
                             <thead className="bg-slate-50 border-b border-slate-100">
                                 <tr>
-                                    <th className="text-left pl-5 pr-3 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide w-14" />
-                                    <th className="text-left px-3 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Name</th>
-                                    <th className="text-left px-3 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Category</th>
-                                    <th className="text-left px-3 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Location</th>
-                                    <th className="text-left px-3 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide w-24">Rating</th>
-                                    <th className="text-left px-3 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide w-20">Status</th>
-                                    <th className="text-right px-5 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide w-24">Actions</th>
+                                    <th className="text-left pl-5 pr-3 py-3 text-xs font-semibold text-slate-500  w-14" />
+                                    <th className="text-left px-3 py-3 text-xs font-semibold text-slate-500 ">Name</th>
+                                    <th className="text-left px-3 py-3 text-xs font-semibold text-slate-500 ">Category</th>
+                                    <th className="text-left px-3 py-3 text-xs font-semibold text-slate-500 ">Location</th>
+                                    <th className="text-left px-3 py-3 text-xs font-semibold text-slate-500  w-24">Rating</th>
+                                    <th className="text-left px-3 py-3 text-xs font-semibold text-slate-500  w-20">Status</th>
+                                    <th className="text-right px-5 py-3 text-xs font-semibold text-slate-500  w-24">Actions</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-50">
@@ -282,7 +282,7 @@ export default function AdminPlaces() {
                                             <td className="px-3 py-3">
                                                 {p.deleted
                                                     ? <Badge className="bg-red-50 text-red-600 hover:bg-red-50 border border-red-100 text-xs">Deleted</Badge>
-                                                    : <Badge className="bg-indigo-50 text-indigo-600 hover:bg-indigo-50 border border-indigo-100 text-xs">Active</Badge>
+                                                    : <Badge className="bg-secondary text-foreground hover:bg-secondary border border-border text-xs">Active</Badge>
                                                 }
                                             </td>
                                             <td className="px-5 py-3">
@@ -341,7 +341,7 @@ export default function AdminPlaces() {
                     <div className="space-y-6 py-2">
                         {/* Basic */}
                         <div className="space-y-4">
-                            <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Basic Information</h3>
+                            <h3 className="text-xs font-semibold text-slate-500 ">Basic Information</h3>
                             <div className="grid gap-4">
                                 <div className="space-y-1.5">
                                     <Label htmlFor="name" className="text-sm font-medium">Name <span className="text-red-500">*</span></Label>
@@ -373,7 +373,7 @@ export default function AdminPlaces() {
 
                         {/* Location */}
                         <div className="space-y-4">
-                            <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Location</h3>
+                            <h3 className="text-xs font-semibold text-slate-500 ">Location</h3>
                             <div className="grid grid-cols-2 gap-3">
                                 {[
                                     { key: 'city', label: 'City', ph: 'e.g. Agra' },
@@ -408,7 +408,7 @@ export default function AdminPlaces() {
                         {/* Photos — Cloudinary file upload */}
                         <div className="space-y-3">
                             <div>
-                                <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Photos</h3>
+                                <h3 className="text-xs font-semibold text-slate-500 ">Photos</h3>
                                 <p className="text-xs text-slate-400 mt-0.5">Upload JPG/JPEG/PNG files. The first photo will be the primary image.</p>
                             </div>
                             <CloudinaryUpload
@@ -420,7 +420,7 @@ export default function AdminPlaces() {
 
                     <DialogFooter className="pt-2">
                         <Button variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button>
-                        <Button onClick={handleSave} disabled={saving} className="bg-indigo-600 hover:bg-indigo-700 gap-2">
+                        <Button onClick={handleSave} disabled={saving} className="bg-primary hover:bg-[#eea022] gap-2">
                             {saving && <Loader2 className="w-4 h-4 animate-spin" />}
                             {dialogMode === 'create' ? 'Create Place' : 'Save Changes'}
                         </Button>

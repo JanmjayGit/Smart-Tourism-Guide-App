@@ -1,98 +1,13 @@
-
-
-// export default function DashboardWeatherCard({ weather }) {
-//     const temp = weather ? `${Math.round(weather.temperature)}°C` : '—';
-//     const feels = weather ? `${Math.round(weather.feelsLike)}°C` : null;
-//     const vis = weather?.visibility
-//         ? `${(weather.visibility / 1000).toFixed(1)} km`
-//         : '—';
-
-//     return (
-//         <div
-//             className="h-full rounded-3xl shadow-lg flex flex-col justify-between p-6 transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
-//             style={{
-//                 background:
-//                     'linear-gradient(135deg, #4A9FD4 0%, #6BB8E8 50%, #98CFEE 100%)'
-//             }}
-//         >
-
-//             {/* Top Section */}
-//             <div>
-//                 {/* <p className="text-xl font-bold text-slate-800">Weather</p>
-//                 <p className="text-md text-slate-600 mb-4">
-//                     Current conditions
-//                 </p> */}
-
-//                 <div className="flex justify-between items-start">
-//                     <div>
-//                         <p className="text-2xl font-bold text-slate-900">Weather</p>
-//                         <p className="text-md text-slate-700">
-//                             Current conditions
-//                         </p>
-//                     </div>
-
-//                     <span className="text-xl font-semibold bg-white/70 px-4 py-2 rounded-full text-slate-900">
-//                         {weather?.location || weather?.city || "Your Location"}
-//                     </span>
-//                 </div>
-//                 {/* <div className="flex items-center gap-2 mt-1">
-//                     <span className="w-2 h-2 bg-red-600 rounded-full"></span>
-//                     <p className="text-2xl font-bold text-slate-800 ">
-//                         {weather?.location || "Your Location"}
-//                     </p>
-//                 </div> */}
-
-//                 <div className="flex items-end gap-3 mt-6">
-//                     <span className="text-5xl font-extrabold text-slate-900">
-//                         {temp}
-//                     </span>
-//                     {feels && (
-//                         <span className="text-xl text-slate-700 mb-1">
-//                             {feels}
-//                         </span>
-//                     )}
-//                 </div>
-
-//                 <p className="text-2xl text-slate-800 mt-3 capitalize">
-//                     {weather?.description || '—'}
-//                 </p>
-//             </div>
-
-//             {/* Bottom Pills */}
-//             <div className="flex justify-between gap-4 mt-6">
-//                 <div className="flex-1 rounded-xl p-3 bg-slate-800 text-white text-center">
-//                     <p className="text-lg opacity-70">Pressure</p>
-//                     <p className="font-bold text-md">{weather?.pressure || '—'} mb</p>
-//                 </div>
-
-//                 <div className="flex-1 rounded-xl p-3 bg-green-500 text-white text-center">
-//                     <p className="text-lg opacity-90">Visibility</p>
-//                     <p className="font-bold text-md">{vis}</p>
-//                 </div>
-
-//                 <div className="flex-1 rounded-xl p-3 bg-white text-slate-700 text-center">
-//                     <p className="text-lg text-slate-600">Humidity</p>
-//                     <p className="font-bold text-md">
-//                         {weather?.humidity || '—'}%
-//                     </p>
-//                 </div>
-//             </div>
-//         </div>
-//     );
-// }
-
-
-
 export default function DashboardWeatherCard({ weather }) {
-    const temp = weather ? `${Math.round(weather.temperature)}°C` : '—';
-    const feels = weather ? `${Math.round(weather.feelsLike)}°C` : null;
-    const vis = weather?.visibility
+    const temp = Number.isFinite(weather?.temperature) ? `${Math.round(weather.temperature)}°C` : '—';
+    const feels = Number.isFinite(weather?.feelsLike) ? `${Math.round(weather.feelsLike)}°C` : null;
+    const vis = Number.isFinite(weather?.visibility)
         ? `${(weather.visibility / 1000).toFixed(1)} km`
         : '—';
 
     return (
         <div
-            className="h-full rounded-3xl flex flex-col justify-between p-6 transition-all duration-300"
+            className="h-full rounded-[24px] flex flex-col justify-between p-6 transition-all duration-300"
             style={{
                 background: 'linear-gradient(160deg, #0f2027 0%, #203a43 50%, #2c5364 100%)',
                 boxShadow: '0 8px 32px rgba(0,0,0,0.25)',
@@ -179,7 +94,7 @@ export default function DashboardWeatherCard({ weather }) {
 
                 {/* Pressure */}
                 <div style={{
-                    flex: 1, borderRadius: '16px', padding: '12px 10px',
+                    flex: 1, borderRadius: '16px', padding: '12px clamp(3px, 2.8vw - 6px, 10px)',
                     background: 'rgba(255,255,255,0.08)',
                     border: '1px solid rgba(255,255,255,0.12)',
                     textAlign: 'center',
@@ -193,14 +108,14 @@ export default function DashboardWeatherCard({ weather }) {
                         Pressure
                     </p>
                     <p style={{ fontSize: '14px', fontWeight: '700', color: '#fff', margin: 0 }}>
-                        {weather?.pressure || '—'}{' '}
+                        {weather?.pressure ?? '—'}{' '}
                         <span style={{ fontSize: '11px', fontWeight: '400', opacity: 0.6 }}>mb</span>
                     </p>
                 </div>
 
                 {/* Visibility */}
                 <div style={{
-                    flex: 1, borderRadius: '16px', padding: '12px 10px',
+                    flex: 1, borderRadius: '16px', padding: '12px clamp(3px, 2.8vw - 6px, 10px)',
                     background: 'linear-gradient(135deg, rgba(45,210,150,0.3) 0%, rgba(16,185,129,0.2) 100%)',
                     border: '1px solid rgba(45,210,150,0.25)',
                     textAlign: 'center',
@@ -219,7 +134,7 @@ export default function DashboardWeatherCard({ weather }) {
 
                 {/* Humidity */}
                 <div style={{
-                    flex: 1, borderRadius: '16px', padding: '12px 10px',
+                    flex: 1, borderRadius: '16px', padding: '12px clamp(3px, 2.8vw - 6px, 10px)',
                     background: 'linear-gradient(135deg, rgba(96,165,250,0.25) 0%, rgba(59,130,246,0.15) 100%)',
                     border: '1px solid rgba(96,165,250,0.2)',
                     textAlign: 'center',
@@ -232,7 +147,7 @@ export default function DashboardWeatherCard({ weather }) {
                         Humidity
                     </p>
                     <p style={{ fontSize: '14px', fontWeight: '700', color: '#93c5fd', margin: 0 }}>
-                        {weather?.humidity || '—'}
+                        {weather?.humidity ?? '—'}
                         <span style={{ fontSize: '11px', fontWeight: '400', opacity: 0.7 }}>%</span>
                     </p>
                 </div>

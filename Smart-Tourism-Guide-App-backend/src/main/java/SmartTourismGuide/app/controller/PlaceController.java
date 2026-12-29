@@ -1,5 +1,7 @@
 package SmartTourismGuide.app.controller;
 
+import SmartTourismGuide.app.cache.CatalogCache;
+import static SmartTourismGuide.app.cache.CatalogCache.Domain.PLACES;
 import SmartTourismGuide.app.dto.request.CreatePlaceDto;
 import SmartTourismGuide.app.dto.response.NavigationResponseDto;
 import SmartTourismGuide.app.dto.request.NearbyPlacesRequestDto;
@@ -14,6 +16,7 @@ import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -28,15 +31,15 @@ import org.springframework.web.bind.annotation.*;
 public class PlaceController {
 
         private final PlaceService placeService;
+        private final CatalogCache cache;
 
         @GetMapping
         public ResponseEntity<Page<PlaceDto>> getAllPlaces(
                         @RequestParam(defaultValue = "0") Integer page,
                         @RequestParam(defaultValue = "20") Integer size) {
 
-                Page<SmartTourismGuide.app.dto.response.PlaceDetailsDto> detailsPage = placeService.getAllPlaces(page,
-                                size,
-                                false);
+                Page<PlaceDetailsDto> detailsPage = cache.page(PLACES, "all", PageRequest.of(page, size),
+                                PlaceDetailsDto.class, () -> placeService.getAllPlaces(page, size, false));
 
                 // Convert PlaceDetailsDto to PlaceDto
                 Page<PlaceDto> placesPage = detailsPage.map(details -> PlaceDto.builder()
@@ -84,7 +87,8 @@ public class PlaceController {
                                 .sort(sort)
                                 .build();
 
-                Page<PlaceDto> nearbyPlaces = placeService.findNearbyPlaces(request);
+                Page<PlaceDto> nearbyPlaces = cache.page(PLACES, "nearby", PageRequest.of(page, size),
+                                PlaceDto.class, () -> placeService.findNearbyPlaces(request), request);
                 return ResponseEntity.ok(nearbyPlaces);
         }
 
@@ -102,7 +106,7 @@ public class PlaceController {
         @GetMapping("/{placeId}")
         public ResponseEntity<PlaceDetailsDto> getPlaceDetails(
                         @PathVariable Long placeId) {
-                return ResponseEntity.ok(placeService.getPlaceById(placeId));
+                return ResponseEntity.ok(cache.detail(PLACES, placeId, PlaceDetailsDto.class, () -> placeService.getPlaceById(placeId)));
         }
 
         @PostMapping("/submit")

@@ -1,5 +1,6 @@
 package SmartTourismGuide.app.entity;
 
+import SmartTourismGuide.app.cache.CatalogChanges;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
@@ -14,6 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
+@EntityListeners(CatalogChanges.class)
 @Table(name = "hotels", indexes = {
         @Index(name = "idx_hotel_location", columnList = "latitude, longitude"),
         @Index(name = "idx_hotel_city", columnList = "city"),

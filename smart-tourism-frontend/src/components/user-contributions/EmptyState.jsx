@@ -11,7 +11,7 @@ export default function EmptyState({ message, addRoute, label }) {
             <Button
                 size="sm"
                 onClick={() => navigate(addRoute)}
-                className="bg-teal-600 hover:bg-teal-700 text-white rounded-xl gap-1.5"
+                className="bg-primary hover:bg-[#eea022] text-primary-foreground rounded-xl gap-1.5"
             >
                 <Plus className="w-4 h-4" /> Add {label}
             </Button>

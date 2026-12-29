@@ -19,7 +19,7 @@ export default function NearbyCard({ hotel }) {
                 <p className="font-semibold text-sm text-gray-900 line-clamp-1">{hotel.name}</p>
                 <p className="text-xs text-gray-400 mb-0.5">{hotel.city}</p>
                 {hotel.pricePerNight != null && (
-                    <p className="text-sm font-bold text-teal-700">
+                    <p className="text-sm font-bold text-foreground">
                         ₹{Number(hotel.pricePerNight).toLocaleString('en-IN')}
                         <span className="text-gray-400 font-normal text-xs">/night</span>
                     </p>

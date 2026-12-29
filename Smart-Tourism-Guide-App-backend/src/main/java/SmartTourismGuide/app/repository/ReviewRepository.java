@@ -14,6 +14,8 @@ import java.util.Optional;
 @Repository
 public interface ReviewRepository extends JpaRepository<Review, Long> {
 
+    long countByDeletedFalse();
+
         boolean existsByUserIdAndPlaceIdAndDeletedFalse(Long userId, Long placeId);
         Optional<Review> findByUserIdAndPlaceIdAndDeletedFalse(Long userId, Long placeId);
         Optional<Review> findByIdAndDeletedFalse(Long id);

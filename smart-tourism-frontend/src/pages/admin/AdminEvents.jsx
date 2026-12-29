@@ -45,7 +45,7 @@ const CAT_STYLES = {
     CONCERT: 'bg-pink-50 text-pink-700 border-pink-200',
     SPORTS: 'bg-green-50 text-green-700 border-green-200',
     RELIGIOUS: 'bg-amber-50 text-amber-700 border-amber-200',
-    WORKSHOP: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+    WORKSHOP: 'bg-secondary text-foreground border-border',
     FOOD: 'bg-red-50 text-red-700 border-red-200',
     ART: 'bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200',
     WELLNESS: 'bg-emerald-50 text-emerald-700 border-emerald-200',
@@ -224,7 +224,7 @@ export default function AdminEvents() {
                     <h1 className="text-xl font-bold text-slate-900">Manage Events</h1>
                     <p className="text-sm text-slate-500 mt-0.5">Create and manage tourist events and activities</p>
                 </div>
-                <Button onClick={openCreate} className="bg-indigo-600 hover:bg-indigo-700 gap-2">
+                <Button onClick={openCreate} className="bg-primary hover:bg-[#eea022] gap-2">
                     Add Event
                 </Button>
             </div>
@@ -281,7 +281,7 @@ export default function AdminEvents() {
                         </div>
                         <p className="font-medium text-slate-500 text-lg">No events found</p>
                         <p className="text-sm mt-1">Try adjusting your search or add a new event</p>
-                        <Button onClick={openCreate} variant="outline" className="mt-4 gap-2 text-white bg-indigo-600 hover:bg-indigo-700 cursor-pointer">
+                        <Button onClick={openCreate} variant="outline" className="mt-4 gap-2 text-primary-foreground bg-primary hover:bg-[#eea022] cursor-pointer">
                             Add first event
                         </Button>
                     </CardContent>
@@ -290,12 +290,12 @@ export default function AdminEvents() {
                         <table className="w-full">
                             <thead className="bg-slate-50 border-b border-slate-100">
                                 <tr>
-                                    <th className="text-left pl-5 pr-3 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide w-14" />
-                                    <th className="text-left px-3 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Event</th>
-                                    <th className="text-left px-3 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Category</th>
-                                    <th className="text-left px-3 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Venue / City</th>
-                                    <th className="text-left px-3 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Date</th>
-                                    <th className="text-right px-5 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide w-24">Actions</th>
+                                    <th className="text-left pl-5 pr-3 py-3 text-xs font-semibold text-slate-500  w-14" />
+                                    <th className="text-left px-3 py-3 text-xs font-semibold text-slate-500 ">Event</th>
+                                    <th className="text-left px-3 py-3 text-xs font-semibold text-slate-500 ">Category</th>
+                                    <th className="text-left px-3 py-3 text-xs font-semibold text-slate-500 ">Venue / City</th>
+                                    <th className="text-left px-3 py-3 text-xs font-semibold text-slate-500 ">Date</th>
+                                    <th className="text-right px-5 py-3 text-xs font-semibold text-slate-500  w-24">Actions</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-50">
@@ -377,7 +377,7 @@ export default function AdminEvents() {
 
                         {/* ── Event Details ── */}
                         <section className="space-y-4">
-                            <h3 className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Event Details</h3>
+                            <h3 className="text-xs font-semibold text-slate-700 ">Event Details</h3>
                             <div className="space-y-3">
                                 <div className="space-y-1.5">
                                     <Label className="text-sm font-medium">Event Name <span className="text-red-500">*</span></Label>
@@ -423,7 +423,7 @@ export default function AdminEvents() {
 
                         {/* ── Date & Time ── */}
                         <section className="space-y-4">
-                            <h3 className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Date & Time</h3>
+                            <h3 className="text-xs font-semibold text-slate-700 ">Date & Time</h3>
                             <div className="grid grid-cols-3 gap-3">
                                 <div className="space-y-1.5">
                                     <Label className="text-sm font-medium">Event Date <span className="text-red-500">*</span></Label>
@@ -444,7 +444,7 @@ export default function AdminEvents() {
 
                         {/* ── Location ── */}
                         <section className="space-y-4">
-                            <h3 className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Location</h3>
+                            <h3 className="text-xs font-semibold text-slate-700 ">Location</h3>
                             <div className="grid grid-cols-2 gap-3">
                                 <div className="space-y-1.5">
                                     <Label className="text-sm font-medium">City <span className="text-red-500">*</span></Label>
@@ -473,7 +473,7 @@ export default function AdminEvents() {
 
                         {/* ── Tickets & Entry ── */}
                         <section className="space-y-4">
-                            <h3 className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Tickets & Entry</h3>
+                            <h3 className="text-xs font-semibold text-slate-700 ">Tickets & Entry</h3>
                             <div className="flex items-center gap-3">
                                 <input
                                     type="checkbox"
@@ -513,7 +513,7 @@ export default function AdminEvents() {
                         {/* ── Photos ── */}
                         <section className="space-y-3">
                             <div>
-                                <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Photos</h3>
+                                <h3 className="text-xs font-semibold text-slate-500 ">Photos</h3>
                                 <p className="text-xs text-slate-400 mt-0.5">Upload JPG/JPEG/PNG files. The first photo will be the primary image.</p>
                             </div>
                             <CloudinaryUpload
@@ -524,8 +524,8 @@ export default function AdminEvents() {
                     </div>
 
                     <DialogFooter className="pt-2">
-                        <Button variant="outline" className="text-indigo-600 bg-indigo-50 border-indigo-500 hover:bg-indigo-100 hover:text-indigo-600 cursor-pointer" onClick={() => setDialogOpen(false)}>Cancel</Button>
-                        <Button onClick={handleSave} disabled={saving} className="bg-indigo-600 hover:bg-indigo-700 gap-2 cursor-pointer">
+                        <Button variant="outline" className="text-foreground bg-secondary border-primary hover:bg-secondary hover:text-foreground cursor-pointer" onClick={() => setDialogOpen(false)}>Cancel</Button>
+                        <Button onClick={handleSave} disabled={saving} className="bg-primary hover:bg-[#eea022] gap-2 cursor-pointer">
                             {saving && <Loader2 className="w-4 h-4 animate-spin" />}
                             {dialogMode === 'create' ? 'Create Event' : 'Save Changes'}
                         </Button>
@@ -591,7 +591,7 @@ export default function AdminEvents() {
 //     CONCERT: 'bg-pink-50 text-pink-700 border-pink-200',
 //     SPORTS: 'bg-green-50 text-green-700 border-green-200',
 //     RELIGIOUS: 'bg-amber-50 text-amber-700 border-amber-200',
-//     WORKSHOP: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+//     WORKSHOP: 'bg-secondary text-foreground border-border',
 //     FOOD: 'bg-red-50 text-red-700 border-red-200',
 //     ART: 'bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200',
 //     WELLNESS: 'bg-emerald-50 text-emerald-700 border-emerald-200',
@@ -767,7 +767,7 @@ export default function AdminEvents() {
 //                     <h1 className="text-xl font-bold text-slate-900">Manage Events</h1>
 //                     <p className="text-sm text-slate-500 mt-0.5">Create and manage tourist events and activities</p>
 //                 </div>
-//                 <Button onClick={openCreate} className="bg-indigo-600 hover:bg-indigo-700 gap-2">
+//                 <Button onClick={openCreate} className="bg-primary hover:bg-[#eea022] gap-2">
 //                     Add Event
 //                 </Button>
 //             </div>
@@ -824,7 +824,7 @@ export default function AdminEvents() {
 //                         </div>
 //                         <p className="font-medium text-slate-500 text-lg">No events found</p>
 //                         <p className="text-sm mt-1">Try adjusting your search or add a new event</p>
-//                         <Button onClick={openCreate} variant="outline" className="mt-4 gap-2 text-white bg-indigo-600 hover:bg-indigo-700 cursor-pointer">
+//                         <Button onClick={openCreate} variant="outline" className="mt-4 gap-2 text-primary-foreground bg-primary hover:bg-[#eea022] cursor-pointer">
 //                             Add first event
 //                         </Button>
 //                     </CardContent>
@@ -833,12 +833,12 @@ export default function AdminEvents() {
 //                         <table className="w-full">
 //                             <thead className="bg-slate-50 border-b border-slate-100">
 //                                 <tr>
-//                                     <th className="text-left pl-5 pr-3 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide w-14" />
-//                                     <th className="text-left px-3 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Event</th>
-//                                     <th className="text-left px-3 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Category</th>
-//                                     <th className="text-left px-3 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Venue / City</th>
-//                                     <th className="text-left px-3 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Date</th>
-//                                     <th className="text-right px-5 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide w-24">Actions</th>
+//                                     <th className="text-left pl-5 pr-3 py-3 text-xs font-semibold text-slate-500  w-14" />
+//                                     <th className="text-left px-3 py-3 text-xs font-semibold text-slate-500 ">Event</th>
+//                                     <th className="text-left px-3 py-3 text-xs font-semibold text-slate-500 ">Category</th>
+//                                     <th className="text-left px-3 py-3 text-xs font-semibold text-slate-500 ">Venue / City</th>
+//                                     <th className="text-left px-3 py-3 text-xs font-semibold text-slate-500 ">Date</th>
+//                                     <th className="text-right px-5 py-3 text-xs font-semibold text-slate-500  w-24">Actions</th>
 //                                 </tr>
 //                             </thead>
 //                             <tbody className="divide-y divide-slate-50">
@@ -920,7 +920,7 @@ export default function AdminEvents() {
 
 //                         {/* ── Event Details ── */}
 //                         <section className="space-y-4">
-//                             <h3 className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Event Details</h3>
+//                             <h3 className="text-xs font-semibold text-slate-700 ">Event Details</h3>
 //                             <div className="space-y-3">
 //                                 <div className="space-y-1.5">
 //                                     <Label className="text-sm font-medium">Event Name <span className="text-red-500">*</span></Label>
@@ -966,7 +966,7 @@ export default function AdminEvents() {
 
 //                         {/* ── Date & Time ── */}
 //                         <section className="space-y-4">
-//                             <h3 className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Date & Time</h3>
+//                             <h3 className="text-xs font-semibold text-slate-700 ">Date & Time</h3>
 //                             <div className="grid grid-cols-3 gap-3">
 //                                 <div className="space-y-1.5">
 //                                     <Label className="text-sm font-medium">Event Date <span className="text-red-500">*</span></Label>
@@ -987,7 +987,7 @@ export default function AdminEvents() {
 
 //                         {/* ── Location ── */}
 //                         <section className="space-y-4">
-//                             <h3 className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Location</h3>
+//                             <h3 className="text-xs font-semibold text-slate-700 ">Location</h3>
 //                             <div className="grid grid-cols-2 gap-3">
 //                                 <div className="space-y-1.5">
 //                                     <Label className="text-sm font-medium">City <span className="text-red-500">*</span></Label>
@@ -1016,7 +1016,7 @@ export default function AdminEvents() {
 
 //                         {/* ── Tickets & Entry ── */}
 //                         <section className="space-y-4">
-//                             <h3 className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Tickets & Entry</h3>
+//                             <h3 className="text-xs font-semibold text-slate-700 ">Tickets & Entry</h3>
 //                             <div className="flex items-center gap-3">
 //                                 <input
 //                                     type="checkbox"
@@ -1056,7 +1056,7 @@ export default function AdminEvents() {
 //                         {/* ── Photos ── */}
 //                         <section className="space-y-3">
 //                             <div>
-//                                 <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Photos</h3>
+//                                 <h3 className="text-xs font-semibold text-slate-500 ">Photos</h3>
 //                                 <p className="text-xs text-slate-400 mt-0.5">Upload JPG/JPEG/PNG files. The first photo will be the primary image.</p>
 //                             </div>
 //                             <CloudinaryUpload
@@ -1067,8 +1067,8 @@ export default function AdminEvents() {
 //                     </div>
 
 //                     <DialogFooter className="pt-2">
-//                         <Button variant="outline" className="text-indigo-600 bg-indigo-50 border-indigo-500 hover:bg-indigo-100 hover:text-indigo-600 cursor-pointer" onClick={() => setDialogOpen(false)}>Cancel</Button>
-//                         <Button onClick={handleSave} disabled={saving} className="bg-indigo-600 hover:bg-indigo-700 gap-2 cursor-pointer">
+//                         <Button variant="outline" className="text-foreground bg-secondary border-primary hover:bg-secondary hover:text-foreground cursor-pointer" onClick={() => setDialogOpen(false)}>Cancel</Button>
+//                         <Button onClick={handleSave} disabled={saving} className="bg-primary hover:bg-[#eea022] gap-2 cursor-pointer">
 //                             {saving && <Loader2 className="w-4 h-4 animate-spin" />}
 //                             {dialogMode === 'create' ? 'Create Event' : 'Save Changes'}
 //                         </Button>

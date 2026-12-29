@@ -28,14 +28,14 @@ export default function SimilarEvents({ currentEventId }) {
             {/* Header */}
             <div className="flex items-center justify-between mb-6">
                 <div>
-                    {/* <p className="text-teal-600 text-xs font-bold tracking-[0.2em] uppercase mb-1">
+                    {/* <p className="text-foreground text-xs font-bold  mb-1">
                         You Might Also Like
                     </p> */}
                     <h2 className="text-2xl font-bold text-gray-900">Similar Events</h2>
                 </div>
                 <button
                     onClick={() => navigate('/events')}
-                    className="hidden sm:flex items-center gap-1 text-sm font-semibold text-teal-600 hover:text-teal-700 transition-colors group"
+                    className="hidden sm:flex items-center gap-1 text-sm font-semibold text-foreground hover:text-foreground transition-colors group"
                 >
                     View all <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </button>
@@ -45,7 +45,7 @@ export default function SimilarEvents({ currentEventId }) {
             {loading ? (
                 <div className="flex items-center gap-4">
                     {[1, 2, 3].map(i => (
-                        <div key={i} className="w-64 shrink-0 rounded-2xl bg-gray-100 animate-pulse h-52" />
+                        <div key={i} className="w-64 shrink-0 rounded-lg bg-gray-100 animate-pulse h-52" />
                     ))}
                 </div>
             ) : (

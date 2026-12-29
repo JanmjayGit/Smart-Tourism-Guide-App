@@ -63,7 +63,7 @@ export default function DirectionsMap({
         return (
             <div className="flex-1 flex items-center justify-center bg-gray-100">
                 <div className="text-center">
-                    <Loader2 className="w-10 h-10 text-teal-500 animate-spin mx-auto mb-3" />
+                    <Loader2 className="w-10 h-10 text-foreground animate-spin mx-auto mb-3" />
                     <p className="text-gray-500 text-sm">Loading map…</p>
                 </div>
             </div>
@@ -76,7 +76,7 @@ export default function DirectionsMap({
         <div className="flex-1 relative">
             {/* Navigation Instruction Banner */}
             {navigating && currentStep && (
-                <div className="absolute top-0 left-0 right-0 z-20 shadow-lg">
+                <div className="absolute top-0 left-0 right-0 z-20 shadow-sm">
                     <div className="bg-[#1a6640] text-white px-5 py-3 flex items-center gap-3">
                         <Navigation className="w-6 h-6 shrink-0" />
                         <div className="flex-1 min-w-0">
@@ -173,20 +173,20 @@ export default function DirectionsMap({
 
             {/* Floating route summary chip */}
             {routeSummary && !navigating && (
-                <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-white rounded-2xl shadow-xl px-5 py-3.5 flex items-center gap-4 z-10 border border-gray-100">
+                <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-white rounded-lg shadow-sm px-5 py-3.5 flex items-center gap-4 z-10 border border-gray-100">
                     <div className="flex items-center gap-2">
-                        <Clock className="w-4 h-4 text-teal-600" />
+                        <Clock className="w-4 h-4 text-foreground" />
                         <span className="font-bold text-gray-800">{routeSummary.duration}</span>
                     </div>
                     <div className="w-px h-5 bg-gray-200" />
                     <div className="flex items-center gap-2">
-                        <Route className="w-4 h-4 text-teal-500" />
+                        <Route className="w-4 h-4 text-foreground" />
                         <span className="font-semibold text-gray-600">{routeSummary.distance}</span>
                     </div>
                     {allRoutes.length > 1 && (
                         <>
                             <div className="w-px h-5 bg-gray-200" />
-                            <span className="text-xs font-medium text-teal-600 bg-teal-50 px-2 py-1 rounded-lg">
+                            <span className="text-xs font-medium text-foreground bg-secondary px-2 py-1 rounded-lg">
                                 {allRoutes.length} routes
                             </span>
                         </>
@@ -197,7 +197,7 @@ export default function DirectionsMap({
             {/* Re-centre button */}
             <button
                 onClick={onReCenter}
-                className="absolute bottom-20 right-4 w-11 h-11 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition z-10 border border-gray-200"
+                className="absolute bottom-20 right-4 w-11 h-11 bg-white rounded-full shadow-sm flex items-center justify-center hover:bg-gray-50 transition z-10 border border-gray-200"
                 title="Re-centre on my location"
             >
                 <Crosshair className="w-5 h-5 text-gray-700" />

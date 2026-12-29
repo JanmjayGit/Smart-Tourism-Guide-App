@@ -1,5 +1,6 @@
 package SmartTourismGuide.app.config;
 
+import SmartTourismGuide.app.dto.response.WeatherDto;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import lombok.extern.slf4j.Slf4j;
@@ -16,7 +17,7 @@ import org.springframework.data.redis.connection.RedisConnectionFactory;
 import org.springframework.data.redis.connection.RedisStandaloneConfiguration;
 import org.springframework.data.redis.connection.lettuce.LettuceClientConfiguration;
 import org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory;
-import org.springframework.data.redis.serializer.GenericJackson2JsonRedisSerializer;
+import org.springframework.data.redis.serializer.Jackson2JsonRedisSerializer;
 import org.springframework.data.redis.serializer.RedisSerializationContext;
 import org.springframework.data.redis.serializer.StringRedisSerializer;
 
@@ -67,18 +68,17 @@ public class RedisCacheConfig {
     public CacheManager cacheManager(RedisConnectionFactory connectionFactory) {
         try {
             // Test connection before building Redis cache manager
-            connectionFactory.getConnection().ping();
+            try (var connection = connectionFactory.getConnection()) {
+                connection.ping();
+            }
 
             ObjectMapper objectMapper = new ObjectMapper();
             objectMapper.registerModule(new JavaTimeModule());
-            objectMapper.activateDefaultTyping(
-                    objectMapper.getPolymorphicTypeValidator(),
-                    ObjectMapper.DefaultTyping.NON_FINAL);
-
-            GenericJackson2JsonRedisSerializer serializer =
-                    new GenericJackson2JsonRedisSerializer(objectMapper);
+            // Only weather uses Spring Cache. Catalog entries have their own typed codecs.
+            var serializer = new Jackson2JsonRedisSerializer<>(objectMapper, WeatherDto.class);
 
             RedisCacheConfiguration config = RedisCacheConfiguration.defaultCacheConfig()
+                    .prefixCacheNameWith("v2:")
                     .entryTtl(Duration.ofMinutes(30))
                     .serializeKeysWith(
                             RedisSerializationContext.SerializationPair.fromSerializer(
@@ -94,7 +94,7 @@ public class RedisCacheConfig {
         } catch (Exception e) {
             // Redis unavailable — fall back to in-memory cache so app still works
             log.warn("Redis unavailable ({}), falling back to in-memory cache", e.getMessage());
-            return new ConcurrentMapCacheManager("weather", "places", "events");
+            return new ConcurrentMapCacheManager("weather");
         }
     }
 }

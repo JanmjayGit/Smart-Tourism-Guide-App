@@ -19,11 +19,6 @@ export default function Header() {
     const navigate = useNavigate();
     const { unreadCount } = useNotifications();
 
-    const handleLogout = () => {
-        logout();
-        navigate('/');
-    };
-
     const getInitials = (name) => {
         if (!name) return 'U';
         return name
@@ -35,12 +30,12 @@ export default function Header() {
     };
 
     return (
-        <header className="bg-white shadow-xl border-none sticky top-0 z-50">
+        <header className="bg-white shadow-sm border-none sticky top-0 z-50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center h-16">
                     {/* Logo/Brand */}
                     <div className="flex items-center space-x-4">
-                        <h1 className="text-2xl font-bold text-teal-600">
+                        <h1 className="text-2xl font-bold text-foreground">
                             VayGo
                         </h1>
                     </div>
@@ -81,7 +76,7 @@ export default function Header() {
                                     <DropdownMenuTrigger asChild>
                                         <Button variant="ghost" className="flex items-center space-x-2">
                                             <Avatar className="h-8 w-8">
-                                                <AvatarFallback className="bg-teal-100 text-teal-700">
+                                                <AvatarFallback className="bg-secondary text-foreground">
                                                     {getInitials(user.username)}
                                                 </AvatarFallback>
                                             </Avatar>
@@ -109,7 +104,7 @@ export default function Header() {
                                             Settings
                                         </DropdownMenuItem>
                                         <DropdownMenuSeparator />
-                                        <DropdownMenuItem onClick={handleLogout} className="text-red-600">
+                                        <DropdownMenuItem onClick={logout} className="text-red-600">
                                             <LogOut className="mr-2 h-4 w-4" />
                                             Logout
                                         </DropdownMenuItem>
@@ -117,7 +112,7 @@ export default function Header() {
                                 </DropdownMenu>
 
                                 {/* CTA Button */}
-                                <Button className="hidden lg:flex bg-teal-600 hover:bg-teal-700">
+                                <Button className="hidden lg:flex bg-primary hover:bg-[#eea022]">
                                     Join the Adventure
                                 </Button>
                             </>

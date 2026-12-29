@@ -102,10 +102,9 @@ export default function NotificationsPage() {
     }[p] || '#6b7280');
 
     return (
-        <div className="min-h-screen bg-gray-50" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+        <div className="min-h-screen bg-background">
 
             <style>{`
-                @import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap');
                 .notif-row { transition: background 0.15s ease, box-shadow 0.15s ease; }
                 .notif-row:hover .notif-actions { opacity: 1; }
                 .notif-actions { opacity: 0; transition: opacity 0.15s ease; }
@@ -186,7 +185,7 @@ export default function NotificationsPage() {
                 {loading ? (
                     <div className="space-y-3">
                         {[...Array(5)].map((_, i) => (
-                            <div key={i} className="bg-white rounded-2xl border border-gray-100 p-4 flex gap-3">
+                            <div key={i} className="bg-white rounded-lg border border-gray-100 p-4 flex gap-3">
                                 <Skeleton className="w-10 h-10 rounded-xl flex-shrink-0 bg-gray-100" />
                                 <div className="flex-1 space-y-2">
                                     <Skeleton className="h-3.5 w-1/2 bg-gray-100" />
@@ -199,7 +198,7 @@ export default function NotificationsPage() {
 
                 ) : filtered.length === 0 ? (
                     <div className="flex flex-col items-center justify-center py-24 text-center">
-                        <div className="w-16 h-16 rounded-2xl bg-gray-100 flex items-center justify-center mb-4">
+                        <div className="w-16 h-16 rounded-lg bg-gray-100 flex items-center justify-center mb-4">
                             {filter === 'UNREAD' ? (
                                 <CheckCheck className="w-7 h-7 text-gray-300" />
                             ) : (
@@ -228,7 +227,7 @@ export default function NotificationsPage() {
                             return (
                                 <div
                                     key={notif.id}
-                                    className={`notif-row group flex items-start gap-3 p-4 rounded-2xl border cursor-pointer
+                                    className={`notif-row group flex items-start gap-3 p-4 rounded-lg border cursor-pointer
                                         ${isRead
                                             ? 'bg-white border-gray-100'
                                             : 'bg-white border-gray-200 shadow-sm'
@@ -290,7 +289,6 @@ export default function NotificationsPage() {
 
                                             <span
                                                 className="text-[10px] text-gray-400"
-                                                style={{ fontFamily: "'DM Mono', monospace" }}
                                             >
                                                 {timeAgo(sentAt)}
                                             </span>
@@ -326,8 +324,7 @@ export default function NotificationsPage() {
 
                         {/* Bottom padding hint */}
                         {filtered.length > 5 && (
-                            <p className="text-center text-xs text-gray-400 pt-4 pb-2"
-                                style={{ fontFamily: "'DM Mono', monospace" }}>
+                            <p className="text-center text-xs text-gray-400 pt-4 pb-2">
                                 {filtered.length} notifications
                             </p>
                         )}

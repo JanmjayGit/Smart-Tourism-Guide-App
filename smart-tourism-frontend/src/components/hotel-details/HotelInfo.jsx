@@ -16,20 +16,19 @@ export default function HotelInfo({ hotel, rooms, selectedRoomId, onSelectRoom, 
             <div className="flex items-start justify-between gap-4 pb-5 border-b border-gray-100">
                 <div className="min-w-0">
                     <h1
-                        className="text-3xl font-black text-gray-900 mb-2 leading-tight"
-                        style={{ fontFamily: "'Inter Tight', sans-serif" }}
+                        className="text-3xl font-extrabold text-gray-900 mb-2 leading-tight"
                     >
                         {hotel.name}
                     </h1>
                     {(hotel.city || hotel.address) && (
                         <p className="flex items-center gap-1.5 text-gray-500 text-sm">
-                            <MapPin className="w-4 h-4 text-teal-500 shrink-0" />
+                            <MapPin className="w-4 h-4 text-foreground shrink-0" />
                             {[hotel.address, hotel.city].filter(Boolean).join(', ')}
                         </p>
                     )}
                 </div>
                 {hotel.rating != null && (
-                    <div className="flex items-center gap-1.5 bg-gray-50 border border-gray-200 px-4 py-2.5 rounded-2xl shrink-0">
+                    <div className="flex items-center gap-1.5 bg-gray-50 border border-gray-200 px-4 py-2.5 rounded-lg shrink-0">
                         <Star className="w-5 h-5 text-amber-400 fill-amber-400" />
                         <span className="font-bold text-gray-800">{Number(hotel.rating).toFixed(1)}</span>
                     </div>
@@ -41,7 +40,6 @@ export default function HotelInfo({ hotel, rooms, selectedRoomId, onSelectRoom, 
                 <div className="pb-5 border-b border-gray-100">
                     <h2
                         className="text-lg font-bold text-gray-900 mb-2"
-                        style={{ fontFamily: "'Inter Tight', sans-serif" }}
                     >
                         About this place
                     </h2>
@@ -54,7 +52,6 @@ export default function HotelInfo({ hotel, rooms, selectedRoomId, onSelectRoom, 
                 <div className="pb-5 border-b border-gray-100">
                     <h2
                         className="text-lg font-bold text-gray-900 mb-3"
-                        style={{ fontFamily: "'Inter Tight', sans-serif" }}
                     >
                         What this place offers
                     </h2>

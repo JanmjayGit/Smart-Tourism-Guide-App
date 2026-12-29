@@ -18,7 +18,7 @@ export default function StatsCard({ icon: Icon, label, value, color = 'text-slat
     }
 
     return (
-        <Card className="border-0 shadow-sm hover:shadow-md transition-shadow">
+        <Card className="border-0 shadow-sm hover:border-foreground/40 transition-shadow">
             <CardContent className="p-6">
                 <div className="flex items-start justify-between">
                     <div>

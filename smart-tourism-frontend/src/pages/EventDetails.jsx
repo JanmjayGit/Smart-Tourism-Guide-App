@@ -32,7 +32,7 @@ const categoryColors = {
     CONCERT: 'bg-purple-100 text-purple-700 border-purple-200',
     SPORTS: 'bg-blue-100   text-blue-700   border-blue-200',
     RELIGIOUS: 'bg-amber-100  text-amber-700  border-amber-200',
-    WORKSHOP: 'bg-indigo-100 text-indigo-700 border-indigo-200',
+    WORKSHOP: 'bg-secondary text-foreground border-border',
     FOOD: 'bg-red-100    text-red-700    border-red-200',
     ART: 'bg-fuchsia-100 text-fuchsia-700 border-fuchsia-200',
     WELLNESS: 'bg-emerald-100 text-emerald-700 border-emerald-200',
@@ -65,7 +65,7 @@ function FilterDropdown({ value, onChange, options = [10, 20, 50] }) {
             >
                 <SlidersHorizontal size={14} />
                 <span>{value} km</span>
-                <span className="bg-teal-600 text-white text-xs font-medium rounded-full px-1.5 py-0.5 leading-none">
+                <span className="bg-primary text-primary-foreground text-xs font-medium rounded-full px-1.5 py-0.5 leading-none">
                     {value}
                 </span>
             </button>
@@ -76,11 +76,11 @@ function FilterDropdown({ value, onChange, options = [10, 20, 50] }) {
                         <button
                             key={r}
                             onClick={() => { onChange(r); setOpen(false); }}
-                            className={`w-full flex items-center justify-between px-3 py-2 text-sm hover:bg-gray-50 transition ${value === r ? "text-teal-700 font-medium" : "text-gray-700"
+                            className={`w-full flex items-center justify-between px-3 py-2 text-sm hover:bg-gray-50 transition ${value === r ? "text-foreground font-medium" : "text-gray-700"
                                 }`}
                         >
                             {r} km
-                            {value === r && <Check size={13} className="text-teal-600" />}
+                            {value === r && <Check size={13} className="text-foreground" />}
                         </button>
                     ))}
                 </div>
@@ -203,7 +203,7 @@ export default function EventDetails() {
     if (loading) {
         return (
             <div className="min-h-screen flex items-center justify-center">
-                <Loader2 className="animate-spin text-teal-600 h-10 w-10" />
+                <Loader2 className="animate-spin text-foreground h-10 w-10" />
             </div>
         );
     }
@@ -280,7 +280,7 @@ export default function EventDetails() {
 
                 {/* SIDEBAR */}
                 <div>
-                    <div className="bg-white rounded-3xl shadow-xl p-6 sticky top-24">
+                    <div className="bg-white rounded-lg shadow-sm p-6 sticky top-24">
                         <h3 className="font-bold text-lg mb-4">Event Details</h3>
 
                         <Detail icon={Calendar} label="Date">
@@ -305,7 +305,7 @@ export default function EventDetails() {
 
                         <div className="mt-6 space-y-3">
                             {event.registrationLink && (
-                                <Button className="w-full bg-teal-600 hover:bg-teal-700">
+                                <Button className="w-full bg-primary hover:bg-[#eea022]">
                                     <a href={event.registrationLink} target="_blank" rel="noopener noreferrer">
                                         Register Now
                                     </a>
@@ -314,7 +314,7 @@ export default function EventDetails() {
 
                             <Button
                                 variant="outline"
-                                className="w-full text-white bg-teal-600 hover:bg-teal-700 border-none"
+                                className="w-full text-primary-foreground bg-primary hover:bg-[#eea022] border-none"
                                 onClick={() =>
                                     navigate("/map", {
                                         state: {
@@ -378,7 +378,7 @@ export default function EventDetails() {
 function Detail({ icon: Icon, label, children }) {
     return (
         <div className="flex items-start gap-3 mb-3">
-            <Icon className="text-teal-600 mt-1" size={18} />
+            <Icon className="text-foreground mt-1" size={18} />
             <div>
                 <p className="text-gray-700 text-sm">{label}</p>
                 <p className="font-medium text-gray-900">{children}</p>
