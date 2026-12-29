@@ -1,203 +1,101 @@
-# VayGo · Smart Tourism Guide API
+# VayGo · Smart Tourism Guide
 
-VayGo gives travelers one place to find attractions, check events and weather, compare hotels, and locate emergency services. This Spring Boot backend serves the VayGo web app. It also manages accounts, favorites, reviews, room bookings, community submissions, and notifications.
+VayGo helps travelers plan a trip across India. They can find places to visit, check local events and weather, compare hotels, and book a room. A map and emergency directory help them find nearby services during the trip.
 
-**Start here** · [Local setup](#local-setup) · [API examples](#api-examples) · [Tests and packaging](#tests-and-packaging) · [Project layout](#project-layout) · [Troubleshooting](#troubleshooting)
+**[Try VayGo](https://vaygoapp.vercel.app/)** · [Run locally](#run-locally) · [Explore the code](#explore-the-code)
 
-## Local setup
+## What you can do
 
-Use a JDK 21 installation and the included Maven wrapper. The project targets Java 21 and Spring Boot 3.4.2. The wrapper downloads Maven 3.9.12 on first use.
+| Who | What to try |
+| --- | --- |
+| Visitors | Search for a city, browse upcoming and past events, or find emergency contacts on the map. |
+| Travelers with an account | Save places, write reviews, book rooms, and track bookings and submissions on the dashboard. |
+| Administrators | Approve community submissions, manage listings, moderate reviews, and send notifications. |
 
-The commands below use Bash or Zsh, Docker for PostgreSQL and Redis, and OpenSSL to generate a local signing key. The HTTP examples use `curl` and `jq`. If you already run PostgreSQL and Redis, skip the container commands and adjust the connection settings. On Windows, use `mvnw.cmd` in place of `./mvnw`.
+## How it works
 
-From the repository root, enter the backend directory. Run subsequent backend commands there.
+- **Frontend** — React 19, Vite and Tailwind CSS. The landing page loads its Three.js globe separately and respects reduced-motion preferences.
+- **Backend** — Java 21 and Spring Boot 3.4. Spring Security checks JWTs and restricts admin actions by role. WebSockets deliver notifications.
+- **Data** — PostgreSQL stores accounts, listings and bookings. Redis caches popular searches and detail pages. Booking checks still use the database, and catalog reads fall back to it if Redis is unavailable.
+
+## Run locally
+
+You'll need **JDK 21**, **Node.js 22.12+** with npm, **Docker** running, Git and OpenSSL. The project includes Maven Wrapper. Use Bash or Zsh and two terminals.
+
+### 1. Clone the project and start the database and cache
+
+In **terminal 1**, run the following commands. The credentials are for local development only.
 
 ```sh
-cd Smart-Tourism-Guide-App-backend
-java -version
-./mvnw -version
-```
+git clone https://github.com/JanmjayGit/Smart-Tourism-Guide-App.git
+cd Smart-Tourism-Guide-App
 
-### 1. Start local services
-
-These containers listen only on the local machine. The PostgreSQL volume keeps your data between restarts. Use the example password only for this local database.
-
-```sh
-docker run -d --name vaygo-postgres \
-  -p 127.0.0.1:5432:5432 \
-  -e POSTGRES_DB=vaygo -e POSTGRES_USER=vaygo \
-  -e POSTGRES_PASSWORD=vaygo_local \
+docker run -d --name vaygo-postgres -p 127.0.0.1:5432:5432 \
+  -e POSTGRES_DB=vaygo -e POSTGRES_USER=vaygo -e POSTGRES_PASSWORD=vaygo_local \
   -v vaygo-pgdata:/var/lib/postgresql/data postgres:16
 
 docker run -d --name vaygo-redis -p 127.0.0.1:6379:6379 redis:7-alpine
+```
 
-docker exec vaygo-postgres pg_isready -U vaygo -d vaygo
+Check that PostgreSQL reports `accepting connections` and Redis returns `PONG`. If PostgreSQL is still starting, repeat the checks after a few seconds.
+
+```sh
+docker exec vaygo-postgres pg_isready -h 127.0.0.1 -U vaygo -d vaygo
 docker exec vaygo-redis redis-cli ping
 ```
 
-Wait for `accepting connections` and `PONG`. If the containers already exist, restart them with `docker start vaygo-postgres vaygo-redis`.
+### 2. Start the API
 
-### 2. Configure the application
-
-Export these variables in the terminal where you will run Maven. Spring reads them through [application.properties](src/main/resources/application.properties). A standalone `.env` file is not loaded automatically.
+Continue in **terminal 1**. Spring reads these variables from the shell. The empty provider settings let you start without weather or email credentials.
 
 ```sh
-export DB_URL='jdbc:postgresql://localhost:5432/vaygo'
-export DB_USERNAME='vaygo'
-export DB_PASSWORD='vaygo_local'
-export REDIS_HOST='localhost'
-export REDIS_PORT='6379'
-export REDIS_PASSWORD=''
+cd Smart-Tourism-Guide-App-backend
+
+export DB_URL=jdbc:postgresql://127.0.0.1:5432/vaygo
+export DB_USERNAME=vaygo DB_PASSWORD=vaygo_local
+export REDIS_HOST=127.0.0.1 REDIS_PORT=6379 REDIS_PASSWORD=''
 export SPRING_DATA_REDIS_SSL_ENABLED=false
-
 export JWT_SECRET="$(openssl rand -base64 32)"
-export FRONTEND_URL='http://localhost:5173'
-export WEATHER_BASE_URL='https://api.openweathermap.org/data/2.5'
-export WEATHER_API_KEY='replace-with-openweather-key'
-export BREVO_USERNAME='replace-with-smtp-login'
-export BREVO_PASSWORD='replace-with-smtp-key'
-export BREVO_EMAIL='sender@example.com'
-```
+export FRONTEND_URL=http://localhost:5173
+export WEATHER_BASE_URL=https://api.openweathermap.org/data/2.5
+export WEATHER_API_KEY='' BREVO_USERNAME='' BREVO_PASSWORD='' BREVO_EMAIL=''
 
-| Setting | Purpose |
-| --- | --- |
-| `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` | PostgreSQL JDBC connection and credentials. The active driver is PostgreSQL. |
-| `REDIS_HOST`, `REDIS_PORT`, `REDIS_PASSWORD` | Redis cache connection. An empty password matches the local container. |
-| `SPRING_DATA_REDIS_SSL_ENABLED` | Defaults to `true` in the project. The local Redis container uses plain TCP, so the example overrides it. |
-| `JWT_SECRET` | Base64-encoded signing key for HS256. Keep it stable across restarts to retain valid sessions. Tokens expire after 24 hours. |
-| `FRONTEND_URL` | Web app origin used to construct password-reset links. |
-| `WEATHER_BASE_URL`, `WEATHER_API_KEY` | OpenWeather base URL and API key. The service appends `/weather`. |
-| `BREVO_USERNAME`, `BREVO_PASSWORD`, `BREVO_EMAIL` | Brevo SMTP login, SMTP key, and sender address for mail delivery. |
-
-Placeholders let you configure the app before connecting external services. Weather requests and email delivery need valid provider credentials. Keep real secrets outside version control.
-
-### 3. Initialize the database and run
-
-The default Hibernate setting is `validate`. It checks an existing schema and will fail against an empty database. **Only for a new, disposable local database**, start once with a per-command override so Hibernate can create the mapped tables.
-
-```sh
 SPRING_JPA_HIBERNATE_DDL_AUTO=update ./mvnw spring-boot:run
 ```
 
-After the first successful start, stop the process with Ctrl+C and run normally. Use this command directly if the schema already exists.
+The last command creates the tables in your new local database. On later starts, use `./mvnw spring-boot:run` to validate the existing schema. Re-export the variables in any new shell. Generating a new JWT secret signs out existing sessions.
+
+### 3. Start the website
+
+In **terminal 2**, start from the cloned repository root.
 
 ```sh
-./mvnw spring-boot:run
-```
-
-The API listens at `http://localhost:8080`. A new database has no tourism listings. [hotel_migration.sql](hotel_migration.sql) moves existing hotel records from the places table. It assumes existing tables and data and is unnecessary for a fresh installation.
-
-### 4. Connect the frontend
-
-In a second terminal, from the backend directory, point the Vite app at your local API. This overrides any hosted API URL for this run.
-
-```sh
-cd ../smart-tourism-frontend
+cd smart-tourism-frontend
 npm install
-VITE_BASE_URL=http://localhost:8080 npm run dev
+VITE_BASE_URL=http://localhost:8080 npm run dev -- --port 5173 --strictPort
 ```
 
-Open `http://localhost:5173`. The WebSocket configuration allows this exact development origin.
+Open **[localhost:5173](http://localhost:5173)** and choose **Sign up** to create a traveler account. A fresh database has no listings. Open [the places API](http://localhost:8080/api/places?page=0&size=5) to check the server. An empty `content` array and `totalElements` of `0` are expected.
 
-## API examples
+To stop, press Ctrl+C in both terminals and run `docker stop vaygo-postgres vaygo-redis`. Next time, use `docker start vaygo-postgres vaygo-redis` instead of creating the containers again.
 
-Run the examples in a separate terminal while the server is running. Keep `API` and `TOKEN` in the same shell.
+## Optional features
 
-### Browse public data
+Set backend variables in terminal 1 before starting Spring. Put frontend variables in `smart-tourism-frontend/.env.local` and restart Vite. Values prefixed with `VITE_` are visible to browsers. Keep private keys and passwords on the server.
 
-```sh
-API=http://localhost:8080/api
-curl -fsS "$API/events/past?page=0&size=5" | jq '{totalElements, content}'
-curl -fsS "$API/hotels/search?city=Jaipur&maxPrice=5000&page=0&size=10" | jq .
-curl -fsS "$API/emergency" | jq .
-```
-
-The first request is a quick setup check. An empty database should return `totalElements` of `0` and an empty `content` array. Page numbers start at zero. Past events are verified, non-deleted entries that ended before today, sorted by most recent end date. Single-day entries use the event date.
-
-### Create a local account and view bookings
-
-Run signup once with a unique username and email. Use a test password you do not use elsewhere.
-
-```sh
-curl -fsS "$API/auth/signup" -H 'Content-Type: application/json' \
-  -d '{"username":"demo_traveler","email":"demo@example.com","password":"LocalDemo-42!"}'
-
-TOKEN=$(curl -fsS "$API/auth/signin" -H 'Content-Type: application/json' \
-  -d '{"username":"demo_traveler","password":"LocalDemo-42!"}' | jq -er '.token')
-
-curl -fsS "$API/bookings/my" -H "Authorization: Bearer $TOKEN" | jq .
-```
-
-### Other useful routes
-
-| Method and path | Purpose | Access |
-| --- | --- | --- |
-| `GET /api/places` | Browse places | Public |
-| `GET /api/events/upcoming` | List upcoming events | Public |
-| `GET /api/events/current` | List events running today | Public |
-| `GET /api/weather/city/Jaipur` | Fetch weather for a city | Public, requires a configured provider |
-| `GET /api/favorites` | Retrieve saved places | Signed in |
-| `POST /api/events/submit` | Submit an event for review | Signed in |
-| `GET /api/events/my` | Review your event submissions | Signed in |
-| `/api/admin/**` | Manage listings and moderate submissions | Administrator |
-
-See [API.md](API.md) for additional examples. The [controllers](src/main/java/SmartTourismGuide/app/controller) define the current routes and request parameters.
-
-### Real-time notifications
-
-Sign in first. Connect a SockJS client to `http://localhost:8080/ws?token=<JWT>` with the URL-encoded token from the sign-in response. The handshake interceptor rejects missing or invalid tokens. Keep connection URLs out of logs and screenshots.
-
-Use STOMP for messaging. The application prefix is `/app`. Broadcast destinations use `/topic`, including `/topic/location/jaipur`. Personal messages use `/user/queue/personal`. See [WebSocket.md](WebSocket.md) and [WebSocketConfig.java](src/main/java/SmartTourismGuide/app/config/WebSocketConfig.java).
-
-## Tests and packaging
-
-The Spring context test uses the application configuration. Run it with the environment above and an initialized **test database**. The application enables scheduling, so avoid pointing local tests at production.
-
-```sh
-./mvnw test
-./mvnw clean package
-java -jar target/Smart-Tourism-Guide-App-0.0.1-SNAPSHOT.jar
-```
-
-Stop any existing server on port 8080 before starting the JAR. To compile and package without running tests, use `./mvnw package -DskipTests`. To build the included container image, use `docker build -t vaygo-api:local .` from this directory. A containerized API needs database and Redis addresses reachable from inside its container.
-
-When finished with the local services, run `docker stop vaygo-postgres vaygo-redis`.
-
-## Project layout
-
-```text
-Smart-Tourism-Guide-App-backend/
-├── pom.xml                       Maven dependencies and build plugins
-├── mvnw, mvnw.cmd, .mvn/         Maven wrapper
-├── Dockerfile                    Multi-stage Java 21 image
-├── API.md, WebSocket.md          REST and messaging notes
-├── hotel_migration.sql           Legacy hotel data migration
-└── src/
-    ├── main/
-    │   ├── java/SmartTourismGuide/app/
-    │   │   ├── SmartTourismGuideAppApplication.java
-    │   │   ├── config/           Security, Redis, HTTP client and WebSockets
-    │   │   ├── controller/       HTTP routes and request validation
-    │   │   ├── dto/              Request, response and update objects
-    │   │   ├── entity/, enums/   Database models and allowed values
-    │   │   ├── mapper/           Conversion between entities and DTOs
-    │   │   ├── repository/       Spring Data JPA queries
-    │   │   ├── service/          Interfaces and impl/ business logic
-    │   │   ├── security/         JWT handling and user authentication
-    │   │   └── exceptions/       Application errors and handlers
-    │   └── resources/application.properties
-    └── test/java/                Spring Boot tests
-```
-
-To trace a feature, follow its domain name across layers. For example, `EventController` calls `EventService`, implemented by `EventServiceImpl`. `EventRepository` queries the database, and `EventMapper` converts entities to data transfer objects (DTOs) for the API.
-
-## Troubleshooting
-
-| Symptom | What to check |
+| Feature | Configuration |
 | --- | --- |
-| `Could not resolve placeholder` | Export the named variable in the same terminal or IDE run configuration that starts Spring. |
-| `Schema-validation: missing table` | Verify the database name. For a fresh local database, follow the one-time initialization step. |
-| Redis handshake or connection failure | Check host, port, password, and whether the server expects TLS. |
-| `401` or `403` | Sign in again, check the Bearer header, and confirm the account has the required role. |
-| The UI shows different data from local curl requests | Check `VITE_BASE_URL` and restart Vite. A hosted backend can have different data and routes. |
-| `Permission denied: ./mvnw` | Run `chmod +x mvnw` in the backend directory. |
+| Maps and directions | Frontend `VITE_GOOGLE_MAP_API_KEY` |
+| Current weather and forecasts | Backend `WEATHER_API_KEY` and frontend `VITE_OWM_API_KEY` for OpenWeather |
+| Password reset emails | Backend `BREVO_USERNAME`, `BREVO_PASSWORD` and `BREVO_EMAIL` for a verified sender |
+| Image uploads | Frontend `VITE_CLOUDINARY_CLOUD_NAME` and `VITE_CLOUDINARY_UPLOAD_PRESET` |
+| Test checkout | Frontend `VITE_RAZORPAY_KEY_ID` with a Razorpay test key ID |
+
+## Explore the code
+
+| Directory | What's inside | Checks to run there |
+| --- | --- | --- |
+| [Frontend](smart-tourism-frontend/src) | Pages, shared components, hooks and API calls | `npm run lint` and `npm run build` |
+| [Backend](Smart-Tourism-Guide-App-backend/src/main/java/SmartTourismGuide/app) | REST controllers, business logic, security and database queries | `./mvnw test` using H2 |
+
+[API examples](Smart-Tourism-Guide-App-backend/API.md) · [Redis cache and integration tests](Smart-Tourism-Guide-App-backend/CACHING.md) · [WebSocket notifications](Smart-Tourism-Guide-App-backend/WebSocket.md)

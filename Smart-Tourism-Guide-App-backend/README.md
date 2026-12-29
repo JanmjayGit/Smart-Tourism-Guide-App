@@ -1,38 +1,10 @@
 # VayGo backend
 
-VayGo brings place discovery, events, hotel reservations, local weather and emergency contacts into one travel guide. The Spring Boot API also handles accounts, favorites, reviews, community submissions, moderation and notifications. MySQL holds application data. Redis speeds up public catalog reads while booking decisions use the database.
+VayGo brings place discovery, events, hotel reservations, local weather and emergency contacts into one travel guide. The Spring Boot API also handles accounts, favorites, reviews, community submissions, moderation and notifications. PostgreSQL holds application data. Redis speeds up public catalog reads while booking decisions use the database.
 
 ## Run locally
 
-Use JDK 21, MySQL 8, Redis and the included Maven wrapper. Run these commands from this directory. Use a dedicated development database because Hibernate updates the schema at startup.
-
-Start a local Redis instance in a separate terminal. Skip this step when using a managed instance.
-
-```sh
-redis-server --bind 127.0.0.1 --port 6379
-```
-
-Set the MySQL credentials for a local account with permission to create the development database and tables. The following commands use an interactive MySQL password prompt and a hidden shell prompt for the application password.
-
-```sh
-export SPRING_DATASOURCE_USERNAME=vaygo
-mysql -u "$SPRING_DATASOURCE_USERNAME" -p -e 'CREATE DATABASE IF NOT EXISTS vaygo CHARACTER SET utf8mb4;'
-printf 'Application database password: '
-read -rs SPRING_DATASOURCE_PASSWORD
-export SPRING_DATASOURCE_PASSWORD
-export SPRING_DATASOURCE_URL='jdbc:mysql://127.0.0.1:3306/vaygo'
-export REDIS_HOST=127.0.0.1 REDIS_PORT=6379 REDIS_PASSWORD=''
-export SPRING_DATA_REDIS_SSL_ENABLED=false
-export JWT_SECRET="$(openssl rand -base64 64 | tr -d '\n')"
-export FRONTEND_URL=http://localhost:5173
-export WEATHER_BASE_URL=https://api.openweathermap.org/data/2.5
-export WEATHER_API_KEY="${WEATHER_API_KEY:-}"
-export BREVO_USERNAME="${BREVO_USERNAME:-}" BREVO_PASSWORD="${BREVO_PASSWORD:-}"
-export BREVO_EMAIL="${BREVO_EMAIL:-}"
-./mvnw spring-boot:run
-```
-
-The API listens on port 8080. Set the frontend's `VITE_BASE_URL` to `http://localhost:8080`. Keep the same Base64 JWT secret across restarts to preserve sessions. The example generates a new one each time it runs. Set a valid weather key and Brevo SMTP credentials with a verified sender for live weather and email workflows. Keep secrets outside version control. The TLS override above is for local plaintext Redis only.
+Follow [steps 1 and 2 of the local setup guide](../README.md#run-locally) to start PostgreSQL, Redis and the Spring Boot API. Step 3 starts the React frontend. The API runs on port 8080.
 
 ## Try the API
 
