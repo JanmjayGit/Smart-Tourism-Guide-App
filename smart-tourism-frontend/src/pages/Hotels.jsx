@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useEffectEvent, useMemo } from 'react';
 import { Search, MapPin, SlidersHorizontal, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -42,10 +42,6 @@ export default function Hotels() {
     const debouncedMaxPrice = useDebounce(maxPrice, 400);
     const debouncedRating = useDebounce(minRating, 400);
 
-    useEffect(() => {
-        fetchHotels();
-    }, [debouncedSearch, debouncedMinPrice, debouncedMaxPrice, debouncedRating]);
-
     const hotels = useMemo(() => {
         if (selectedType === 'ALL') return rawHotels;
 
@@ -84,6 +80,11 @@ export default function Hotels() {
             setLoading(false);
         }
     };
+
+    const onLoad = useEffectEvent(fetchHotels);
+    useEffect(() => {
+        onLoad();
+    }, [debouncedSearch, debouncedMinPrice, debouncedMaxPrice, debouncedRating]);
 
     const handleSearch = (e) => {
         e.preventDefault();

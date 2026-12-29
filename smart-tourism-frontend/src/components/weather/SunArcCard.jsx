@@ -1,5 +1,11 @@
+import { useSyncExternalStore } from 'react';
+
+// Sample the clock when the card renders, without adding a timer.
+const subscribe = () => () => {};
+const currentSecond = () => Math.floor(Date.now() / 1000);
+
 function SunArc({ sunrise, sunset }) {
-    const now = Date.now() / 1000;
+    const now = useSyncExternalStore(subscribe, currentSecond);
     const total = sunrise && sunset ? (sunset + 86400 - sunrise) % 86400 : 1;
     const elapsed = sunrise ? Math.max(0, Math.min(1, (now - sunrise) / total)) : 0.4;
     const angle = elapsed * 180;

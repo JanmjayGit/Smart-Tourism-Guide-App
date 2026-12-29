@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { Hotel, Loader2, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
@@ -24,7 +24,7 @@ export default function AdminHotelsPage() {
     const [roomsLoading, setRoomsLoading] = useState(false);
 
     const token = localStorage.getItem('token');
-    const headers = { Authorization: `Bearer ${token}` };
+    const headers = useMemo(() => ({ Authorization: `Bearer ${token}` }), [token]);
 
     const normalizeRoom = (room) => {
         let amenities = [];
@@ -59,7 +59,7 @@ export default function AdminHotelsPage() {
         } finally {
             setLoading(false);
         }
-    }, []);
+    }, [headers]);
 
     useEffect(() => { fetchData(); }, [fetchData]);
 

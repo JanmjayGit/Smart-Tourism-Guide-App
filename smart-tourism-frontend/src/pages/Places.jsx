@@ -7,14 +7,14 @@ import MapView from '@/components/map/MapView';
 
 const HOTEL_CATS = new Set(['HOTEL', 'RESORT', 'HOSTEL']);
 
+const placesParams = { size: 100 };
+
 export default function Places() {
     const [searchQuery, setSearchQuery] = useState('');
     const [activeCategory, setActiveCategory] = useState(null);
     const [debouncedQuery, setDebouncedQuery] = useState(searchQuery);
 
-    const { places: allPlaces, loading, error, toggleFavorite } = usePlaces({
-        size: 100,
-    });
+    const { places: allPlaces, loading, error, toggleFavorite } = usePlaces(placesParams);
 
 
     // debounce search

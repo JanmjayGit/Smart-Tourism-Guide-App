@@ -1,11 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import axios from 'axios';
 import apiEndpoints from '@/util/apiEndpoints';
 
-export default function FavoriteButton({ placeId, initialIsFavorite = false, size = 'default' }) {
+export default function FavoriteButton({ placeId, initialIsFavorite = false }) {
     const [isFavorite, setIsFavorite] = useState(initialIsFavorite);
     const [isLoading, setIsLoading] = useState(false);
 

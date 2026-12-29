@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useEffectEvent, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import {
     ArrowLeft,
@@ -174,6 +174,11 @@ export default function EventDetails() {
     };
 
     /* Fetch Event */
+    const loadNearby = useEffectEvent(({ latitude, longitude }) => {
+        fetchNearbyPlaces(latitude, longitude);
+        fetchNearbyHotels(latitude, longitude);
+    });
+
     useEffect(() => {
         const fetchEvent = async () => {
             try {
@@ -182,8 +187,7 @@ export default function EventDetails() {
                 setEvent(eventData);
 
                 if (eventData?.latitude && eventData?.longitude) {
-                    fetchNearbyPlaces(eventData.latitude, eventData.longitude);
-                    fetchNearbyHotels(eventData.latitude, eventData.longitude);
+                    loadNearby(eventData);
                 }
             } catch {
                 setError("Failed to load event");

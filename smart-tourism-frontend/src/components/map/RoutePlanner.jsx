@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 
 import { Autocomplete } from '@react-google-maps/api';
-import { useState } from 'react';
+
 
 /** Strip Google's HTML tags */
 const stripHtml = (html) => html?.replace(/<[^>]*>/g, '') ?? '';
@@ -64,7 +64,9 @@ export default function RoutePlanner({
     navigating,
     currentStepIndex,
     originAutocomplete,
+    onOriginLoad,
     destinationAutocomplete,
+    onDestinationLoad,
     onOriginChange,
     onDestinationChange,
     onTravelModeChange,
@@ -135,7 +137,7 @@ export default function RoutePlanner({
                     </div>
                     {isLoaded ? (
                         <Autocomplete
-                            onLoad={(ac) => (originAutocomplete.current = ac)}
+                            onLoad={onOriginLoad}
                             onPlaceChanged={() => {
                                 const place = originAutocomplete.current?.getPlace();
                                 if (place?.formatted_address) onOriginChange(place.formatted_address);
@@ -183,7 +185,7 @@ export default function RoutePlanner({
                     </div>
                     {isLoaded ? (
                         <Autocomplete
-                            onLoad={(ac) => (destinationAutocomplete.current = ac)}
+                            onLoad={onDestinationLoad}
                             onPlaceChanged={() => {
                                 const place = destinationAutocomplete.current?.getPlace();
                                 if (place?.formatted_address) onDestinationChange(place.formatted_address);

@@ -163,7 +163,7 @@ export const useWeather = ({ city = null, lat = null, lon = null } = {}) => {
                 const owmCur = await axios.get(`${OWM_BASE}/weather`, { params: owmParams });
                 const { coord, sys } = owmCur.data;
                 await fetchExtras(coord?.lat ?? lat2, coord?.lon ?? lon2, sys);
-            } catch (extrasErr) {
+            } catch {
                 //Extras failed
             }
 

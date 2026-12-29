@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import axios from 'axios';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
@@ -54,7 +54,7 @@ function CardSkeleton() {
 export default function MyContributions() {
     const navigate = useNavigate();
     const token = localStorage.getItem('token');
-    const headers = token ? { Authorization: `Bearer ${token}` } : {};
+    const headers = useMemo(() => (token ? { Authorization: `Bearer ${token}` } : {}), [token]);
 
     const [activeTab, setActiveTab] = useState('places');
     const [data, setData] = useState({ places: [], events: [], hotels: [] });
@@ -77,7 +77,7 @@ export default function MyContributions() {
         } finally {
             setLoading(false);
         }
-    }, [token]);
+    }, [headers, token]);
 
     useEffect(() => { fetchTab(activeTab); }, [activeTab, fetchTab]);
 

@@ -21,14 +21,14 @@ export default function HotelReviews({ hotelId }) {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        if (!hotelId) { setLoading(false); return; }
+        if (!hotelId) return;
         axios.get(apiEndpoints.HOTEL_REVIEWS(hotelId))
             .then(res => setReviews(res.data?.content || res.data || []))
             .catch(() => setReviews([]))
             .finally(() => setLoading(false));
     }, [hotelId]);
 
-    if (!loading && reviews.length === 0) return null;
+    if (!hotelId || !loading && reviews.length === 0) return null;
 
     return (
         <section className="pb-5 border-t border-gray-100 pt-7">

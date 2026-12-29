@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import { Calendar, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -13,10 +13,13 @@ const fmtDate = (d) =>
     });
 
 export default function FeaturedBanner({ event }) {
+    return event ? <Banner key={event.id} event={event} /> : null;
+}
+
+function Banner({ event }) {
     const navigate = useNavigate();
     const [currentImage, setCurrentImage] = useState(0);
 
-    if (!event) return null;
 
     const images = [
         ...(Array.isArray(event.imageUrls) ? event.imageUrls : []),
@@ -26,9 +29,6 @@ export default function FeaturedBanner({ event }) {
     const uniqueImages = [...new Set(images)];
     const bannerImages = uniqueImages.length ? uniqueImages : ['/placeholder-event.jpg'];
 
-    useEffect(() => {
-        setCurrentImage(0);
-    }, [event?.id]);
 
     useEffect(() => {
         if (bannerImages.length <= 1) return;
@@ -43,7 +43,7 @@ export default function FeaturedBanner({ event }) {
 
 
     return (
-        <motion.div
+        <Motion.div
             className="group relative mb-8 h-[260px] cursor-pointer overflow-hidden rounded-2xl shadow-lg md:h-[300px]"
             onClick={() => navigate(`/events/${event.id}`)}
             initial={{ opacity: 0, y: 18 }}
@@ -51,7 +51,7 @@ export default function FeaturedBanner({ event }) {
             transition={{ duration: 0.45, ease: 'easeOut' }}
         >
             <AnimatePresence mode="wait">
-                <motion.img
+                <Motion.img
                     key={bannerImages[currentImage]}
                     src={bannerImages[currentImage]}
                     alt={event.name}
@@ -112,7 +112,7 @@ export default function FeaturedBanner({ event }) {
                     View Event
                 </Button>
             </div>
-        </motion.div>
+        </Motion.div>
     );
 }
 

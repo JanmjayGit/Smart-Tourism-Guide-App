@@ -1,5 +1,3 @@
-import { aqiLabel } from '@/hooks/useWeather';
-
 export default function AirQualityCard({ aqi, windSpeed }) {
     const level = aqi?.aqi ?? 3;
     const pm25Display = aqi?.pm25 ? `${aqi.pm25} µg/m³` : '—';

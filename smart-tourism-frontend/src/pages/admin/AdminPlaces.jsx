@@ -112,12 +112,12 @@ export default function AdminPlaces() {
     const openEdit = async (p) => {
         setDialogMode('edit');
         setDialogOpen(true);
-        const placeholderPhotos = p.imageUrls || (p.imageUrl ? [p.imageUrl] : []);
+        const placeholderPhotos = p.imageUrls?.length ? p.imageUrls : p.photos?.length ? p.photos : (p.imageUrl ? [p.imageUrl] : []);
         setForm({
             id: p.id, name: p.name || '', description: p.description || '',
             category: p.category || '', city: p.city || '', state: p.state || '',
-            address: p.address || '', latitude: p.latitude || '', longitude: p.longitude || '',
-            photos: placeholderPhotos, openingHours: p.openingHours || '', entryFee: p.entryFee || '',
+            address: p.address || '', latitude: p.latitude ?? '', longitude: p.longitude ?? '',
+            photos: placeholderPhotos, openingHours: p.openingHours || '', entryFee: p.entryFee ?? '',
         });
 
         try {
@@ -126,9 +126,10 @@ export default function AdminPlaces() {
             const photos = full.imageUrls?.length ? full.imageUrls
                 : full.photos?.length ? full.photos
                     : (full.imageUrl ? [full.imageUrl] : []);
-            setForm(prev => ({ ...prev, photos }));
+            setForm(prev => prev.id === p.id && prev.photos === placeholderPhotos
+                ? { ...prev, photos } : prev);
         } catch {
-
+            toast.error('Could not load all photos. Check the photos before saving.');
         }
     };
 
@@ -136,7 +137,7 @@ export default function AdminPlaces() {
         if (!form.name || !form.category) { toast.error('Name and category are required'); return; }
         try {
             setSaving(true);
-            const payload = { ...form, latitude: form.latitude ? parseFloat(form.latitude) : null, longitude: form.longitude ? parseFloat(form.longitude) : null, entryFee: form.entryFee ? parseFloat(form.entryFee) : null, imageUrl: form.photos[0] || null, imageUrls: form.photos };
+            const payload = { ...form, latitude: form.latitude !== '' ? parseFloat(form.latitude) : null, longitude: form.longitude !== '' ? parseFloat(form.longitude) : null, entryFee: form.entryFee !== '' ? parseFloat(form.entryFee) : null, imageUrl: form.photos[0] || null, imageUrls: form.photos };
             delete payload.id;
             if (dialogMode === 'create') {
                 await axios.post(apiEndpoints.ADMIN_CREATE_PLACE, payload, { headers: getHeaders() });

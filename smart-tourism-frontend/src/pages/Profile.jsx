@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '@/context/AuthContext';
 import apiEndpoints from '@/util/apiEndpoints';
@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { toast } from 'sonner';
-import { Mail, Shield, Calendar, Edit2, Check, X, Settings } from 'lucide-react';
+import { Mail, Shield, Calendar, Edit2, Check, X } from 'lucide-react';
 import MyContributions from '@/pages/MyContributions';
 
 
@@ -31,7 +31,7 @@ function RoleBadge({ role }) {
 
 //  Main page 
 export default function Profile() {
-    const { user: authUser, updateUser } = useAuth();
+    const { updateUser } = useAuth();
     const token = localStorage.getItem('token');
 
     const [profile, setProfile] = useState(null);
@@ -43,7 +43,13 @@ export default function Profile() {
 
 
 
-    // Fetch profile 
+    const { hash } = useLocation();
+    useEffect(() => {
+        if (!loading && hash === '#contributions') {
+            document.getElementById('contributions')?.scrollIntoView({ block: 'start' });
+        }
+    }, [loading, hash]);
+
     useEffect(() => {
         const fetchProfile = async () => {
             try {
@@ -309,7 +315,7 @@ export default function Profile() {
             </div>
 
             {/* Row 2: My Contributions */}
-            <Card className="border border-gray-200 shadow-sm">
+            <Card id="contributions" className="scroll-mt-24 border border-gray-200 shadow-sm">
                 <CardHeader className="pb-3">
                     <CardTitle className="text-xl font-semibold text-gray-700">My Contributions</CardTitle>
                     <p className="text-xs text-gray-400 mt-0.5">

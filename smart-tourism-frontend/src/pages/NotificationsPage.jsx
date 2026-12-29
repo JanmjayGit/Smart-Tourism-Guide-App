@@ -218,7 +218,7 @@ export default function NotificationsPage() {
 
                 ) : (
                     <div className="space-y-2">
-                        {filtered.map((notif, idx) => {
+                        {filtered.map((notif) => {
                             const cfg = getCfg(notif.type);
                             const { Icon } = cfg;
                             const isRead = notif.read || notif.isRead;

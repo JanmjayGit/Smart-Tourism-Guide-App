@@ -1,56 +1,8 @@
 import { Calendar, Users, Star, Loader2, ImageIcon, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { toast } from 'sonner';
 
 const TODAY = new Date().toISOString().split('T')[0];
-
-function loadRazorpay() {
-    return new Promise((resolve) => {
-        if (window.Razorpay) {
-            resolve(true);
-            return;
-        }
-        const script = document.createElement('script');
-        script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-        script.onload = () => resolve(true);
-        script.onerror = () => resolve(false);
-        document.body.appendChild(script);
-    });
-}
-
-async function openRazorpay({ booking, hotel, total, onSuccess }) {
-    const loaded = await loadRazorpay();
-    if (!loaded) {
-        toast.error('Payment gateway failed to load. Please try again.');
-        return;
-    }
-
-    const key = import.meta.env.VITE_RAZORPAY_KEY_ID;
-    if (!key) {
-        await onSuccess?.();
-        return;
-    }
-
-    const options = {
-        key,
-        amount: Math.round(total * 100),
-        currency: 'INR',
-        name: 'VayGo Travels',
-        description: `Stay at ${hotel.name}`,
-        prefill: {},
-        theme: { color: '#0d9488' },
-        handler: async () => {
-            await onSuccess?.();
-        },
-        modal: {
-            ondismiss: () => toast.info('Payment cancelled. Booking remains pending.'),
-        },
-    };
-
-    const rzp = new window.Razorpay(options);
-    rzp.open();
-}
 
 export default function BookingCard({
     hotel,
@@ -245,5 +197,3 @@ export default function BookingCard({
         </div>
     );
 }
-
-export { openRazorpay };

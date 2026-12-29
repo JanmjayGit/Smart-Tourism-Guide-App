@@ -1,8 +1,8 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import axios from 'axios';
 import apiEndpoints from '@/util/apiEndpoints';
 
-const AuthContext = createContext(null);
+import { AuthContext } from './AuthContext';
 
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
@@ -11,20 +11,25 @@ export const AuthProvider = ({ children }) => {
 
     // Check if user is logged in on mount
     useEffect(() => {
-        const token = localStorage.getItem('token');
-        const savedUser = localStorage.getItem('user');
+        let mounted = true;
+        queueMicrotask(() => {
+            if (!mounted) return;
+            const token = localStorage.getItem('token');
+            const savedUser = localStorage.getItem('user');
 
-        if (token && savedUser) {
-            try {
-                setUser(JSON.parse(savedUser));
-                setIsAuthenticated(true);
-            } catch (error) {
-                console.error('Error parsing saved user:', error);
-                localStorage.removeItem('token');
-                localStorage.removeItem('user');
+            if (token && savedUser) {
+                try {
+                    setUser(JSON.parse(savedUser));
+                    setIsAuthenticated(true);
+                } catch (error) {
+                    console.error('Error parsing saved user:', error);
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('user');
+                }
             }
-        }
-        setLoading(false);
+            setLoading(false);
+        });
+        return () => { mounted = false; };
     }, []);
 
     // Login function
@@ -105,13 +110,4 @@ export const AuthProvider = ({ children }) => {
     };
 
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-};
-
-// Custom hook to use auth context
-export const useAuth = () => {
-    const context = useContext(AuthContext);
-    if (!context) {
-        throw new Error('useAuth must be used within AuthProvider');
-    }
-    return context;
 };

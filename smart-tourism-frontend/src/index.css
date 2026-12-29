@@ -384,7 +384,6 @@
       0 24px 48px rgba(44, 51, 51, 0.08);
   }
 }
-
 /* Add to your global CSS */
 @supports (backdrop-filter: blur(40px)) {
   .glass-effect {

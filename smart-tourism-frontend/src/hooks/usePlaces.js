@@ -3,12 +3,15 @@ import axios from 'axios';
 import apiEndpoints from '@/util/apiEndpoints';
 import { toast } from 'sonner';
 
-export const usePlaces = (params = {}) => {
+const emptyParams = {};
+
+export const usePlaces = (params = emptyParams) => {
     const [places, setPlaces] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
     useEffect(() => {
+        const controller = new AbortController();
         const fetchPlaces = async () => {
             try {
                 setLoading(true);
@@ -16,21 +19,24 @@ export const usePlaces = (params = {}) => {
                 const token = localStorage.getItem('token');
                 const response = await axios.get(apiEndpoints.GET_PLACES, {
                     params,
+                    signal: controller.signal,
                     headers: token ? { Authorization: `Bearer ${token}` } : {}
                 });
                 // Extract content array from paginated response
                 const placesData = response.data?.content || response.data || [];
                 setPlaces(placesData);
             } catch (err) {
+                if (controller.signal.aborted) return;
                 setError(err.response?.data?.message || 'Failed to fetch places');
                 setPlaces([]); // Set empty array on error
             } finally {
-                setLoading(false);
+                if (!controller.signal.aborted) setLoading(false);
             }
         };
 
         fetchPlaces();
-    }, [JSON.stringify(params)]);
+        return () => controller.abort();
+    }, [params]);
 
     const toggleFavorite = async (placeId, isFavorite) => {
         try {
@@ -48,7 +54,7 @@ export const usePlaces = (params = {}) => {
                 toast.success('Added to favorites!');
             }
             // Update local state optimistically
-            setPlaces(places.map(place =>
+            setPlaces(current => current.map(place =>
                 place.id === placeId
                     ? { ...place, isFavorite: !isFavorite }
                     : place
@@ -58,7 +64,7 @@ export const usePlaces = (params = {}) => {
             if (status === 409) {
                 // Already favorited on server — sync UI to reflect that
                 toast('Already saved to favorites');
-                setPlaces(places.map(place =>
+                setPlaces(current => current.map(place =>
                     place.id === placeId ? { ...place, isFavorite: true } : place
                 ));
             } else {

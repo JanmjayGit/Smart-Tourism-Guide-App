@@ -19,6 +19,7 @@ const apiEndpoints = {
     SEARCH_EVENTS: `${BASE_URL}/api/events`,
     GET_EVENT_BY_ID: (id) => `${BASE_URL}/api/events/${id}`,
     UPCOMING_EVENTS: `${BASE_URL}/api/events/upcoming`,
+    PAST_EVENTS: `${BASE_URL}/api/events/past`,
     CURRENT_EVENTS: `${BASE_URL}/api/events/current`,
     EVENTS_BY_CITY: (city) => `${BASE_URL}/api/events/city/${city}`,
     EVENTS_BY_CATEGORY: (category) => `${BASE_URL}/api/events/category/${category}`,

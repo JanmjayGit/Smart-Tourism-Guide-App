@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useEffectEvent } from 'react';
 import { Heart, MapPin, Star, Trash2 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -13,10 +13,6 @@ export default function Favorites() {
     const [favorites, setFavorites] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-
-    useEffect(() => {
-        fetchFavorites();
-    }, []);
 
     const fetchFavorites = async () => {
         try {
@@ -43,6 +39,11 @@ export default function Favorites() {
         }
     };
 
+    const onLoad = useEffectEvent(fetchFavorites);
+    useEffect(() => {
+        onLoad();
+    }, []);
+
     const handleRemoveFavorite = async (placeId) => {
         const token = localStorage.getItem('token');
         if (!token) return;
@@ -54,7 +55,7 @@ export default function Favorites() {
 
             setFavorites(favorites.filter(fav => fav.placeId !== placeId));
             toast.success('Removed from favorites');
-        } catch (error) {
+        } catch {
             toast.error('Failed to remove favorite');
         }
     };

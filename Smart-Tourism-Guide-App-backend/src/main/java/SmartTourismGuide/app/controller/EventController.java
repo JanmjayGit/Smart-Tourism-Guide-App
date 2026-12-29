@@ -70,6 +70,19 @@ public class EventController {
         return ResponseEntity.ok(events);
     }
 
+    @GetMapping("/past")
+    public ResponseEntity<Page<EventSummaryDto>> getPastEvents(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+
+        log.info("Fetching past events");
+
+        Pageable pageable = PageRequest.of(page, size);
+        Page<EventSummaryDto> events = eventService.getPastEvents(pageable);
+
+        return ResponseEntity.ok(events);
+    }
+
     @GetMapping("/current")
     public ResponseEntity<Page<EventSummaryDto>> getCurrentEvents(
             @RequestParam(defaultValue = "0") int page,

@@ -12,7 +12,6 @@ export default function PlaceCard({ place, onToggleFavorite }) {
 
     const images = place.images?.length ? place.images : [place.imageUrl || FALLBACK_IMAGE];
 
-
     const rating = place.averageRating || place.rating || place.avgRating || 0;
     const reviewCount =
         place.reviewCount ??
@@ -23,10 +22,8 @@ export default function PlaceCard({ place, onToggleFavorite }) {
         place.popularity ??
         0;
 
-
     const safe = (val) => (val && val !== 'undefined' && val !== 'null' ? val : null);
     const location = safe(place.location) || safe(place.city) || safe(place.address);
-    const description = safe(place.description) || safe(place.about) || safe(place.summary);
 
     const handleFavorite = async (e) => {
         e.stopPropagation();
@@ -170,7 +167,6 @@ export default function PlaceCard({ place, onToggleFavorite }) {
                     )}
                 </div>
             </div>
-
 
         </div>
     );

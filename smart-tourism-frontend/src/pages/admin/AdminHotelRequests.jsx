@@ -100,21 +100,22 @@ export default function AdminHotelRequests() {
     const [hotels, setHotels] = useState([]);
     const [loading, setLoading] = useState(true);
 
-    useEffect(() => { fetchUnverified(); }, []);
-
-    const fetchUnverified = async () => {
-        try {
-            setLoading(true);
-            const res = await axios.get(apiEndpoints.ADMIN_UNVERIFIED_HOTELS, {
-                headers: { Authorization: `Bearer ${token}` }
-            });
-            setHotels(res.data || []);
-        } catch (err) {
-            toast.error('Failed to load hotel requests');
-        } finally {
-            setLoading(false);
-        }
-    };
+    useEffect(() => {
+        const fetchUnverified = async () => {
+            try {
+                setLoading(true);
+                const res = await axios.get(apiEndpoints.ADMIN_UNVERIFIED_HOTELS, {
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+                setHotels(res.data || []);
+            } catch {
+                toast.error('Failed to load hotel requests');
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchUnverified();
+    }, [token]);
 
     const handleApprove = async (id) => {
         await axios.patch(apiEndpoints.ADMIN_VERIFY_HOTEL(id), {}, {

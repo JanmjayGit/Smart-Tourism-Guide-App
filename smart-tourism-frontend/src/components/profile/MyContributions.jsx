@@ -91,11 +91,11 @@ export default function MyContributions() {
     const token = localStorage.getItem('token');
     const [activeTab, setActiveTab] = useState('places');
     const [contributions, setContributions] = useState({ places: [], events: [], hotels: [] });
-    const [loading, setLoading] = useState(true);
+    const [loadedToken, setLoadedToken] = useState(undefined);
+    const loading = loadedToken !== token;
 
     useEffect(() => {
         const headers = { Authorization: `Bearer ${token}` };
-        setLoading(true);
 
         Promise.allSettled([
             // Try dedicated contributions endpoint first
@@ -132,7 +132,7 @@ export default function MyContributions() {
                         (hotelsRes.value?.data?.content || []),
                 });
             }
-        }).finally(() => setLoading(false));
+        }).finally(() => setLoadedToken(token));
     }, [token]);
 
     const handleDelete = async (id) => {

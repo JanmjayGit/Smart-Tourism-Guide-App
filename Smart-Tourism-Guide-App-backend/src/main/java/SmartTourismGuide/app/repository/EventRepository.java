@@ -27,8 +27,13 @@ public interface EventRepository extends JpaRepository<Event, Long> {
         Page<Event> findUpcomingEvents(@Param("today") LocalDate today, Pageable pageable);
 
         @Query("SELECT e FROM Event e WHERE e.deleted = false AND e.verified = true " +
-                        "AND e.eventDate = :today ORDER BY e.eventTime ASC")
+                        "AND e.eventDate <= :today AND COALESCE(e.endDate, e.eventDate) >= :today ORDER BY e.eventTime ASC")
         Page<Event> findCurrentEvents(@Param("today") LocalDate today, Pageable pageable);
+
+        @Query("SELECT e FROM Event e WHERE e.deleted = false AND e.verified = true " +
+                        "AND COALESCE(e.endDate, e.eventDate) < :today " +
+                        "ORDER BY COALESCE(e.endDate, e.eventDate) DESC, e.id DESC")
+        Page<Event> findPastEvents(@Param("today") LocalDate today, Pageable pageable);
 
         @Query("SELECT e FROM Event e WHERE e.deleted = false AND e.verified = true " +
                         "AND e.eventDate BETWEEN :startDate AND :endDate " +
@@ -70,11 +75,11 @@ public interface EventRepository extends JpaRepository<Event, Long> {
                         @Param("today") LocalDate today);
 
         @Query("SELECT e FROM Event e WHERE e.deleted = false AND e.verified = true " +
-                        "AND (:city IS NULL OR LOWER(e.city) = LOWER(:city)) " +
-                        "AND (:category IS NULL OR e.category = :category) " +
-                        "AND (:startDate IS NULL OR e.eventDate >= :startDate) " +
-                        "AND (:endDate IS NULL OR e.eventDate <= :endDate) " +
-                        "ORDER BY e.eventDate ASC")
+                "AND (:city IS NULL OR LOWER(e.city) = LOWER(CAST(:city AS string))) " +
+                "AND (:category IS NULL OR e.category = :category) " +
+                "AND (CAST(:startDate AS date) IS NULL OR e.eventDate >= :startDate) " +
+                "AND (CAST(:endDate AS date) IS NULL OR e.eventDate <= :endDate) " +
+                "ORDER BY e.eventDate ASC")
         Page<Event> searchEvents(
                         @Param("city") String city,
                         @Param("category") EventCategory category,

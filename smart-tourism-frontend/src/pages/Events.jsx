@@ -39,45 +39,77 @@ const TIMEFRAMES = [
     { value: 'past', label: 'Past' },
 ];
 
+async function fetchEventPage(endpoint, page, signal) {
+    const size = 30;
+    try {
+        return await axios.get(endpoint, { params: { page, size }, signal });
+    } catch (error) {
+        // Older servers route /past to /{id}. Only fall back for a missing route.
+        const { status, data } = error.response ?? {};
+        const idMismatch = data?.message?.includes("parameter 'id'") && data.message.includes('"past"');
+        if (endpoint !== apiEndpoints.PAST_EVENTS || (status !== 404 && !idMismatch)) throw error;
+    }
+
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    const endDate = [yesterday.getFullYear(), yesterday.getMonth() + 1, yesterday.getDate()]
+        .map(value => String(value).padStart(2, '0')).join('-');
+    const getRange = index => axios.get(apiEndpoints.EVENTS_BY_DATE_RANGE, {
+        params: { startDate: '0001-01-01', endDate, page: index, size },
+        signal,
+    });
+
+    // Date-range results are oldest first. Read pages and their rows backwards.
+    const first = await getRange(0);
+    const index = Math.max(0, first.data.totalPages - 1 - page);
+    const { data } = index === 0 ? first : await getRange(index);
+    return { data: { content: [...data.content].reverse(), last: index === 0 } };
+}
+
 export default function Events() {
-    const [activeTab, setActiveTab] = useState('upcoming');
+    const [request, setRequest] = useState({ activeTab: 'upcoming', page: 0 });
+    const { activeTab, page } = request;
     const [selectedCategory, setSelectedCategory] = useState('ALL');
     const [searchQuery, setSearchQuery] = useState('');
     const [events, setEvents] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
-    useEffect(() => {
-        fetchEvents();
-    }, [activeTab]);
+    const [hasMore, setHasMore] = useState(false);
 
-    const fetchEvents = async () => {
-        try {
-            setLoading(true);
-            setError(null);
-
-            let endpoint = apiEndpoints.UPCOMING_EVENTS;
-            const params = { page: 0, size: 30 };
-
-            if (activeTab === 'ongoing') endpoint = apiEndpoints.CURRENT_EVENTS;
-
-            if (activeTab === 'past') {
-                endpoint = apiEndpoints.SEARCH_EVENTS;
-                const past = new Date();
-                past.setMonth(past.getMonth() - 3);
-                params.endDate = new Date().toISOString().split('T')[0];
-                params.startDate = past.toISOString().split('T')[0];
-            }
-
-            const res = await axios.get(endpoint, { params });
-            setEvents(res.data?.content || res.data || []);
-        } catch (err) {
-            setError(err.response?.data?.message || 'Failed to fetch events');
-            setEvents([]);
-        } finally {
-            setLoading(false);
-        }
+    const loadEvents = (tab, nextPage) => {
+        setLoading(true);
+        setError(null);
+        if (nextPage === 0) setEvents([]);
+        setRequest({ activeTab: tab, page: nextPage });
     };
+
+    useEffect(() => {
+        const controller = new AbortController();
+        const endpoint = {
+            upcoming: apiEndpoints.UPCOMING_EVENTS,
+            ongoing: apiEndpoints.CURRENT_EVENTS,
+            past: apiEndpoints.PAST_EVENTS,
+        }[request.activeTab];
+
+        fetchEventPage(endpoint, request.page, controller.signal)
+            .then(({ data }) => {
+                if (controller.signal.aborted) return;
+                const results = data.content ?? data;
+                setEvents(previous => request.page === 0 ? results : [...previous, ...results]);
+                setHasMore(data.last === false);
+            })
+            .catch(err => {
+                if (!controller.signal.aborted) {
+                    setError(err.response?.data?.message || 'Failed to fetch events');
+                }
+            })
+            .finally(() => {
+                if (!controller.signal.aborted) setLoading(false);
+            });
+
+        return () => controller.abort();
+    }, [request]);
 
     const filteredEvents = events.filter((event) => {
         const matchesCategory =
@@ -110,7 +142,7 @@ export default function Events() {
                         <h2 className="text-2xl font-bold text-[#1a2b38]">Featured Events</h2>
                     </div>
 
-                    {loading ? (
+                    {loading && page === 0 ? (
                         <Skeleton className="h-[260px] w-full rounded-2xl" />
                     ) : error ? null : featured ? (
                         <FeaturedBanner event={featured} />
@@ -135,7 +167,7 @@ export default function Events() {
                                 {TIMEFRAMES.map((t) => (
                                     <button
                                         key={t.value}
-                                        onClick={() => setActiveTab(t.value)}
+                                        onClick={() => loadEvents(t.value, 0)}
                                         className={`rounded-full px-4 py-2 text-sm font-semibold transition-all ${activeTab === t.value
                                             ? 'bg-slate-900 text-white shadow-sm'
                                             : 'text-slate-600 hover:text-slate-900'
@@ -183,11 +215,11 @@ export default function Events() {
                     <div className="mb-5 flex items-center justify-between">
                         <h2 className="text-2xl font-bold text-[#1a2b38]">All Events</h2>
                         {!loading && !error && (
-                            <p className="text-sm text-gray-500">{gridEvents.length} events</p>
+                            <p className="text-sm text-gray-500">{filteredEvents.length} events</p>
                         )}
                     </div>
 
-                    {loading ? (
+                    {loading && page === 0 ? (
                         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
                             {[1, 2, 3, 4, 5, 6].map((i) => (
                                 <div key={i} className="space-y-3">
@@ -204,7 +236,7 @@ export default function Events() {
                                 Failed to load events
                             </h3>
                             <p className="mb-6 text-gray-500">{error}</p>
-                            <Button onClick={fetchEvents} className="bg-teal-600 text-white hover:bg-teal-700">
+                            <Button onClick={() => loadEvents(activeTab, page)} className="bg-teal-600 text-white hover:bg-teal-700">
                                 Try Again
                             </Button>
                         </div>
@@ -213,7 +245,7 @@ export default function Events() {
                             <Calendar className="mx-auto mb-4 h-14 w-14 text-gray-300" />
                             <h3 className="text-lg font-semibold text-gray-600">No events found</h3>
                             <p className="mt-1 text-gray-500">
-                                Try another search or category.
+                                {hasMore ? 'Load more events to search further.' : 'Try another search or category.'}
                             </p>
                         </div>
                     ) : (
@@ -221,6 +253,13 @@ export default function Events() {
                             {gridEvents.map((event) => (
                                 <EventCard key={event.id} event={event} />
                             ))}
+                        </div>
+                    )}
+                    {hasMore && !error && (!loading || page > 0) && (
+                        <div className="mt-6 text-center">
+                            <Button disabled={loading} onClick={() => loadEvents(activeTab, page + 1)}>
+                                {loading ? 'Loading…' : 'Load more events'}
+                            </Button>
                         </div>
                     )}
                 </div>

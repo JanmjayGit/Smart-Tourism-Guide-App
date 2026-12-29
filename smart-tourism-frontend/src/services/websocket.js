@@ -64,11 +64,11 @@ class WebSocketService {
 
     disconnect() {
         this.subscriptions.forEach((sub) => {
-            try { sub.unsubscribe(); } catch (e) { /* ignore */ }
+            try { sub.unsubscribe(); } catch { /* ignore */ }
         });
         this.subscriptions = [];
         if (this.client) {
-            try { this.client.deactivate(); } catch (e) { /* ignore */ }
+            try { this.client.deactivate(); } catch { /* ignore */ }
         }
         this.connected = false;
     }

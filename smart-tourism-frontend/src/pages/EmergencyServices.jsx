@@ -1,36 +1,31 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import {
-    Phone, MapPin, AlertTriangle, Hospital, Shield, Flame,
-    Droplet, Ambulance, AlertCircle, Search, Radio, Clock, Siren, Navigation
-} from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Skeleton } from '@/components/ui/skeleton';
-import { toast } from 'sonner';
 import axios from 'axios';
 import apiEndpoints from '@/util/apiEndpoints';
 import MapView from '@/components/map/MapView';
 
 const SERVICE_META = {
-    HOSPITAL: { Icon: Hospital, color: '#ef4444', bg: '#fef2f2', border: '#fecaca', label: 'Hospital' },
-    POLICE_STATION: { Icon: Shield, color: '#3b82f6', bg: '#eff6ff', border: '#bfdbfe', label: 'Police Station' },
-    FIRE_STATION: { Icon: Flame, color: '#f97316', bg: '#fff7ed', border: '#fed7aa', label: 'Fire Station' },
-    AMBULANCE: { Icon: Ambulance, color: '#10b981', bg: '#f0fdf4', border: '#a7f3d0', label: 'Ambulance' },
-    PHARMACY: { Icon: AlertCircle, color: '#8b5cf6', bg: '#f5f3ff', border: '#ddd6fe', label: 'Pharmacy' },
-    BLOOD_BANK: { Icon: Droplet, color: '#ec4899', bg: '#fdf2f8', border: '#fbcfe8', label: 'Blood Bank' },
-};
-
-const getMeta = (cat) => SERVICE_META[cat] || {
-    Icon: AlertCircle, color: '#6b7280', bg: '#f9fafb', border: '#e5e7eb', label: cat ?? 'Other'
+    HOSPITAL: 'Hospital',
+    POLICE_STATION: 'Police Station',
+    FIRE_STATION: 'Fire Station',
+    AMBULANCE: 'Ambulance',
+    PHARMACY: 'Pharmacy',
+    BLOOD_BANK: 'Blood Bank',
 };
 
 const QUICK_DIAL = [
-    { label: 'Police', number: '100', Icon: Shield, color: '#3b82f6' },
-    { label: 'Fire', number: '101', Icon: Flame, color: '#f97316' },
-    { label: 'Ambulance', number: '102', Icon: Ambulance, color: '#10b981' },
-    { label: 'Emergency', number: '112', Icon: Radio, color: '#ef4444' },
+    ['Police', '100', 'border-blue-200 bg-blue-50 text-blue-800'],
+    ['Fire', '101', 'border-orange-200 bg-orange-50 text-orange-800'],
+    ['Ambulance', '102', 'border-teal-200 bg-teal-50 text-teal-800'],
+    ['Emergency', '112', 'border-red-200 bg-red-50 text-red-800'],
 ];
 
+function coordinates(service) {
+    if (!service) return null;
+    const lat = parseFloat(service.latitude);
+    const lng = parseFloat(service.longitude);
+    return Number.isFinite(lat) && Number.isFinite(lng) ? { lat, lng } : null;
+}
 
 export default function EmergencyServices() {
     const navigate = useNavigate();
@@ -40,23 +35,23 @@ export default function EmergencyServices() {
     const [error, setError] = useState(null);
     const [search, setSearch] = useState('');
     const [activeFilter, setActiveFilter] = useState('ALL');
-    const [selectedService, setSelectedService] = useState(null);
+    const [selectedId, setSelectedId] = useState(null);
+    const [attempt, setAttempt] = useState(0);
 
-    useEffect(() => { fetchServices(); }, []);
-
-    const fetchServices = async () => {
-        try {
-            setLoading(true); setError(null);
-            const res = await axios.get(apiEndpoints.GET_ALL_EMERGENCY);
-            const data = res.data;
-            const list = Array.isArray(data) ? data : (data?.content || []);
-            setServices(list);
-            if (list.length > 0) setSelectedService(list[0]);
-        } catch (err) {
-            setError(err.response?.data?.message || 'Failed to load emergency services');
-            toast.error('Failed to load emergency services');
-        } finally { setLoading(false); }
-    };
+    useEffect(() => {
+        const controller = new AbortController();
+        axios.get(apiEndpoints.GET_ALL_EMERGENCY, { signal: controller.signal })
+            .then(({ data }) => {
+                if (!controller.signal.aborted) setServices(Array.isArray(data) ? data : data?.content ?? []);
+            })
+            .catch(() => {
+                if (!controller.signal.aborted) setError('Could not load emergency services.');
+            })
+            .finally(() => {
+                if (!controller.signal.aborted) setLoading(false);
+            });
+        return () => controller.abort();
+    }, [attempt]);
 
     const categories = ['ALL', ...new Set(services.map(s => s.category).filter(Boolean))];
 
@@ -69,20 +64,12 @@ export default function EmergencyServices() {
         return matchCat && matchSearch;
     });
 
-    const mapMarkers = filtered
-        .filter(s => s.latitude && s.longitude)
-        .map(s => ({
-            id: s.id,
-            latitude: parseFloat(s.latitude),
-            longitude: parseFloat(s.longitude),
-            name: getMeta(s.category).label,
-            type: 'EMERGENCY',
-            category: s.category,
-        }));
-
-    const mapCenter = selectedService?.latitude
-        ? { lat: parseFloat(selectedService.latitude), lng: parseFloat(selectedService.longitude) }
-        : { lat: 28.6139, lng: 77.2090 };
+    const mapMarkers = filtered.flatMap(service => {
+        const point = coordinates(service);
+        return point ? [{ id: service.id, latitude: point.lat, longitude: point.lng, name: service.name }] : [];
+    });
+    const selected = filtered.find(service => service.id === selectedId) ?? filtered[0];
+    const center = coordinates(selected) ?? coordinates(mapMarkers[0]);
 
     const handleNavigate = (service) => {
         navigate('/map', {
@@ -90,321 +77,92 @@ export default function EmergencyServices() {
                 destination: {
                     lat: parseFloat(service.latitude),
                     lng: parseFloat(service.longitude),
-                    location: service.name || getMeta(service.category).label,
+                    location: service.name || SERVICE_META[service.category],
                 }
             }
         });
     };
 
     return (
-        <div className="min-h-screen bg-gray-50" style={{ fontFamily: "'DM Sans', sans-serif" }}>
-
-            <style>{`
-                @import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap');
-                .em-card { transition: box-shadow 0.18s ease, transform 0.18s ease; }
-                .em-card:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,0.07); }
-                .em-card.selected { box-shadow: 0 0 0 2px #ef4444; }
-                .filter-pill { transition: all 0.15s ease; cursor: pointer; border: none; }
-                .qdial { transition: opacity 0.15s ease; text-decoration: none; }
-                .qdial:hover { opacity: 0.8; }
-                ::-webkit-scrollbar { width: 4px; }
-                ::-webkit-scrollbar-track { background: #f1f5f9; }
-                ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-            `}</style>
-
-            {/* Header */}
-            <div className="bg-white border-b border-gray-200">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-
-                        <div className="flex items-center gap-3">
-                            <div className="rounded-xl p-2.5 bg-red-50">
-                                <Siren className="w-6 h-6 text-red-500" />
-                            </div>
-                            <div>
-                                <h1 className="text-xl font-bold text-gray-900 leading-tight">Emergency Services</h1>
-                                <p className="text-xs text-gray-400 mt-0.5">Quick access to emergency contacts near you</p>
-                            </div>
-                        </div>
-
-                        {/* Quick-dial */}
-                        <div className="flex gap-2 flex-wrap">
-                            {QUICK_DIAL.map(({ label, number, Icon, color }) => (
-                                <a
-                                    key={number}
-                                    href={`tel:${number}`}
-                                    className="qdial flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold"
-                                    style={{
-                                        background: `${color}12`,
-                                        border: `1.5px solid ${color}35`,
-                                        color,
-                                    }}
-                                >
-                                    <Icon className="w-3.5 h-3.5" />
-                                    {label}
-                                    <span style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.78rem' }}>{number}</span>
-                                </a>
-                            ))}
-                        </div>
-                    </div>
+        <main className="min-h-screen bg-gradient-to-br from-[#f3f8fe] to-[#e2eefb] pb-6 text-slate-900">
+            <header className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6">
+                <div>
+                    <h1 className="text-2xl font-semibold tracking-tight">Emergency Services</h1>
+                    <p className="mt-1 text-sm text-slate-600">Quick access to emergency contacts near you</p>
                 </div>
+                <div className="grid grid-cols-2 gap-2 sm:flex">
+                    {QUICK_DIAL.map(([label, number, color]) => (
+                        <a key={number} href={`tel:${number}`} className={`rounded-full border px-3 py-2 text-center text-sm font-medium hover:underline ${color}`}>
+                            {label} {number}
+                        </a>
+                    ))}
+                </div>
+            </header>
+            <div className="bg-red-100/60 text-red-800">
+                <p className="mx-auto max-w-7xl px-4 py-3 text-sm sm:px-6">
+                    In an emergency? <a className="font-bold hover:underline" href="tel:112">Call 112</a> — India's universal emergency number, available 24/7.
+                </p>
             </div>
-
-            {/*  Alert banner  */}
-            <div className="bg-amber-50 border-b border-amber-100">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 text-amber-500 flex-shrink-0" />
-                    <p className="text-sm text-amber-800">
-                        <span className="font-semibold">In an emergency?</span>{' '}
-                        Call <span className="font-bold font-mono">112</span> — India's universal emergency number, available 24/7.
+            <div className="mx-auto mt-5 grid max-w-7xl gap-5 px-4 sm:px-6 lg:h-[max(560px,calc(100dvh-250px))] lg:grid-cols-2 lg:grid-rows-1">
+                <section aria-label="Service directory" className="flex min-h-0 min-w-0 flex-col gap-3 rounded-2xl border border-white bg-white/60 p-4 shadow-lg shadow-slate-900/10 sm:p-5">
+                    <input type="search" aria-label="Search services" placeholder="Search by name, city or address"
+                        value={search} onChange={e => setSearch(e.target.value)}
+                        className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm outline-blue-600 placeholder:text-slate-500" />
+                    <div className="flex flex-wrap gap-1.5">
+                        {categories.map(category => (
+                            <button key={category} aria-pressed={category === activeFilter} onClick={() => setActiveFilter(category)}
+                                className={`rounded-full border px-2.5 py-1.5 text-[13px] font-medium transition-colors ${category === activeFilter
+                                    ? 'border-blue-700 bg-blue-700 text-white' : 'border-slate-300 bg-white hover:border-blue-500'}`}>
+                                {category === 'ALL' ? 'All' : SERVICE_META[category] ?? category}
+                            </button>
+                        ))}
+                    </div>
+                    <p role="status" className="text-sm text-slate-600">
+                        {loading ? 'Loading services…' : error || `${filtered.length} ${filtered.length === 1 ? 'service' : 'services'}`}
                     </p>
-                </div>
-            </div>
-
-            {/*  Main layout  */}
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5">
-                <div className="flex gap-5" style={{ height: 'calc(100vh - 164px)', minHeight: 560 }}>
-
-                    {/* Left panel  */}
-                    <div className="flex flex-col gap-3" style={{ width: 370, minWidth: 300, flexShrink: 0 }}>
-
-                        {/* Search */}
-                        <div className="relative">
-                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                            <input
-                                value={search}
-                                onChange={e => setSearch(e.target.value)}
-                                placeholder="Search by name, city…"
-                                className="w-full bg-white border border-gray-200 rounded-xl pl-9 pr-4 py-2.5 text-sm text-gray-700 placeholder-gray-400 outline-none focus:border-red-300 focus:ring-2 focus:ring-red-50 transition"
-                                style={{ fontFamily: "'DM Sans', sans-serif" }}
-                            />
-                        </div>
-
-                        {/* Filters */}
-                        <div className="flex gap-1.5 flex-wrap">
-                            {categories.map(cat => {
-                                const isActive = activeFilter === cat;
-                                const accentColor = cat !== 'ALL' ? getMeta(cat).color : '#ef4444';
-                                return (
-                                    <button
-                                        key={cat}
-                                        onClick={() => setActiveFilter(cat)}
-                                        className="filter-pill px-3 py-1 rounded-full text-xs font-semibold"
-                                        style={{
-                                            background: isActive ? accentColor : '#fff',
-                                            border: `1.5px solid ${isActive ? accentColor : '#e5e7eb'}`,
-                                            color: isActive ? '#fff' : '#6b7280',
-                                        }}
-                                    >
-                                        {cat === 'ALL' ? 'All' : getMeta(cat).label}
-                                    </button>
-                                );
-                            })}
-                        </div>
-
-                        {/* Count */}
-                        <p className="text-xs text-gray-400" style={{ fontFamily: "'DM Mono', monospace" }}>
-                            {filtered.length} service{filtered.length !== 1 ? 's' : ''}
-                        </p>
-
-                        {/* Service list */}
-                        <div className="flex-1 overflow-y-auto flex flex-col gap-2.5 pr-0.5">
-                            {loading ? (
-                                [...Array(4)].map((_, i) => (
-                                    <div key={i} className="bg-white rounded-2xl border border-gray-100 p-4">
-                                        <Skeleton className="h-4 w-1/2 mb-3 bg-gray-100" />
-                                        <Skeleton className="h-3 w-1/3 bg-gray-100" />
-                                    </div>
-                                ))
-                            ) : error ? (
-                                <div className="text-center py-10">
-                                    <AlertTriangle className="w-10 h-10 mx-auto mb-3 text-red-400" />
-                                    <p className="text-sm text-gray-500 mb-3">{error}</p>
-                                    <Button onClick={fetchServices} className="bg-red-500 hover:bg-red-600 text-white rounded-xl" size="sm">
-                                        Retry
-                                    </Button>
-                                </div>
-                            ) : filtered.length === 0 ? (
-                                <div className="text-center py-10">
-                                    <AlertCircle className="w-10 h-10 mx-auto mb-3 text-gray-300" />
-                                    <p className="text-sm text-gray-400">No services found</p>
-                                </div>
-                            ) : (
-                                filtered.map(service => {
-                                    const { Icon, color, bg, border, label } = getMeta(service.category);
-                                    const isSelected = selectedService?.id === service.id;
-                                    return (
-                                        <div
-                                            key={service.id}
-                                            className={`em-card bg-white rounded-2xl border cursor-pointer p-4 ${isSelected ? 'selected border-transparent' : 'border-gray-100'}`}
-                                            onClick={() => setSelectedService(service)}
-                                        >
-                                            <div className="flex items-start gap-3">
-                                                {/* Category icon */}
-                                                <div
-                                                    className="rounded-xl flex-shrink-0 flex items-center justify-center"
-                                                    style={{ background: bg, border: `1.5px solid ${border}`, width: 40, height: 40 }}
-                                                >
-                                                    <Icon className="w-5 h-5" style={{ color }} />
-                                                </div>
-
-                                                <div className="flex-1 min-w-0">
-                                                    <div className="flex items-start justify-between gap-2 mb-0.5">
-                                                        <p className="text-sm font-semibold text-gray-800 leading-tight truncate">
-                                                            {service.name || label}
-                                                        </p>
-                                                        <span
-                                                            className="text-[10px] font-bold px-2 py-0.5 rounded-full flex-shrink-0"
-                                                            style={{ background: bg, color, border: `1px solid ${border}` }}
-                                                        >
-                                                            {label}
-                                                        </span>
-                                                    </div>
-
-                                                    {(service.phone || service.contactNumber) && (
-                                                        <a
-                                                            href={`tel:${service.phone || service.contactNumber}`}
-                                                            onClick={e => e.stopPropagation()}
-                                                            className="text-blue-600 font-semibold hover:underline block"
-                                                            style={{ fontFamily: "'DM Mono', monospace", fontSize: '0.88rem' }}
-                                                        >
-                                                            {service.phone || service.contactNumber}
-                                                        </a>
-                                                    )}
-
-                                                    {(service.city || service.address) && (
-                                                        <p className="text-xs text-gray-400 mt-0.5 truncate">
-                                                            <MapPin className="w-3 h-3 inline mr-0.5 -mt-px" />
-                                                            {[service.city, service.address].filter(Boolean).join(' · ')}
-                                                        </p>
-                                                    )}
-
-                                                    <div className="flex gap-2 mt-3">
-                                                        <a
-                                                            href={`tel:${service.phone || service.contactNumber}`}
-                                                            onClick={e => e.stopPropagation()}
-                                                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white"
-                                                            style={{ background: '#ef4444', textDecoration: 'none' }}
-                                                        >
-                                                            <Phone className="w-3 h-3" /> Call Now
-                                                        </a>
-                                                        {service.latitude && service.longitude && (
-                                                            <Button
-                                                                size="sm"
-                                                                variant="outline"
-                                                                className="h-7 px-3 text-xs text-white bg-teal-600 hover:bg-teal-700 border-none rounded-lg gap-1.5"
-                                                                onClick={(e) => { e.stopPropagation(); handleNavigate(service); }}
-                                                            >
-                                                                <Navigation className="w-3 h-3" /> Navigate
-                                                            </Button>
-                                                        )}
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    );
-                                })
-                            )}
-                        </div>
-                    </div>
-
-                    {/* Right panel: Map + detail */}
-                    <div className="flex-1 flex flex-col gap-3 min-w-0">
-
-                        {/* Map */}
-                        <div className="flex-1 rounded-2xl overflow-hidden border border-gray-200 shadow-sm" style={{ minHeight: 300 }}>
-                            <MapView
-                                markers={mapMarkers}
-                                center={mapCenter}
-                                zoom={selectedService?.latitude ? 14 : 11}
-                                height="100%"
-                                showInfoWindows={true}
-                                onMarkerClick={(marker) => {
-                                    const found = services.find(s => s.id === marker.id);
-                                    if (found) setSelectedService(found);
-                                }}
-                            />
-                        </div>
-
-                        {/* Selected service detail strip */}
-                        {selectedService && (() => {
-                            const { Icon, color, bg, border, label } = getMeta(selectedService.category);
+                    {error && <button className="self-start font-medium text-blue-700" onClick={() => {
+                        setError(null);
+                        setLoading(true);
+                        setAttempt(value => value + 1);
+                    }}>Try again</button>}
+                    {!loading && !error && !filtered.length && <p>Try another search or category.</p>}
+                    <div className="max-h-[55dvh] space-y-2.5 overflow-y-auto pr-1 lg:max-h-none lg:flex-1">
+                        {filtered.map(service => {
+                            const label = SERVICE_META[service.category] ?? service.category ?? 'Other';
+                            const phone = service.phone || service.contactNumber;
                             return (
-                                <div className="bg-white rounded-2xl border border-gray-200 shadow-sm px-5 py-4 flex flex-wrap items-center gap-4">
-
-                                    <div className="flex items-center gap-3">
-                                        <div
-                                            className="rounded-xl flex items-center justify-center flex-shrink-0"
-                                            style={{ background: bg, border: `1.5px solid ${border}`, width: 44, height: 44 }}
-                                        >
-                                            <Icon className="w-5 h-5" style={{ color }} />
+                                <article id={`service-${service.id}`} key={service.id} className={`relative rounded-xl border bg-white p-3.5 shadow-sm hover:border-blue-300 ${selected?.id === service.id ? 'border-blue-400' : 'border-slate-200'}`}>
+                                    <div className="flex items-start justify-between gap-2">
+                                        <button className="text-left font-semibold leading-snug after:absolute after:inset-0 after:rounded-xl"
+                                            aria-pressed={selected?.id === service.id} onClick={() => setSelectedId(service.id)}>
+                                            {service.name || label}
+                                        </button>
+                                        <span className="shrink-0 rounded-full bg-rose-50 px-2 py-1 text-xs font-medium text-rose-800">{label}</span>
+                                    </div>
+                                    <div className="mt-1 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                                        <div className="min-w-0 text-sm">
+                                            {phone && <a className="relative font-medium text-blue-700 hover:underline" href={`tel:${phone}`}>{phone}</a>}
+                                            {service.isAvailable24x7 && <span className="ml-2 text-xs text-teal-700">Open 24/7</span>}
+                                            <p className="mt-1 line-clamp-2 text-slate-600">{[service.city, service.address].filter(Boolean).join(' · ')}</p>
                                         </div>
-                                        <div>
-                                            <p className="font-bold text-gray-900 text-sm leading-tight">
-                                                {selectedService.name || label}
-                                            </p>
-                                            <p className="text-xs text-gray-400">{label}</p>
+                                        <div className="relative flex shrink-0 gap-2 text-sm font-medium">
+                                            {phone && <a href={`tel:${phone}`} className="rounded-lg bg-blue-700 px-3 py-2 text-white hover:bg-blue-800">Call Now</a>}
+                                            {coordinates(service) && <button onClick={() => handleNavigate(service)} className="rounded-lg border border-slate-300 px-3 py-2 text-blue-700 hover:bg-blue-50">Navigate</button>}
                                         </div>
                                     </div>
-
-                                    <div className="w-px h-8 bg-gray-200 flex-shrink-0" />
-
-                                    <div>
-                                        <p className="text-[10px] text-gray-400 uppercase tracking-wide mb-0.5">Emergency Number</p>
-                                        <a
-                                            href={`tel:${selectedService.phone || selectedService.contactNumber}`}
-                                            className="text-blue-600 hover:underline font-bold"
-                                            style={{ fontFamily: "'DM Mono', monospace", fontSize: '1.05rem' }}
-                                        >
-                                            {selectedService.phone || selectedService.contactNumber || '—'}
-                                        </a>
-                                    </div>
-
-                                    {selectedService.city && (
-                                        <>
-                                            <div className="w-px h-8 bg-gray-200 flex-shrink-0" />
-                                            <div>
-                                                <p className="text-[10px] text-gray-400 uppercase tracking-wide mb-0.5">City</p>
-                                                <p className="text-sm font-semibold text-gray-700">{selectedService.city}</p>
-                                            </div>
-                                        </>
-                                    )}
-
-                                    {selectedService.isAvailable24x7 && (
-                                        <>
-                                            <div className="w-px h-8 bg-gray-200 flex-shrink-0" />
-                                            <div className="flex items-center gap-1.5">
-                                                <Clock className="w-4 h-4 text-emerald-500" />
-                                                <span className="text-sm font-semibold text-emerald-600">24 × 7</span>
-                                            </div>
-                                        </>
-                                    )}
-
-                                    {/* CTAs */}
-                                    <div className="flex gap-2 ml-auto">
-                                        <a
-                                            href={`tel:${selectedService.phone || selectedService.contactNumber}`}
-                                            className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white"
-                                            style={{ background: '#ef4444', textDecoration: 'none' }}
-                                        >
-                                            <Phone className="w-4 h-4" /> Call Now
-                                        </a>
-                                        {selectedService.latitude && selectedService.longitude && (
-                                            <Button
-                                                variant="outline"
-                                                className="text-white bg-teal-600 hover:bg-teal-700 border-none gap-2 rounded-xl"
-                                                onClick={() => handleNavigate(selectedService)}
-                                            >
-                                                <Navigation className="w-4 h-4" /> Navigate
-                                            </Button>
-                                        )}
-                                    </div>
-                                </div>
+                                </article>
                             );
-                        })()}
+                        })}
                     </div>
-                </div>
+                </section>
+                <section aria-label="Service map" className="h-[45dvh] min-h-0 rounded-2xl border border-white bg-white/60 p-3 shadow-lg shadow-slate-900/10 lg:h-full">
+                    <MapView markers={mapMarkers} center={center ?? { lat: 28.6139, lng: 77.2090 }}
+                        zoom={center ? 14 : 11} height="100%" onMarkerClick={marker => {
+                            setSelectedId(marker.id);
+                            document.getElementById(`service-${marker.id}`)?.scrollIntoView({ block: 'nearest' });
+                        }} />
+                </section>
             </div>
-        </div>
+        </main>
     );
 }

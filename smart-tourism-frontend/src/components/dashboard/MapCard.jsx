@@ -6,7 +6,6 @@ import MapView from '@/components/map/MapView';
 export default function MapCard() {
     const navigate = useNavigate();
     const [userLocation, setUserLocation] = useState({ lat: 30.7333, lng: 76.7794 }); // Default to Chandigarh/Kharar roughly
-    const [cityBadge, setCityBadge] = useState('Kharar, Punjab');
 
     useEffect(() => {
         if (navigator.geolocation) {
@@ -33,9 +32,9 @@ export default function MapCard() {
             </div>
 
             {/* Top Left Frosted Badge */}
-            <div className="absolute top-4 left-4 z-10 px-4 py-2 bg-white/70 backdrop-blur-md rounded-full shadow-md text-sm font-semibold text-slate-800 border border-white/50 backdrop-saturate-150">
+            {/* <div className="absolute top-4 left-4 z-10 px-4 py-2 bg-white/70 backdrop-blur-md rounded-full shadow-md text-sm font-semibold text-slate-800 border border-white/50 backdrop-saturate-150">
                 {cityBadge}
-            </div>
+            </div> */}
 
             {/* Bottom Dark Gradient Overlay */}
             <div className="absolute bottom-0 w-full h-32 bg-linear-to-t from-black/80 via-black/40 to-transparent pointer-events-none" />

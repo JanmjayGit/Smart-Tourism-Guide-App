@@ -25,6 +25,8 @@ public interface EventService {
 
     Page<EventSummaryDto> getUpcomingEvents(Pageable pageable);
 
+    Page<EventSummaryDto> getPastEvents(Pageable pageable);
+
     Page<EventSummaryDto> getCurrentEvents(Pageable pageable);
 
     Page<EventSummaryDto> getEventsByDateRange(LocalDate startDate, LocalDate endDate, Pageable pageable);

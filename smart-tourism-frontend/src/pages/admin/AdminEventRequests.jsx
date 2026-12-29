@@ -7,12 +7,6 @@ import { toast } from 'sonner';
 import axios from 'axios';
 import apiEndpoints from '@/util/apiEndpoints';
 
-const statusColors = {
-    pending: 'bg-amber-50 text-amber-700 border-amber-200',
-    approved: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    rejected: 'bg-red-50 text-red-700 border-red-200',
-};
-
 export default function AdminEventRequests() {
     const [events, setEvents] = useState([]);
     const [loading, setLoading] = useState(true);

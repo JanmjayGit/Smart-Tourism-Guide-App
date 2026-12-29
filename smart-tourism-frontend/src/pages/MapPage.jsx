@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback, useEffect, } from 'react';
+import { useState, useRef, useCallback, useEffect, useEffectEvent } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useJsApiLoader } from '@react-google-maps/api';
 import { toast } from 'sonner';
@@ -45,9 +45,10 @@ export default function MapPage() {
         libraries: LIBRARIES,
     });
 
+    const hasOrigin = useEffectEvent(() => Boolean(originValue));
     // Auto-detect user location on load
     useEffect(() => {
-        if (!isLoaded || originValue) return;
+        if (!isLoaded || hasOrigin()) return;
         navigator.geolocation?.getCurrentPosition((pos) => {
             const { latitude: lat, longitude: lng } = pos.coords;
             setMapCenter({ lat, lng });
@@ -105,10 +106,6 @@ export default function MapPage() {
             { enableHighAccuracy: true, timeout: 8000, maximumAge: 30000 }
         );
     }, [isLoaded]);
-
-    useEffect(() => {
-        if (passedDest && isLoaded && originValue) handleGetDirections();
-    }, [passedDest, isLoaded, originValue]);
 
     const selectRoute = useCallback((index) => {
         if (!directionsResult) return;
@@ -174,6 +171,11 @@ export default function MapPage() {
 
         tryDirections(travelMode);
     }, [originValue, destinationValue, passedDest, travelMode]);
+
+    const requestDirections = useEffectEvent(handleGetDirections);
+    useEffect(() => {
+        if (passedDest && isLoaded && originValue) requestDirections();
+    }, [passedDest, isLoaded, originValue]);
 
     const startNavigation = useCallback(() => {
         if (!steps.length) { toast.error('Get directions first'); return; }
@@ -300,7 +302,9 @@ export default function MapPage() {
                     navigating={navigating}
                     currentStepIndex={currentStepIndex}
                     originAutocomplete={originAutocomplete}
+                    onOriginLoad={ac => { originAutocomplete.current = ac; }}
                     destinationAutocomplete={destinationAutocomplete}
+                    onDestinationLoad={ac => { destinationAutocomplete.current = ac; }}
                     onOriginChange={setOriginValue}
                     onDestinationChange={setDestinationValue}
                     onTravelModeChange={setTravelMode}

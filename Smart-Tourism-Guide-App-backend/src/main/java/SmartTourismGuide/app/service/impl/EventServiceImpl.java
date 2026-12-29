@@ -152,6 +152,17 @@ public class EventServiceImpl implements EventService {
 
     @Override
     @Transactional(readOnly = true)
+    public Page<EventSummaryDto> getPastEvents(Pageable pageable) {
+        log.info("Fetching past events");
+
+        LocalDate today = LocalDate.now();
+        Page<Event> events = eventRepository.findPastEvents(today, pageable);
+
+        return events.map(eventMapper::toSummaryDto);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public Page<EventSummaryDto> getCurrentEvents(Pageable pageable) {
         log.info("Fetching current events");
 
@@ -256,7 +267,7 @@ public class EventServiceImpl implements EventService {
         return eventMapper.toDto(event);
     }
 
-    // ── User submission & admin moderation ───────────────────────────────────
+    // User submission & admin moderation
 
     @Override
     @Transactional
@@ -334,7 +345,7 @@ public class EventServiceImpl implements EventService {
                 .collect(Collectors.toSet());
     }
 
-    // ── User: fetch own event submissions ────────────────────────────────────
+    // ── User: fetch own event submissions
     @Override
     @Transactional(readOnly = true)
     public List<EventDto> getUserEvents(Long userId) {
@@ -346,7 +357,7 @@ public class EventServiceImpl implements EventService {
                 .collect(Collectors.toList());
     }
 
-    // ── User: edit own PENDING event ─────────────────────────────────────────
+    // User: edit own PENDING event
     @Override
     @Transactional
     public EventDto userEditEvent(Long eventId, Long userId, CreateEventRequest request) {

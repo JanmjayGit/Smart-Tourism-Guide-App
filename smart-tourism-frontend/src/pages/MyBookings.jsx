@@ -1,3 +1,4 @@
+import { deriveStatus } from '@/util/bookingStatus';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Hotel, MapPin, Clock, Loader2, X, CheckCircle2, XCircle, RefreshCw } from 'lucide-react';
@@ -22,38 +23,22 @@ export default function MyBookings() {
 
     useEffect(() => {
         if (!token) { navigate('/login'); return; }
+        const fetchBookings = async () => {
+            try {
+                setLoading(true);
+                const res = await axios.get(apiEndpoints.GET_MY_BOOKINGS, {
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+                setBookings(res.data || []);
+            } catch {
+                toast.error('Failed to load bookings');
+            } finally {
+                setLoading(false);
+            }
+        };
+
         fetchBookings();
-    }, [token]);
-
-    const fetchBookings = async () => {
-        try {
-            setLoading(true);
-            const res = await axios.get(apiEndpoints.GET_MY_BOOKINGS, {
-                headers: { Authorization: `Bearer ${token}` }
-            });
-            setBookings(res.data || []);
-            console.log('Booking sample:', res.data?.[0]);
-        } catch (err) {
-            toast.error('Failed to load bookings');
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    const deriveStatus = (booking) => {
-        if (booking.bookingStatus !== 'CONFIRMED') return booking.bookingStatus;
-
-        let checkOut = booking.checkOut;
-
-        if (Array.isArray(checkOut)) {
-            const [year, month, day] = checkOut;
-            checkOut = new Date(year, month - 1, day);
-        } else {
-            checkOut = new Date(checkOut);
-        }
-
-        return checkOut < new Date() ? 'COMPLETED' : 'CONFIRMED';
-    };
+    }, [token, navigate]);
 
     const handleCancel = async (id) => {
         await axios.delete(apiEndpoints.CANCEL_BOOKING(id), { headers: { Authorization: `Bearer ${token}` } });

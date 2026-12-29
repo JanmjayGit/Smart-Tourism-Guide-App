@@ -11,7 +11,7 @@ export default function SimilarEvents({ currentEventId }) {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        if (!currentEventId) { setLoading(false); return; }
+        if (!currentEventId) return;
 
         axios.get(apiEndpoints.SIMILAR_EVENTS, {
             params: { eventId: currentEventId, limit: 8 }
@@ -21,7 +21,7 @@ export default function SimilarEvents({ currentEventId }) {
             .finally(() => setLoading(false));
     }, [currentEventId]);
 
-    if (!loading && events.length === 0) return null;
+    if (!currentEventId || !loading && events.length === 0) return null;
 
     return (
         <section className="max-w-[1300px] mx-auto px-6 mt-10 mb-14">

@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
@@ -63,7 +63,7 @@ export default function AdminEmergency() {
     const [sendingAlert, setSendingAlert] = useState(false);
 
     const token = localStorage.getItem('token');
-    const headers = { Authorization: `Bearer ${token}` };
+    const headers = useMemo(() => ({ Authorization: `Bearer ${token}` }), [token]);
 
     const fetchServices = useCallback(async () => {
         try {
@@ -79,7 +79,7 @@ export default function AdminEmergency() {
         } finally {
             setLoading(false);
         }
-    }, []);
+    }, [headers]);
 
     useEffect(() => { fetchServices(); }, [fetchServices]);
 

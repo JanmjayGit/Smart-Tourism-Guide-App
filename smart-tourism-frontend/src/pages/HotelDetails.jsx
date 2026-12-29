@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useEffectEvent } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
     ChevronLeft, Share2, Star, MapPin, Wifi, Car, Waves,
@@ -11,15 +11,44 @@ import { toast } from 'sonner';
 import axios from 'axios';
 import apiEndpoints from '@/util/apiEndpoints';
 import ImageGallery from '@/components/hotel-details/ImageGallery';
-import HotelReviews from '@/components/hotel-details/HotelReviews';
 import NearbyCard from '@/components/hotel-details/NearbyCard';
-import BookingCard, { openRazorpay } from '@/components/hotel-details/BookingCard';
+import HotelReviews from '@/components/hotel-details/HotelReviews';
+import { openRazorpay } from '@/util/razorpay';
+import BookingCard from '@/components/hotel-details/BookingCard';
 import MapView from '@/components/map/MapView';
 import RoomPhotoModal from '@/components/hotel-details/RoomPhotoModal';
 import RoomList from '@/components/hotel-details/RoomList';
 
 const TODAY = new Date().toISOString().split('T')[0];
 const AMENITY_ICONS = { WiFi: Wifi, Parking: Car, Pool: Waves, Kitchen: ChefHat, Gym: Dumbbell };
+
+function useNearbyHotels(hotel) {
+    const [nearbyHotels, setNearbyHotels] = useState([]);
+    const [nearbyLoading, setNearbyLoading] = useState(false);
+    const [nearbyChecked, setNearbyChecked] = useState(false);
+
+    const handleNearby = async () => {
+        if (!hotel?.latitude || !hotel?.longitude) {
+            toast.info('No location data for nearby search');
+            return;
+        }
+
+        try {
+            setNearbyLoading(true);
+            setNearbyChecked(true);
+            const res = await axios.get(apiEndpoints.NEARBY_HOTELS, {
+                params: { lat: hotel.latitude, lon: hotel.longitude, radius: 10 },
+            });
+            setNearbyHotels((res.data?.content || res.data || []).filter((h) => h.id !== hotel.id).slice(0, 5));
+        } catch {
+            toast.error('Could not load nearby hotels');
+        } finally {
+            setNearbyLoading(false);
+        }
+    };
+
+    return { nearbyHotels, nearbyLoading, nearbyChecked, handleNearby };
+}
 
 export default function HotelDetails() {
     const { id } = useParams();
@@ -32,10 +61,7 @@ export default function HotelDetails() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
-    const [nearbyHotels, setNearbyHotels] = useState([]);
-    const [nearbyLoading, setNearbyLoading] = useState(false);
-    const [nearbyChecked, setNearbyChecked] = useState(false);
-
+    const { nearbyHotels, nearbyLoading, nearbyChecked } = useNearbyHotels(hotel);
     const [checkIn, setCheckIn] = useState('');
     const [checkOut, setCheckOut] = useState('');
     const [guests, setGuests] = useState(1);
@@ -46,28 +72,6 @@ export default function HotelDetails() {
     const [roomGalleryOpen, setRoomGalleryOpen] = useState(false);
     const [roomGalleryIndex, setRoomGalleryIndex] = useState(0);
     const [roomGalleryTitle, setRoomGalleryTitle] = useState('Room Photos');
-
-
-
-    useEffect(() => {
-        fetchHotel();
-    }, [id]);
-
-    useEffect(() => {
-        if (!checkIn || !checkOut || !hotel?.id) {
-            setAvailableRooms([]);
-            setSelectedRoomId(null);
-            return;
-        }
-
-        if (new Date(checkOut) <= new Date(checkIn)) {
-            setAvailableRooms([]);
-            setSelectedRoomId(null);
-            return;
-        }
-
-        fetchAvailableRooms();
-    }, [hotel?.id, checkIn, checkOut, guests]);
 
     const fetchHotel = async () => {
         try {
@@ -105,6 +109,28 @@ export default function HotelDetails() {
         }
     };
 
+    const loadHotel = useEffectEvent(fetchHotel);
+    const loadRooms = useEffectEvent(fetchAvailableRooms);
+    useEffect(() => {
+        loadHotel();
+    }, [id]);
+
+    useEffect(() => {
+        if (!checkIn || !checkOut || !hotel?.id) {
+            setAvailableRooms([]);
+            setSelectedRoomId(null);
+            return;
+        }
+
+        if (new Date(checkOut) <= new Date(checkIn)) {
+            setAvailableRooms([]);
+            setSelectedRoomId(null);
+            return;
+        }
+
+        loadRooms();
+    }, [hotel?.id, checkIn, checkOut, guests]);
+
     const openRoomPhotos = (room) => {
         const imgs = room?.imageUrls?.length
             ? room.imageUrls
@@ -125,29 +151,8 @@ export default function HotelDetails() {
         setRoomGalleryOpen(true);
     };
 
-
     const selectRoom = (room) => {
         setSelectedRoomId(room.id);
-    };
-
-    const handleNearby = async () => {
-        if (!hotel?.latitude || !hotel?.longitude) {
-            toast.info('No location data for nearby search');
-            return;
-        }
-
-        try {
-            setNearbyLoading(true);
-            setNearbyChecked(true);
-            const res = await axios.get(apiEndpoints.NEARBY_HOTELS, {
-                params: { lat: hotel.latitude, lon: hotel.longitude, radius: 10 },
-            });
-            setNearbyHotels((res.data?.content || res.data || []).filter((h) => h.id !== hotel.id).slice(0, 5));
-        } catch {
-            toast.error('Could not load nearby hotels');
-        } finally {
-            setNearbyLoading(false);
-        }
     };
 
     const selectedRoom = availableRooms.find((r) => r.id === selectedRoomId) || null;
@@ -370,7 +375,6 @@ export default function HotelDetails() {
                             >
                                 <Navigation className="w-4 h-4 mr-2" /> Get Directions
                             </Button>
-
 
                         </div>
 
